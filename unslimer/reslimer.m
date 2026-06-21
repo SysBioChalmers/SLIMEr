@@ -20,7 +20,7 @@ function reslimer(inputFile, outputFile)
 %   ../registry/chain_mets.tsv       (chain pseudo-met IDs/formulas/MWs)
 %   ../registry/backbone_c.csv       (class -> [c] backbone met for r_4063)
 %
-% Requires: RAVEN Toolbox (parseYAML, writeYAML, removeRxns)
+% Requires: RAVEN Toolbox (readYAMLmodel, writeYAMLmodel, removeReactions)
 
 here = fileparts(mfilename('fullpath'));
 repo = fileparts(here);
@@ -76,7 +76,7 @@ POSITIONAL_SPHINGO = {'positional','sphingo'};
 
 % -----------------------------------------------------------------------
 fprintf('\nLoading %s ...\n', inputFile);
-model = parseYAML(inputFile);
+model = readYAMLmodel(inputFile);
 fprintf('Model: %s  rxns=%d  mets=%d\n', model.id, numel(model.rxns), numel(model.mets));
 
 biomassCol = find(strcmp(model.rxns, 'r_4041'));
@@ -104,7 +104,7 @@ for k = 1:height(chainMetsTbl)
     label   = char(chainMetsTbl.label(k));
     formula = char(chainMetsTbl.formula(k));
     model   = addMet(model, newId, [label, ' chain'], formula, 'c');
-    chainMetMap(origId) = [newId, '[c]'];
+    chainMetMap(origId) = newId;
 end
 fprintf('  Added %d chain pseudo-mets\n', numel(chainMetMap));
 
@@ -115,9 +115,9 @@ model = addMet(model, 's_3746', 'lipid backbone', '', 'c');
 model = addMet(model, 's_3747', 'lipid chain',    '', 'c');
 model = addMet(model, 's_1096', 'lipid',          '', 'c');
 
-s3746Row = find(strcmp(model.mets, 's_3746[c]'));
-s3747Row = find(strcmp(model.mets, 's_3747[c]'));
-s1096Row = find(strcmp(model.mets, 's_1096[c]'));
+s3746Row = find(strcmp(model.mets, 's_3746'));
+s3747Row = find(strcmp(model.mets, 's_3747'));
+s1096Row = find(strcmp(model.mets, 's_1096'));
 
 % -----------------------------------------------------------------------
 % Step 3. Process positional/sphingo classes that are in the biomass
@@ -136,7 +136,7 @@ for ci = 1:numel(classes)
     if ~isKey(bbcMetId, cls), continue; end
 
     bkCId  = bbcMetId(cls);
-    bkCRow = find(strcmp(model.mets, [bkCId, '[c]']));
+    bkCRow = find(strcmp(model.mets, bkCId));
     if isempty(bkCRow), continue; end
 
     bmSt = -full(model.S(bkCRow, biomassCol));   % positive
@@ -149,7 +149,7 @@ for ci = 1:numel(classes)
     % Add backbone pseudo-met for this class in [c]
     bbPseudoId = ['rslm_bb_', regexprep(cls, '[^A-Za-z0-9]', '_')];
     model = addMet(model, bbPseudoId, [cls, ' backbone'], '', 'c');
-    bbPseudoRow = find(strcmp(model.mets, [bbPseudoId, '[c]']));
+    bbPseudoRow = find(strcmp(model.mets, bbPseudoId));
     r4063S(bbPseudoRow) = bmSt;
 
     % Process each species in this class
@@ -165,7 +165,7 @@ for ci = 1:numel(classes)
 
         % Add specific species met in [c]
         model   = addMet(model, ['rslm_sp_', spOrigId], spName, spFormula, 'c');
-        spRow   = find(strcmp(model.mets, ['rslm_sp_', spOrigId, '[c]']));
+        spRow   = find(strcmp(model.mets, ['rslm_sp_', spOrigId]));
         nSpec   = nSpec + 1;
 
         % ISA reaction: real_class_backbone[c] -> specific[c]
@@ -203,7 +203,7 @@ for ci = 1:numel(nlClasses)
     bmSt_cls = 0;
     if isKey(bbcMetId, cls)
         bkCId_cls = bbcMetId(cls);
-        bkCRow    = find(strcmp(model.mets, [bkCId_cls, '[c]']));
+        bkCRow    = find(strcmp(model.mets, bkCId_cls));
         if ~isempty(bkCRow)
             bmSt_cls = -full(model.S(bkCRow, biomassCol));
         end
@@ -213,7 +213,7 @@ for ci = 1:numel(nlClasses)
     for si = 1:height(spTbl)
         spOrigId  = char(spTbl.species_met_id(si));
         spComp    = char(spTbl.compartment(si));
-        spFullId  = [spOrigId, '[', spComp, ']'];
+        spFullId  = spOrigId;
         spName    = char(spTbl.species_name(si));
 
         if ~isKey(nlInfo, spFullId), continue; end
@@ -241,7 +241,7 @@ for ci = 1:numel(nlClasses)
         end
     end
 end
-model = removeRxns(model, drainRm);
+model = removeReactions(model, drainRm);
 fprintf('  Replaced %d drain rxns with %d name-lookup SLIME rxns\n', numel(drainRm), nNL);
 
 % -----------------------------------------------------------------------
@@ -253,7 +253,7 @@ for ci = 1:numel(allCls)
     conv = bbcConv(cls);
     if ismember(conv, POSITIONAL_SPHINGO), continue; end  % already in r4063S
     bkCId = bbcMetId(cls);
-    bkCRow = find(strcmp(model.mets, [bkCId, '[c]']));
+    bkCRow = find(strcmp(model.mets, bkCId));
     if isempty(bkCRow), continue; end
     bmSt = -full(model.S(bkCRow, biomassCol));
     if bmSt <= 0, continue; end
@@ -334,7 +334,7 @@ if ~isempty(outDir) && ~exist(outDir, 'dir')
     mkdir(outDir);
 end
 fprintf('\nWriting %s ...\n', outputFile);
-writeYAML(model, outputFile);
+writeYAMLmodel(model, outputFile);
 fprintf('Done.\n');
 end
 
@@ -358,7 +358,7 @@ for e = 1:numel(entries)
     cInfo   = chainLabelMap(label);
     origId  = cInfo.met_id;
     if ~isKey(chainMetMap, origId), continue; end
-    fullId  = chainMetMap(origId);          % 'rslm_chain_s_3740[c]'
+    fullId  = chainMetMap(origId);          % 'rslm_chain_s_3740'
     cRow    = find(strcmp(model.mets, fullId));
     if isempty(cRow), continue; end
     chainSt = nCopies * cInfo.mw;           % stoich for SLIME rxn
@@ -394,14 +394,16 @@ if isempty(compIdx)
     compIdx = numel(model.comps);
 end
 n = numel(model.mets) + 1;
-model.mets{n}        = [baseId, '[', comp, ']'];
+model.mets{n}        = baseId;
 model.metNames{n}    = metName;
 model.metFormulas{n} = formula;
 model.metComps(n)    = compIdx;
 model.b(n)           = 0;
 model.S              = [model.S; sparse(1, numel(model.rxns))];
-if isfield(model, 'metCharges'), model.metCharges(n) = 0; end
-if isfield(model, 'metMiriams'), model.metMiriams{n} = []; end
+if isfield(model, 'metCharges'), model.metCharges(n) = 0;   end
+if isfield(model, 'metMiriams'), model.metMiriams{n} = [];   end
+if isfield(model, 'metSmiles'),  model.metSmiles{n}  = '';   end
+if isfield(model, 'metDeltaG'),  model.metDeltaG(n)  = NaN; end
 end
 
 
@@ -422,8 +424,15 @@ if isfield(model, 'grRules'),             model.grRules{n}              = '';  e
 if isfield(model, 'rxnNotes'),            model.rxnNotes{n}             = '';  end
 if isfield(model, 'rxnReferences'),       model.rxnReferences{n}        = '';  end
 if isfield(model, 'rxnConfidenceScores'), model.rxnConfidenceScores(n)  = 0;   end
+if isfield(model, 'rxnDeltaG'),           model.rxnDeltaG(n)            = NaN; end
 if isfield(model, 'eccodes'),             model.eccodes{n}              = '';  end
-if isfield(model, 'subSystems'),          model.subSystems{n}           = {''}; end
+if isfield(model, 'subSystems')
+    if n > 1 && iscell(model.subSystems{1})
+        model.subSystems{n} = {''};
+    else
+        model.subSystems{n} = '';
+    end
+end
 if isfield(model, 'pwys'),                model.pwys{n}                 = '';  end
 if isfield(model, 'rxnMiriams'),          model.rxnMiriams{n}           = [];  end
 if isfield(model, 'rxnGeneMat')

@@ -14,7 +14,7 @@ function unslimer(inputFile, outputFile)
 % Default input:  ../../yeast-GEM/model/yeast-GEM.yml
 % Default output: ../models/yeast-GEM-restrictive.yml
 %
-% Requires: RAVEN Toolbox (parseYAML, writeYAML, removeRxns, removeMets)
+% Requires: RAVEN Toolbox (readYAMLmodel, writeYAMLmodel, removeReactions, removeMets)
 
 here = fileparts(mfilename('fullpath'));  % .../SLIMEr/unslimer
 repo = fileparts(here);                  % .../SLIMEr
@@ -61,7 +61,7 @@ ALL_REPLACE_SORTED = ALL_REPLACE(ord);
 
 % -----------------------------------------------------------------------
 fprintf('Loading %s ...\n', inputFile);
-model = parseYAML(inputFile);
+model = readYAMLmodel(inputFile);
 fprintf('Model: %s  rxns=%d  mets=%d\n', model.id, numel(model.rxns), numel(model.mets));
 
 % -----------------------------------------------------------------------
@@ -80,6 +80,25 @@ sp2bb     = containers.Map('KeyType','char','ValueType','char');  % sp_met_id ->
 nlDrains  = containers.Map('KeyType','char','ValueType','any');   % sp_met_id -> {bb_met_id, stoich}
 bbForKey  = containers.Map('KeyType','char','ValueType','char');  % 'class|comp' -> bb_met_id
 bbFormula = containers.Map('KeyType','char','ValueType','char');  % class_name -> formula
+
+% Pre-populate bbForKey from ALL backbone mets already in the model so that
+% Phase 2 reuses existing backbone mets rather than adding duplicates for
+% compartments that had backbone mets not referenced by any SLIME reaction.
+for i = 1:numel(model.mets)
+    if isBackbone(i)
+        nm  = model.metNames{i};
+        cmp = model.comps{model.metComps(i)};
+        cls = strrep(nm, ' backbone', '');
+        key = [cls, '|', cmp];
+        if ~isKey(bbForKey, key)
+            bbForKey(key)  = model.mets{i};
+            if ~isKey(bbFormula, cls)
+                frm = model.metFormulas{i};
+                if ~isempty(frm), bbFormula(cls) = frm; end
+            end
+        end
+    end
+end
 
 % Phase 1: parse SLIME reactions
 isSlimeRxn = contains(model.rxnNames, 'SLIME rxn');
@@ -236,7 +255,7 @@ for col = 1:numel(model.rxns)
             faBbComp(comp) = bbId;
         end
         bbId  = faBbComp(comp);
-        bbRow = find(strcmp(model.mets, [bbId,'[',comp,']']));
+        bbRow = find(strcmp(model.mets, bbId));
         model.S(bbRow, col) = model.S(bbRow, col) + model.S(r, col);
         model.S(r, col) = 0;
         faMixN = faMixN + 1;
@@ -267,7 +286,7 @@ fprintf('  Biomass updated — consuming %d class backbone mets directly\n', num
 % -----------------------------------------------------------------------
 % Step 5. Remove SLIME reactions
 % -----------------------------------------------------------------------
-model = removeRxns(model, model.rxns(isSlimeRxn));
+model = removeReactions(model,model.rxns(isSlimeRxn));
 fprintf('  Removed %d SLIME reactions\n', sum(isSlimeRxn));
 
 % -----------------------------------------------------------------------
@@ -294,7 +313,7 @@ fprintf('  Added %d drain reactions for name-lookup species\n', nAdded);
 % Step 7. Remove SLIME-layer pseudo-reactions
 % -----------------------------------------------------------------------
 layerToRm = intersect(model.rxns, SLIME_LAYER_RXNS);
-model = removeRxns(model, layerToRm);
+model = removeReactions(model,layerToRm);
 fprintf('  Removed %d SLIME-layer pseudo-reactions\n', numel(layerToRm));
 
 % -----------------------------------------------------------------------
@@ -364,7 +383,7 @@ if ~isempty(outDir) && ~exist(outDir, 'dir')
     mkdir(outDir);
 end
 fprintf('\nWriting %s ...\n', outputFile);
-writeYAML(model, outputFile);
+writeYAMLmodel(model, outputFile);
 fprintf('Done.\n');
 end
 
@@ -401,16 +420,17 @@ if isempty(compIdx)
     model.compNames{end+1} = comp;
     compIdx = numel(model.comps);
 end
-fullId = [baseId, '[', comp, ']'];
 n = numel(model.mets) + 1;
-model.mets{n}        = fullId;
+model.mets{n}        = baseId;
 model.metNames{n}    = metName;
 model.metFormulas{n} = formula;
 model.metComps(n)    = compIdx;
 model.b(n)           = 0;
 model.S              = [model.S; sparse(1, numel(model.rxns))];
-if isfield(model, 'metCharges'),  model.metCharges(n)  = 0;  end
-if isfield(model, 'metMiriams'),  model.metMiriams{n}  = [];  end
+if isfield(model, 'metCharges'),  model.metCharges(n)  = 0;   end
+if isfield(model, 'metMiriams'),  model.metMiriams{n}  = [];   end
+if isfield(model, 'metSmiles'),   model.metSmiles{n}   = '';   end
+if isfield(model, 'metDeltaG'),   model.metDeltaG(n)   = NaN; end
 end
 
 
@@ -430,9 +450,16 @@ end
 if isfield(model, 'grRules'),           model.grRules{n}            = '';   end
 if isfield(model, 'rxnNotes'),          model.rxnNotes{n}           = '';   end
 if isfield(model, 'rxnReferences'),     model.rxnReferences{n}      = '';   end
-if isfield(model, 'rxnConfidenceScores'), model.rxnConfidenceScores(n) = 0; end
-if isfield(model, 'eccodes'),           model.eccodes{n}            = '';   end
-if isfield(model, 'subSystems'),        model.subSystems{n}         = {''};  end
+if isfield(model, 'rxnConfidenceScores'), model.rxnConfidenceScores(n) = 0;   end
+if isfield(model, 'rxnDeltaG'),          model.rxnDeltaG(n)          = NaN; end
+if isfield(model, 'eccodes'),           model.eccodes{n}             = '';   end
+if isfield(model, 'subSystems')
+    if n > 1 && iscell(model.subSystems{1})
+        model.subSystems{n} = {''};
+    else
+        model.subSystems{n} = '';
+    end
+end
 if isfield(model, 'pwys'),              model.pwys{n}               = '';   end
 if isfield(model, 'rxnMiriams'),        model.rxnMiriams{n}         = [];   end
 if isfield(model, 'rxnGeneMat')
