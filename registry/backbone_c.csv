@@ -1,0 +1,20 @@
+class_name,naming_convention,backbone_c_met_id
+1-phosphatidyl-1D-myo-inositol,positional,s_0089
+cardiolipin,positional,s_3739
+ceramide,sphingo,s_3722
+diglyceride,positional,s_3733
+ergosterol ester,name_lookup,s_0672
+fatty acid,name_lookup,s_0694
+inositol phosphomannosylinositol phosphoceramide,sphingo,s_3723
+inositol-P-ceramide,sphingo,s_3724
+long-chain base,name_lookup,s_3727
+long-chain base phosphate,name_lookup,s_3729
+mannosylinositol phosphorylceramide,sphingo,s_3725
+phosphatidate,positional,s_3731
+phosphatidyl-L-serine,positional,s_1337
+phosphatidylcholine,positional,s_1346
+phosphatidylethanolamine,positional,s_1351
+phosphatidylglycerol,positional,s_3737
+sn-2-acyl-1-lysophosphatidylinositol,positional,s_3735
+triglyceride,positional,s_1524
+ergosterol,direct,s_0666

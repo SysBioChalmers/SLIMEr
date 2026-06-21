@@ -1,0 +1,187 @@
+rxn_id	class_name	naming_convention	compartment	species_met_id	species_name	species_formula	species_mw_g_per_mmol	backbone_met_id	backbone_stoich	chain_config
+r_3963	1-phosphatidyl-1D-myo-inositol	positional	c	s_3545	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1)	C41H77O13P	0.80902834	s_0089	0.80902834	C16:0:1,C16:1:1
+r_3964	1-phosphatidyl-1D-myo-inositol	positional	c	s_3547	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1)	C41H75O13P	0.80701246	s_0089	0.80701246	C16:1:2
+r_3965	1-phosphatidyl-1D-myo-inositol	positional	c	s_3549	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1)	C43H81O13P	0.8370821	s_0089	0.8370821	C16:1:1,C18:0:1
+r_3966	1-phosphatidyl-1D-myo-inositol	positional	c	s_3551	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1)	C43H79O13P	0.83506622	s_0089	0.83506622	C16:1:1,C18:1:1
+r_3967	1-phosphatidyl-1D-myo-inositol	positional	c	s_3553	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1)	C43H81O13P	0.8370821	s_0089	0.8370821	C16:0:1,C18:1:1
+r_3968	1-phosphatidyl-1D-myo-inositol	positional	c	s_3555	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1)	C43H79O13P	0.83506622	s_0089	0.83506622	C16:1:1,C18:1:1
+r_3969	1-phosphatidyl-1D-myo-inositol	positional	c	s_3557	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1)	C45H85O13P	0.86513586	s_0089	0.86513586	C18:0:1,C18:1:1
+r_3970	1-phosphatidyl-1D-myo-inositol	positional	c	s_3559	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1)	C45H83O13P	0.86311998	s_0089	0.86311998	C18:1:2
+r_4104	cardiolipin	positional	mm	s_3234	cardiolipin (1-16:0, 2-16:1, 3-16:0, 4-16:1)	C73H138O17P2	1.34983604	s_3738	1.35185192	C16:0:2,C16:1:2
+r_4105	cardiolipin	positional	mm	s_3235	cardiolipin (1-16:0, 2-16:1, 3-16:1, 4-16:1)	C73H136O17P2	1.34782016	s_3738	1.34782016	C16:0:1,C16:1:3
+r_4106	cardiolipin	positional	mm	s_3236	cardiolipin (1-16:0, 2-16:1, 3-18:0, 4-16:1)	C75H142O17P2	1.3778898	s_3738	1.37990568	C16:0:1,C16:1:2,C18:0:1
+r_4107	cardiolipin	positional	mm	s_3237	cardiolipin (1-16:0, 2-16:1, 3-18:1, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.37587392	C16:0:1,C16:1:2,C18:1:1
+r_4108	cardiolipin	positional	mm	s_3238	cardiolipin (1-16:0, 2-16:1, 3-16:0, 4-18:1)	C75H142O17P2	1.3778898	s_3738	1.37990568	C16:0:2,C16:1:1,C18:1:1
+r_4109	cardiolipin	positional	mm	s_3239	cardiolipin (1-16:0, 2-16:1, 3-16:1, 4-18:1)	C75H140O17P2	1.37587392	s_3738	1.37587392	C16:0:1,C16:1:2,C18:1:1
+r_4110	cardiolipin	positional	mm	s_3240	cardiolipin (1-16:1, 2-16:1, 3-16:0, 4-16:1)	C73H136O17P2	1.34782016	s_3738	1.34983604	C16:0:1,C16:1:3
+r_4111	cardiolipin	positional	mm	s_3241	cardiolipin (1-16:1, 2-16:1, 3-16:1, 4-16:1)	C73H134O17P2	1.34580428	s_3738	1.34580428	C16:1:4
+r_4112	cardiolipin	positional	mm	s_3242	cardiolipin (1-16:1, 2-16:1, 3-18:0, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.3778898	C16:1:3,C18:0:1
+r_4113	cardiolipin	positional	mm	s_3243	cardiolipin (1-16:1, 2-16:1, 3-18:1, 4-16:1)	C75H138O17P2	1.37385804	s_3738	1.37385804	C16:1:3,C18:1:1
+r_4114	cardiolipin	positional	mm	s_3244	cardiolipin (1-16:1, 2-16:1, 3-16:0, 4-18:1)	C75H140O17P2	1.37587392	s_3738	1.3778898	C16:0:1,C16:1:2,C18:1:1
+r_4115	cardiolipin	positional	mm	s_3245	cardiolipin (1-16:1, 2-16:1, 3-16:1, 4-18:1)	C75H138O17P2	1.37385804	s_3738	1.37385804	C16:1:3,C18:1:1
+r_4116	cardiolipin	positional	mm	s_3246	cardiolipin (1-18:0, 2-16:1, 3-16:0, 4-16:1)	C75H142O17P2	1.3778898	s_3738	1.37990568	C16:0:1,C16:1:2,C18:0:1
+r_4117	cardiolipin	positional	mm	s_3247	cardiolipin (1-18:0, 2-16:1, 3-16:1, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.37587392	C16:1:3,C18:0:1
+r_4118	cardiolipin	positional	mm	s_3248	cardiolipin (1-18:0, 2-16:1, 3-18:0, 4-16:1)	C77H146O17P2	1.40594356	s_3738	1.40795944	C16:1:2,C18:0:2
+r_4119	cardiolipin	positional	mm	s_3249	cardiolipin (1-18:0, 2-16:1, 3-18:1, 4-16:1)	C77H144O17P2	1.40392768	s_3738	1.40392768	C16:1:2,C18:0:1,C18:1:1
+r_4120	cardiolipin	positional	mm	s_3250	cardiolipin (1-18:0, 2-16:1, 3-16:0, 4-18:1)	C77H146O17P2	1.40594356	s_3738	1.40795944	C16:0:1,C16:1:1,C18:0:1,C18:1:1
+r_4121	cardiolipin	positional	mm	s_3251	cardiolipin (1-18:0, 2-16:1, 3-16:1, 4-18:1)	C77H144O17P2	1.40392768	s_3738	1.40392768	C16:1:2,C18:0:1,C18:1:1
+r_4122	cardiolipin	positional	mm	s_3252	cardiolipin (1-18:1, 2-16:1, 3-16:0, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.3778898	C16:0:1,C16:1:2,C18:1:1
+r_4123	cardiolipin	positional	mm	s_3253	cardiolipin (1-18:1, 2-16:1, 3-16:1, 4-16:1)	C75H138O17P2	1.37385804	s_3738	1.37385804	C16:1:3,C18:1:1
+r_4124	cardiolipin	positional	mm	s_3254	cardiolipin (1-18:1, 2-16:1, 3-18:0, 4-16:1)	C77H144O17P2	1.40392768	s_3738	1.40594356	C16:1:2,C18:0:1,C18:1:1
+r_4125	cardiolipin	positional	mm	s_3255	cardiolipin (1-18:1, 2-16:1, 3-18:1, 4-16:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4126	cardiolipin	positional	mm	s_3256	cardiolipin (1-18:1, 2-16:1, 3-16:0, 4-18:1)	C77H144O17P2	1.40392768	s_3738	1.40594356	C16:0:1,C16:1:1,C18:1:2
+r_4127	cardiolipin	positional	mm	s_3257	cardiolipin (1-18:1, 2-16:1, 3-16:1, 4-18:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4128	cardiolipin	positional	mm	s_3258	cardiolipin (1-16:0, 2-18:1, 3-16:0, 4-16:1)	C75H142O17P2	1.3778898	s_3738	1.37990568	C16:0:2,C16:1:1,C18:1:1
+r_4129	cardiolipin	positional	mm	s_3259	cardiolipin (1-16:0, 2-18:1, 3-16:1, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.37587392	C16:0:1,C16:1:2,C18:1:1
+r_4130	cardiolipin	positional	mm	s_3260	cardiolipin (1-16:0, 2-18:1, 3-18:0, 4-16:1)	C77H146O17P2	1.40594356	s_3738	1.40795944	C16:0:1,C16:1:1,C18:0:1,C18:1:1
+r_4131	cardiolipin	positional	mm	s_3261	cardiolipin (1-16:0, 2-18:1, 3-18:1, 4-16:1)	C77H144O17P2	1.40392768	s_3738	1.40392768	C16:0:1,C16:1:1,C18:1:2
+r_4132	cardiolipin	positional	mm	s_3262	cardiolipin (1-16:0, 2-18:1, 3-16:0, 4-18:1)	C77H146O17P2	1.40594356	s_3738	1.40795944	C16:0:2,C18:1:2
+r_4133	cardiolipin	positional	mm	s_3263	cardiolipin (1-16:0, 2-18:1, 3-16:1, 4-18:1)	C77H144O17P2	1.40392768	s_3738	1.40392768	C16:0:1,C16:1:1,C18:1:2
+r_4134	cardiolipin	positional	mm	s_3264	cardiolipin (1-16:1, 2-18:1, 3-16:0, 4-16:1)	C75H140O17P2	1.37587392	s_3738	1.3778898	C16:0:1,C16:1:2,C18:1:1
+r_4135	cardiolipin	positional	mm	s_3265	cardiolipin (1-16:1, 2-18:1, 3-16:1, 4-16:1)	C75H138O17P2	1.37385804	s_3738	1.37385804	C16:1:3,C18:1:1
+r_4136	cardiolipin	positional	mm	s_3266	cardiolipin (1-16:1, 2-18:1, 3-18:0, 4-16:1)	C77H144O17P2	1.40392768	s_3738	1.40594356	C16:1:2,C18:0:1,C18:1:1
+r_4137	cardiolipin	positional	mm	s_3267	cardiolipin (1-16:1, 2-18:1, 3-18:1, 4-16:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4138	cardiolipin	positional	mm	s_3268	cardiolipin (1-16:1, 2-18:1, 3-16:0, 4-18:1)	C77H144O17P2	1.40392768	s_3738	1.40594356	C16:0:1,C16:1:1,C18:1:2
+r_4139	cardiolipin	positional	mm	s_3269	cardiolipin (1-16:1, 2-18:1, 3-16:1, 4-18:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4140	cardiolipin	positional	mm	s_3308	cardiolipin (1-18:1, 2-18:1, 3-16:0, 4-16:1)	C77H144O17P2	1.40392768	s_3738	1.40594356	C16:0:1,C16:1:1,C18:1:2
+r_4141	cardiolipin	positional	mm	s_3309	cardiolipin (1-18:1, 2-18:1, 3-16:1, 4-16:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4142	cardiolipin	positional	mm	s_3310	cardiolipin (1-18:1, 2-18:1, 3-18:0, 4-16:1)	C79H148O17P2	1.43198144	s_3738	1.43399732	C16:1:1,C18:0:1,C18:1:2
+r_4143	cardiolipin	positional	mm	s_3311	cardiolipin (1-18:1, 2-18:1, 3-18:1, 4-16:1)	C79H146O17P2	1.42996556	s_3738	1.42996556	C16:1:1,C18:1:3
+r_4144	cardiolipin	positional	mm	s_3312	cardiolipin (1-18:1, 2-18:1, 3-16:0, 4-18:1)	C79H148O17P2	1.43198144	s_3738	1.43399732	C16:0:1,C18:1:3
+r_4145	cardiolipin	positional	mm	s_3313	cardiolipin (1-18:1, 2-18:1, 3-16:1, 4-18:1)	C79H146O17P2	1.42996556	s_3738	1.42996556	C16:1:1,C18:1:3
+r_4146	cardiolipin	positional	mm	s_3314	cardiolipin (1-16:0, 2-16:1, 3-18:1, 4-18:1)	C77H144O17P2	1.40392768	s_3738	1.40392768	C16:0:1,C16:1:1,C18:1:2
+r_4147	cardiolipin	positional	mm	s_3315	cardiolipin (1-16:1, 2-16:1, 3-18:1, 4-18:1)	C77H142O17P2	1.4019118	s_3738	1.4019118	C16:1:2,C18:1:2
+r_4148	cardiolipin	positional	mm	s_3316	cardiolipin (1-18:0, 2-16:1, 3-18:1, 4-18:1)	C79H148O17P2	1.43198144	s_3738	1.43198144	C16:1:1,C18:0:1,C18:1:2
+r_4149	cardiolipin	positional	mm	s_3317	cardiolipin (1-18:1, 2-16:1, 3-18:1, 4-18:1)	C79H146O17P2	1.42996556	s_3738	1.42996556	C16:1:1,C18:1:3
+r_4150	cardiolipin	positional	mm	s_3318	cardiolipin (1-16:0, 2-18:1, 3-18:1, 4-18:1)	C79H148O17P2	1.43198144	s_3738	1.43198144	C16:0:1,C18:1:3
+r_4151	cardiolipin	positional	mm	s_3319	cardiolipin (1-16:1, 2-18:1, 3-18:1, 4-18:1)	C79H146O17P2	1.42996556	s_3738	1.42996556	C16:1:1,C18:1:3
+r_4066	ceramide	sphingo	g	s_0476	ceramide-1 (C24)	C42H85NO3	0.65214184	s_3721	0.65214184	C18:0:1,C24:0:1
+r_4067	ceramide	sphingo	g	s_0479	ceramide-1 (C26)	C44H89NO3	0.6801956	s_3721	0.6801956	C18:0:1,C26:0:1
+r_4068	ceramide	sphingo	g	s_0482	ceramide-2 (C24)	C42H85NO4	0.66814124	s_3721	0.66814124	C18:0:1,C24:0:1
+r_4069	ceramide	sphingo	g	s_0485	ceramide-2 (C26)	C44H89NO4	0.696195	s_3721	0.696195	C18:0:1,C26:0:1
+r_4070	ceramide	sphingo	g	s_0488	ceramide-2' (C24)	C42H85NO4	0.66814124	s_3721	0.66814124	C18:0:1,C24:0:1
+r_4071	ceramide	sphingo	g	s_0491	ceramide-2' (C26)	C44H89NO4	0.696195	s_3721	0.696195	C18:0:1,C26:0:1
+r_4072	ceramide	sphingo	g	s_0494	ceramide-3 (C24)	C42H85NO5	0.68414064	s_3721	0.68414064	C18:0:1,C24:0:1
+r_4073	ceramide	sphingo	g	s_0497	ceramide-3 (C26)	C44H89NO5	0.7121944	s_3721	0.7121944	C18:0:1,C26:0:1
+r_4074	ceramide	sphingo	g	s_0500	ceramide-4 (C24)	C42H85NO6	0.70014004	s_3721	0.70014004	C18:0:1,C24:0:1
+r_4075	ceramide	sphingo	g	s_0503	ceramide-4 (C26)	C44H89NO6	0.7281938	s_3721	0.7281938	C18:0:1,C26:0:1
+r_4088	diglyceride	positional	erm	s_2967	diglyceride (1-16:0, 2-16:1)	C35H66O5	0.56690604	s_3732	0.56892192	C16:0:1,C16:1:1
+r_4089	diglyceride	positional	erm	s_2968	diglyceride (1-16:0, 2-18:1)	C37H70O5	0.5949598	s_3732	0.5949598	C16:0:1,C18:1:1
+r_4090	diglyceride	positional	erm	s_2969	diglyceride (1-16:1, 2-16:1)	C35H64O5	0.56489016	s_3732	0.56489016	C16:1:2
+r_4091	diglyceride	positional	erm	s_2970	diglyceride (1-16:1, 2-18:1)	C37H68O5	0.59294392	s_3732	0.59294392	C16:1:1,C18:1:1
+r_4092	diglyceride	positional	erm	s_2971	diglyceride (1-18:0, 2-16:1)	C37H70O5	0.5949598	s_3732	0.5949598	C16:1:1,C18:0:1
+r_4093	diglyceride	positional	erm	s_2972	diglyceride (1-18:0, 2-18:1)	C39H74O5	0.62301356	s_3732	0.62301356	C18:0:1,C18:1:1
+r_4094	diglyceride	positional	erm	s_2973	diglyceride (1-18:1, 2-16:1)	C37H68O5	0.59294392	s_3732	0.59294392	C16:1:1,C18:1:1
+r_4095	diglyceride	positional	erm	s_2974	diglyceride (1-18:1, 2-18:1)	C39H72O5	0.62099768	s_3732	0.62099768	C18:1:2
+r_3972	ergosterol ester	name_lookup	erm	s_3442	ergosteryl oleate	C46H76O2	0.66110824	s_3709	0.66110824	C18:1:1
+r_3971	ergosterol ester	name_lookup	erm	s_3443	ergosteryl palmitoleate	C44H72O2	0.63305448	s_3709	0.63305448	C16:1:1
+r_3978	fatty acid	name_lookup	c	s_1260	oleate	C18H33O2	0.28145882	s_0694	0.28145882	C18:1:1
+r_3975	fatty acid	name_lookup	c	s_1286	palmitate	C16H31O2	0.25542094	s_0694	0.25542094	C16:0:1
+r_3976	fatty acid	name_lookup	c	s_1293	palmitoleate	C16H29O2	0.25340506	s_0694	0.25340506	C16:1:1
+r_3977	fatty acid	name_lookup	c	s_1449	stearate	C18H35O2	0.2834747	s_0694	0.2834747	C18:0:1
+r_1479	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0862	inositol phosphomannosylinositol phosphoceramide A (C24)	C60H117NO24P2	1.29852884	s_0859	1.29852884	C18:0:1,C24:0:1
+r_1480	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0865	inositol phosphomannosylinositol phosphoceramide A (C26)	C62H121NO24P2	1.3265826	s_0859	1.3265826	C18:0:1,C26:0:1
+r_1483	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0868	inositol phosphomannosylinositol phosphoceramide B (C24)	C60H117NO25P2	1.31452824	s_0859	1.31452824	C18:0:1,C24:0:1
+r_1484	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0871	inositol phosphomannosylinositol phosphoceramide B (C26)	C62H121NO25P2	1.342582	s_0859	1.342582	C18:0:1,C26:0:1
+r_1481	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0874	inositol phosphomannosylinositol phosphoceramide B' (C24)	C60H117NO25P2	1.31452824	s_0859	1.31452824	C18:0:1,C24:0:1
+r_1482	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0877	inositol phosphomannosylinositol phosphoceramide B' (C26)	C62H121NO25P2	1.342582	s_0859	1.342582	C18:0:1,C26:0:1
+r_1485	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0880	inositol phosphomannosylinositol phosphoceramide C (C24)	C60H117NO26P2	1.33052764	s_0859	1.33052764	C18:0:1,C24:0:1
+r_1486	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0883	inositol phosphomannosylinositol phosphoceramide C (C26)	C62H121NO26P2	1.3585814	s_0859	1.3585814	C18:0:1,C26:0:1
+r_1487	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0886	inositol phosphomannosylinositol phosphoceramide D (C24)	C60H117NO27P2	1.34652704	s_0859	1.34652704	C18:0:1,C24:0:1
+r_1488	inositol phosphomannosylinositol phosphoceramide	sphingo	g	s_0889	inositol phosphomannosylinositol phosphoceramide D (C26)	C62H121NO27P2	1.3745808	s_0859	1.3745808	C18:0:1,C26:0:1
+r_1453	inositol-P-ceramide	sphingo	g	s_0895	inositol-P-ceramide A (C24)	C48H96NO11P	0.89426414	s_0892	0.89426414	C18:0:1,C24:0:1
+r_1454	inositol-P-ceramide	sphingo	g	s_0898	inositol-P-ceramide A (C26)	C50H100NO11P	0.9223179	s_0892	0.9223179	C18:0:1,C26:0:1
+r_1455	inositol-P-ceramide	sphingo	g	s_0901	inositol-P-ceramide B (C24)	C48H96NO12P	0.91026354	s_0892	0.91026354	C18:0:1,C24:0:1
+r_1456	inositol-P-ceramide	sphingo	g	s_0904	inositol-P-ceramide B (C26)	C50H100NO12P	0.9383173	s_0892	0.9383173	C18:0:1,C26:0:1
+r_1449	inositol-P-ceramide	sphingo	g	s_0907	inositol-P-ceramide B' (C24)	C48H96NO12P	0.91026354	s_0892	0.91026354	C18:0:1,C24:0:1
+r_1450	inositol-P-ceramide	sphingo	g	s_0910	inositol-P-ceramide B' (C26)	C50H100NO12P	0.9383173	s_0892	0.9383173	C18:0:1,C26:0:1
+r_1451	inositol-P-ceramide	sphingo	g	s_0913	inositol-P-ceramide C (C24)	C48H96NO13P	0.92626294	s_0892	0.92626294	C18:0:1,C24:0:1
+r_1452	inositol-P-ceramide	sphingo	g	s_0916	inositol-P-ceramide C (C26)	C50H100NO13P	0.9543167	s_0892	0.9543167	C18:0:1,C26:0:1
+r_1457	inositol-P-ceramide	sphingo	g	s_0919	inositol-P-ceramide D (C24)	C48H96NO14P	0.94226234	s_0892	0.94226234	C18:0:1,C24:0:1
+r_1458	inositol-P-ceramide	sphingo	g	s_0922	inositol-P-ceramide D (C26)	C50H100NO14P	0.9703161	s_0892	0.9703161	C18:0:1,C26:0:1
+r_4076	long-chain base	name_lookup	er	s_1366	phytosphingosine	C18H40NO3	0.31852054	s_3726	0.3175126	C18:0:1
+r_4078	long-chain base	name_lookup	er	s_1445	sphinganine	C18H40NO2	0.30252114	s_3726	0.30252114	C18:0:1
+r_4077	long-chain base phosphate	name_lookup	er	s_1367	phytosphingosine 1-phosphate	C18H39NO6P	0.39648456	s_3728	0.3974925	C18:0:1
+r_4079	long-chain base phosphate	name_lookup	er	s_1446	sphinganine 1-phosphate	C18H39NO5P	0.38048516	s_3728	0.38048516	C18:0:1
+r_1513	mannosylinositol phosphorylceramide	sphingo	g	s_1117	mannosylinositol phosphorylceramide A (C24)	C54H106NO16P	1.05640654	s_1114	1.05640654	C18:0:1,C24:0:1
+r_1514	mannosylinositol phosphorylceramide	sphingo	g	s_1120	mannosylinositol phosphorylceramide A (C26)	C56H110NO16P	1.0844603	s_1114	1.0844603	C18:0:1,C26:0:1
+r_1515	mannosylinositol phosphorylceramide	sphingo	g	s_1123	mannosylinositol phosphorylceramide B (C24)	C54H106NO17P	1.07240594	s_1114	1.07240594	C18:0:1,C24:0:1
+r_1516	mannosylinositol phosphorylceramide	sphingo	g	s_1126	mannosylinositol phosphorylceramide B (C26)	C56H110NO17P	1.1004597	s_1114	1.1004597	C18:0:1,C26:0:1
+r_1509	mannosylinositol phosphorylceramide	sphingo	g	s_1129	mannosylinositol phosphorylceramide B' (C24)	C54H106NO17P	1.07240594	s_1114	1.07240594	C18:0:1,C24:0:1
+r_1510	mannosylinositol phosphorylceramide	sphingo	g	s_1132	mannosylinositol phosphorylceramide B' (C26)	C56H110NO17P	1.1004597	s_1114	1.1004597	C18:0:1,C26:0:1
+r_1511	mannosylinositol phosphorylceramide	sphingo	g	s_1135	mannosylinositol phosphorylceramide C (C24)	C54H106NO18P	1.08840534	s_1114	1.08840534	C18:0:1,C24:0:1
+r_1512	mannosylinositol phosphorylceramide	sphingo	g	s_1138	mannosylinositol phosphorylceramide C (C26)	C56H110NO18P	1.1164591	s_1114	1.1164591	C18:0:1,C26:0:1
+r_1517	mannosylinositol phosphorylceramide	sphingo	g	s_1141	mannosylinositol phosphorylceramide D (C24)	C54H106NO19P	1.10440474	s_1114	1.10440474	C18:0:1,C24:0:1
+r_1518	mannosylinositol phosphorylceramide	sphingo	g	s_1144	mannosylinositol phosphorylceramide D (C26)	C56H110NO19P	1.1324585	s_1114	1.1324585	C18:0:1,C26:0:1
+r_4080	phosphatidate	positional	erm	s_2954	phosphatidate (1-16:0, 2-16:1)	C35H67O8P	0.64688594	s_3730	0.64487006	C16:0:1,C16:1:1
+r_4081	phosphatidate	positional	erm	s_2955	phosphatidate (1-16:0, 2-18:1)	C37H71O8P	0.6749397	s_3730	0.6749397	C16:0:1,C18:1:1
+r_4082	phosphatidate	positional	erm	s_2956	phosphatidate (1-16:1, 2-16:1)	C35H65O8P	0.64487006	s_3730	0.64487006	C16:1:2
+r_4083	phosphatidate	positional	erm	s_2957	phosphatidate (1-16:1, 2-18:1)	C37H69O8P	0.67292382	s_3730	0.67292382	C16:1:1,C18:1:1
+r_4084	phosphatidate	positional	erm	s_2958	phosphatidate (1-18:0, 2-16:1)	C37H71O8P	0.6749397	s_3730	0.6749397	C16:1:1,C18:0:1
+r_4085	phosphatidate	positional	erm	s_2959	phosphatidate (1-18:0, 2-18:1)	C39H75O8P	0.70299346	s_3730	0.70299346	C18:0:1,C18:1:1
+r_4086	phosphatidate	positional	erm	s_2960	phosphatidate (1-18:1, 2-16:1)	C37H69O8P	0.67292382	s_3730	0.67292382	C16:1:1,C18:1:1
+r_4087	phosphatidate	positional	erm	s_2961	phosphatidate (1-18:1, 2-18:1)	C39H73O8P	0.70097758	s_3730	0.70097758	C18:1:2
+r_3979	phosphatidyl-L-serine	positional	erm	s_3109	phosphatidyl-L-serine (1-16:0, 2-16:1)	C38H72NO10P	0.73396418	s_3710	0.73396418	C16:0:1,C16:1:1
+r_3980	phosphatidyl-L-serine	positional	erm	s_3110	phosphatidyl-L-serine (1-16:1, 2-16:1)	C38H70NO10P	0.7319483	s_3710	0.7319483	C16:1:2
+r_3981	phosphatidyl-L-serine	positional	erm	s_3111	phosphatidyl-L-serine (1-18:0, 2-16:1)	C40H76NO10P	0.76201794	s_3710	0.76201794	C16:1:1,C18:0:1
+r_3982	phosphatidyl-L-serine	positional	erm	s_3112	phosphatidyl-L-serine (1-18:1, 2-16:1)	C40H74NO10P	0.76000206	s_3710	0.76000206	C16:1:1,C18:1:1
+r_3983	phosphatidyl-L-serine	positional	erm	s_3113	phosphatidyl-L-serine (1-16:0, 2-18:1)	C40H76NO10P	0.76201794	s_3710	0.76201794	C16:0:1,C18:1:1
+r_3984	phosphatidyl-L-serine	positional	erm	s_3114	phosphatidyl-L-serine (1-16:1, 2-18:1)	C40H74NO10P	0.76000206	s_3710	0.76000206	C16:1:1,C18:1:1
+r_3985	phosphatidyl-L-serine	positional	erm	s_3115	phosphatidyl-L-serine (1-18:0, 2-18:1)	C42H80NO10P	0.7900717	s_3710	0.7900717	C18:0:1,C18:1:1
+r_3986	phosphatidyl-L-serine	positional	erm	s_3116	phosphatidyl-L-serine (1-18:1, 2-18:1)	C42H78NO10P	0.78805582	s_3710	0.78805582	C18:1:2
+r_3988	phosphatidylcholine	positional	erm	s_3207	phosphatidylcholine (1-16:0, 2-16:1)	C40H78NO8P	0.73203502	s_3711	0.73203502	C16:0:1,C16:1:1
+r_3989	phosphatidylcholine	positional	erm	s_3208	phosphatidylcholine (1-16:1, 2-16:1)	C40H76NO8P	0.73001914	s_3711	0.73001914	C16:1:2
+r_3990	phosphatidylcholine	positional	erm	s_3209	phosphatidylcholine (1-18:0, 2-16:1)	C42H82NO8P	0.76008878	s_3711	0.74408938	C16:1:1,C18:0:1
+r_3991	phosphatidylcholine	positional	erm	s_3210	phosphatidylcholine (1-18:1, 2-16:1)	C42H80NO8P	0.7580729	s_3711	0.7420735	C16:1:1,C18:1:1
+r_3992	phosphatidylcholine	positional	erm	s_3211	phosphatidylcholine (1-16:0, 2-18:1)	C42H82NO8P	0.76008878	s_3711	0.76008878	C16:0:1,C18:1:1
+r_3993	phosphatidylcholine	positional	erm	s_3212	phosphatidylcholine (1-16:1, 2-18:1)	C42H80NO8P	0.7580729	s_3711	0.7580729	C16:1:1,C18:1:1
+r_3994	phosphatidylcholine	positional	erm	s_3213	phosphatidylcholine (1-18:0, 2-18:1)	C44H86NO8P	0.78814254	s_3711	0.77214314	C18:0:1,C18:1:1
+r_3995	phosphatidylcholine	positional	erm	s_3214	phosphatidylcholine (1-18:1, 2-18:1)	C44H84NO8P	0.78612666	s_3711	0.77012726	C18:1:2
+r_3997	phosphatidylethanolamine	positional	erm	s_3181	phosphatidylethanolamine (1-16:0, 2-16:1)	C37H72NO8P	0.68995438	s_3712	0.68995438	C16:0:1,C16:1:1
+r_3998	phosphatidylethanolamine	positional	erm	s_3185	phosphatidylethanolamine (1-16:1, 2-16:1)	C37H70NO8P	0.6879385	s_3712	0.6879385	C16:1:2
+r_3999	phosphatidylethanolamine	positional	erm	s_3187	phosphatidylethanolamine (1-18:0, 2-16:1)	C39H76NO8P	0.71800814	s_3712	0.71800814	C16:1:1,C18:0:1
+r_4000	phosphatidylethanolamine	positional	erm	s_3189	phosphatidylethanolamine (1-18:1, 2-16:1)	C39H74NO8P	0.71599226	s_3712	0.71599226	C16:1:1,C18:1:1
+r_4001	phosphatidylethanolamine	positional	erm	s_3191	phosphatidylethanolamine (1-16:0, 2-18:1)	C39H76NO8P	0.71800814	s_3712	0.71800814	C16:0:1,C18:1:1
+r_4002	phosphatidylethanolamine	positional	erm	s_3193	phosphatidylethanolamine (1-16:1, 2-18:1)	C39H74NO8P	0.71599226	s_3712	0.71599226	C16:1:1,C18:1:1
+r_4003	phosphatidylethanolamine	positional	erm	s_3195	phosphatidylethanolamine (1-18:0, 2-18:1)	C41H80NO8P	0.7460619	s_3712	0.7460619	C18:0:1,C18:1:1
+r_4004	phosphatidylethanolamine	positional	erm	s_3197	phosphatidylethanolamine (1-18:1, 2-18:1)	C41H78NO8P	0.74404602	s_3712	0.74404602	C18:1:2
+r_4098	phosphatidylglycerol	positional	mm	s_3227	phosphatidylglycerol (1-16:0, 2-16:1)	C38H73O10P	0.72096538	s_3736	0.72096538	C16:0:1,C16:1:1
+r_4099	phosphatidylglycerol	positional	mm	s_3229	phosphatidylglycerol (1-16:1, 2-16:1)	C38H71O10P	0.7189495	s_3736	0.7189495	C16:1:2
+r_4100	phosphatidylglycerol	positional	mm	s_3230	phosphatidylglycerol (1-18:0, 2-16:1)	C40H77O10P	0.74901914	s_3736	0.74901914	C16:1:1,C18:0:1
+r_4101	phosphatidylglycerol	positional	mm	s_3231	phosphatidylglycerol (1-18:1, 2-16:1)	C40H75O10P	0.74700326	s_3736	0.74700326	C16:1:1,C18:1:1
+r_4102	phosphatidylglycerol	positional	mm	s_3232	phosphatidylglycerol (1-16:0, 2-18:1)	C40H77O10P	0.74901914	s_3736	0.74901914	C16:0:1,C18:1:1
+r_4103	phosphatidylglycerol	positional	mm	s_3233	phosphatidylglycerol (1-16:1, 2-18:1)	C40H75O10P	0.74700326	s_3736	0.74700326	C16:1:1,C18:1:1
+r_4096	sn-2-acyl-1-lysophosphatidylinositol	positional	erm	s_3126	sn-2-acyl-1-lysophosphatidylinositol (16:1)	C25H47O12P	0.57061474	s_3734	0.5645671	C16:1:1
+r_4097	sn-2-acyl-1-lysophosphatidylinositol	positional	erm	s_3127	sn-2-acyl-1-lysophosphatidylinositol (18:1)	C27H51O12P	0.5986685	s_3734	0.59262086	C18:1:1
+r_4006	triglyceride	positional	erm	s_3011	triglyceride (1-16:0, 2-16:1, 3-16:0)	C51H96O6	0.80531964	s_3713	0.80531964	C16:0:2,C16:1:1
+r_4007	triglyceride	positional	erm	s_3012	triglyceride (1-16:0, 2-18:1, 3-16:0)	C53H100O6	0.8333734	s_3713	0.8333734	C16:0:2,C18:1:1
+r_4008	triglyceride	positional	erm	s_3013	triglyceride (1-16:1, 2-16:1, 3-16:0)	C51H94O6	0.80330376	s_3713	0.80330376	C16:0:1,C16:1:2
+r_4009	triglyceride	positional	erm	s_3014	triglyceride (1-16:1, 2-18:1, 3-16:0)	C53H98O6	0.83135752	s_3713	0.83135752	C16:0:1,C16:1:1,C18:1:1
+r_4010	triglyceride	positional	erm	s_3015	triglyceride (1-18:0, 2-16:1, 3-16:0)	C53H100O6	0.8333734	s_3713	0.8333734	C16:0:1,C16:1:1,C18:0:1
+r_4011	triglyceride	positional	erm	s_3016	triglyceride (1-18:0, 2-18:1, 3-16:0)	C55H104O6	0.86142716	s_3713	0.86142716	C16:0:1,C18:0:1,C18:1:1
+r_4012	triglyceride	positional	erm	s_3017	triglyceride (1-18:1, 2-16:1, 3-16:0)	C53H98O6	0.83135752	s_3713	0.83135752	C16:0:1,C16:1:1,C18:1:1
+r_4013	triglyceride	positional	erm	s_3018	triglyceride (1-18:1, 2-18:1, 3-16:0)	C55H102O6	0.85941128	s_3713	0.85941128	C16:0:1,C18:1:2
+r_4014	triglyceride	positional	erm	s_3019	triglyceride (1-16:0, 2-16:1, 3-16:1)	C51H94O6	0.80330376	s_3713	0.80330376	C16:0:1,C16:1:2
+r_4015	triglyceride	positional	erm	s_3020	triglyceride (1-16:0, 2-18:1, 3-16:1)	C53H98O6	0.83135752	s_3713	0.83135752	C16:0:1,C16:1:1,C18:1:1
+r_4016	triglyceride	positional	erm	s_3021	triglyceride (1-16:1, 2-16:1, 3-16:1)	C51H92O6	0.80128788	s_3713	0.80128788	C16:1:3
+r_4017	triglyceride	positional	erm	s_3022	triglyceride (1-16:1, 2-18:1, 3-16:1)	C53H96O6	0.82934164	s_3713	0.82934164	C16:1:2,C18:1:1
+r_4018	triglyceride	positional	erm	s_3023	triglyceride (1-18:0, 2-16:1, 3-16:1)	C53H98O6	0.83135752	s_3713	0.83135752	C16:1:2,C18:0:1
+r_4019	triglyceride	positional	erm	s_3024	triglyceride (1-18:0, 2-18:1, 3-16:1)	C55H102O6	0.85941128	s_3713	0.85941128	C16:1:1,C18:0:1,C18:1:1
+r_4020	triglyceride	positional	erm	s_3025	triglyceride (1-18:1, 2-16:1, 3-16:1)	C53H96O6	0.82934164	s_3713	0.82934164	C16:1:2,C18:1:1
+r_4021	triglyceride	positional	erm	s_3026	triglyceride (1-18:1, 2-18:1, 3-16:1)	C55H100O6	0.8573954	s_3713	0.8573954	C16:1:1,C18:1:2
+r_4022	triglyceride	positional	erm	s_3027	triglyceride (1-16:0, 2-16:1, 3-18:0)	C53H100O6	0.8333734	s_3713	0.8333734	C16:0:1,C16:1:1,C18:0:1
+r_4023	triglyceride	positional	erm	s_3028	triglyceride (1-16:0, 2-18:1, 3-18:0)	C55H104O6	0.86142716	s_3713	0.86142716	C16:0:1,C18:0:1,C18:1:1
+r_4024	triglyceride	positional	erm	s_3029	triglyceride (1-16:1, 2-16:1, 3-18:0)	C53H98O6	0.83135752	s_3713	0.83135752	C16:1:2,C18:0:1
+r_4025	triglyceride	positional	erm	s_3030	triglyceride (1-16:1, 2-18:1, 3-18:0)	C55H102O6	0.85941128	s_3713	0.85941128	C16:1:1,C18:0:1,C18:1:1
+r_4026	triglyceride	positional	erm	s_3031	triglyceride (1-18:0, 2-16:1, 3-18:0)	C55H104O6	0.86142716	s_3713	0.86142716	C16:1:1,C18:0:2
+r_4027	triglyceride	positional	erm	s_3032	triglyceride (1-18:0, 2-18:1, 3-18:0)	C57H108O6	0.88948092	s_3713	0.88948092	C18:0:2,C18:1:1
+r_4028	triglyceride	positional	erm	s_3033	triglyceride (1-18:1, 2-16:1, 3-18:0)	C55H102O6	0.85941128	s_3713	0.85941128	C16:1:1,C18:0:1,C18:1:1
+r_4029	triglyceride	positional	erm	s_3034	triglyceride (1-18:1, 2-18:1, 3-18:0)	C57H106O6	0.88746504	s_3713	0.88746504	C18:0:1,C18:1:2
+r_4030	triglyceride	positional	erm	s_3035	triglyceride (1-16:0, 2-16:1, 3-18:1)	C53H98O6	0.83135752	s_3713	0.83135752	C16:0:1,C16:1:1,C18:1:1
+r_4031	triglyceride	positional	erm	s_3036	triglyceride (1-16:0, 2-18:1, 3-18:1)	C55H102O6	0.85941128	s_3713	0.85941128	C16:0:1,C18:1:2
+r_4032	triglyceride	positional	erm	s_3037	triglyceride (1-16:1, 2-16:1, 3-18:1)	C53H96O6	0.82934164	s_3713	0.82934164	C16:1:2,C18:1:1
+r_4033	triglyceride	positional	erm	s_3038	triglyceride (1-16:1, 2-18:1, 3-18:1)	C55H100O6	0.8573954	s_3713	0.8573954	C16:1:1,C18:1:2
+r_4034	triglyceride	positional	erm	s_3039	triglyceride (1-18:0, 2-16:1, 3-18:1)	C55H102O6	0.85941128	s_3713	0.85941128	C16:1:1,C18:0:1,C18:1:1
+r_4035	triglyceride	positional	erm	s_3040	triglyceride (1-18:0, 2-18:1, 3-18:1)	C57H106O6	0.88746504	s_3713	0.88746504	C18:0:1,C18:1:2
+r_4036	triglyceride	positional	erm	s_3041	triglyceride (1-18:1, 2-16:1, 3-18:1)	C55H100O6	0.8573954	s_3713	0.8573954	C16:1:1,C18:1:2
+r_4037	triglyceride	positional	erm	s_3042	triglyceride (1-18:1, 2-18:1, 3-18:1)	C57H104O6	0.88544916	s_3713	0.88544916	C18:1:3
