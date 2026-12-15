@@ -12,6 +12,23 @@ document holds for the current release.
 a pooled acyl-CoA at a fixed ratio (category C in `lipid-formulation-survey-2020-2026.md`). A
 *SLIME model* has chain-specific lipid species and SLIME reactions (category D).
 
+## Design principle: the pooled model is the one most people use
+
+Most work, including curation, uses the pooled model. Where the pooled and the SLIME side
+pull in different directions, the pooled model's usability decides. In practice:
+
+- **No chain-specific lipid metabolites**, in any compartment and in any class (lyso classes
+  included). Special cases are decided one at a time; the current one is the sphingolipids,
+  see "Excluded classes".
+- **No SLIME artefacts:** no backbone or chain pseudo-metabolites, no SLIME split reactions,
+  no `slm_`, `slr_` or `sls_` ids.
+- **The pooled model is complete on its own.** It simulates without the config; the config is
+  needed only to run `slimer` and to change the lipid composition.
+- **Readable names and R-group formulas are preferred.** Merged reactions get names without
+  chain annotation, pooling reactions get readable names, and class metabolites carry
+  R-group formulas so that lipid reactions are element-balanced. This is a preference, not a
+  hard rule.
+
 ## What 9.1.1 settles
 
 9.1.1 ships `yeastgem`, a cobrapy-based Python interface with a CI pipeline, and
@@ -81,7 +98,7 @@ slimer(pooled model, config, condition)  ->  SLIME model             (whenever a
 - **`unslimer` records everything the collapse removes**, so that `slimer` can restore it:
   species ids, names and formulas, SLIME reaction ids, the original ids, names and GPRs of
   reactions that the merge in the pooled model combines, and the reactions the chain-balance rule cannot
-  expand (written to `lipid_exceptions.tsv`).
+  expand (written to `lipids/exceptions.tsv`).
 - `unslimer` may transform in place. It runs once on a known model, and its result is checked
   by rebuilding the SLIME model from it (see "Acceptance tests").
 
@@ -104,7 +121,7 @@ adding a row never changes the id of another object.
 - The parent number is the numeric part of the pooled-model id (`s_1346` gives `1346`). This
   requires numeric `s_` and `r_` ids in the pooled model (decision 9).
 - A chain code is the carbon count in two digits followed by the number of double bonds in
-  one digit (`16:0` gives `160`). `lipid_chains.tsv` has a `code` column that overrides it
+  one digit (`16:0` gives `160`). The `code` field of a chain in `config.yml` overrides it
   for chains outside that pattern, for example hydroxylated or branched chains.
 - Chain codes are written in positional order (sn-1, sn-2, ...) and are never sorted, because
   PC(1-16:0, 2-18:1) and PC(1-18:1, 2-16:0) are different species.
@@ -212,56 +229,83 @@ r_4041  biomass pseudoreaction:  ... + 1 lipid[c] + ...  ->  biomass
 
 ## Config
 
-The config is part of yeast-GEM: a `lipids:` section in `data/yeastgem/config.yml` holds the
-classes, the chains and the link to the lipid biomass component. The larger tables are TSV
-files that the section references, under `data/yeastgem/lipids/`. Until the config moves to
+The config is part of yeast-GEM: a `lipids:` section in `data/yeastgem/config.yml`, plus TSV
+files under `data/yeastgem/lipids/` that the section references. Until the config moves to
 yeast-GEM, this repository uses the same folder layout.
 
-Structure and measured data are separate, because they change on completely different
-timescales. Structure is curated once per organism; abundances change per strain, per
-condition, per paper.
+Structure and measured data are in separate files: structure is curated once per organism;
+abundances change per strain, condition and dataset.
 
-### Structure: changes rarely
+### `config.yml`, section `lipids:`
 
-**`lipid_classes.tsv`**: one row per lipid class:
+```yaml
+lipids:
+  tables: lipids/                  # TSV folder, relative to data/yeastgem/
+  default_condition: REF           # column of the abundance files used by default
+  pooled_biomass_rxn: r_2108       # mmol lipid pseudoreaction in the pooled model
+  slime_layer:                     # ids slimer uses for the SLIME biomass layer
+    backbone_rxn: r_4063
+    chain_rxn: r_4065
+    merge_rxn: r_2108
+    backbone_exchange: r_4062
+    chain_exchange: r_4064
+    backbone_met: s_3746
+    chain_met: s_3747
+    lipid_met: s_1096
+  chains:
+    - {label: "16:0", formula: C16H32O2, chain_met: s_3740, acyl_coa: [s_2789], fatty_acid: [s_1286]}
+    - {label: "16:1", formula: C16H30O2, chain_met: s_3741, acyl_coa: [s_2819], fatty_acid: [s_1293]}
+    - {label: "18:0", formula: C18H36O2, chain_met: s_3742, acyl_coa: [s_2791], fatty_acid: [s_1449]}
+    - {label: "18:1", formula: C18H34O2, chain_met: s_3743, acyl_coa: [s_2821], fatty_acid: [s_1260]}
+  excluded_classes: [ceramide, inositol-P-ceramide, mannosylinositol phosphorylceramide,
+                     inositol phosphomannosylinositol phosphoceramide,
+                     long-chain base, long-chain base phosphate]
+```
+
+- `chains[].formula` is the formula of the free fatty acid. Molecular weights are computed
+  from formulas, never configured.
+- `chains[].code` (optional) overrides the chain code used in default ids; without it, `16:0`
+  gives `160`.
+- `acyl_coa` and `fatty_acid` are lists because a chain can have more than one metabolite,
+  for example `palmitoleoyl-CoA` and `palmitoleoyl-CoA(4-)`. The example ids above are the
+  [erm] and [c] metabolites; `unslimer` writes the complete lists.
+
+### `lipids/classes.tsv`: one row per lipid class
 
 | column | meaning |
 |---|---|
-| `class` | `phosphatidylcholine` |
-| `backbone_met` | id of the backbone metabolite, e.g. `s_1346` |
-| `backbone_formula` | pseudo-formula of the backbone |
-| `formula_offset` | per-class correction, see below |
-| `n_positions` | how many acyl positions the class carries |
-| `comps` | compartments this class exists in |
+| `class` | class name, e.g. `phosphatidylcholine` |
+| `positions` | number of acyl positions |
+| `name_style` | how species names are built: `positional` (`(1-16:0, 2-18:1)`), `single` (`(18:1)`), or `lookup` (the species name identifies the chain, e.g. `ergosteryl oleate`) |
+| `backbone_formula` | formula of the class without its acyl chains |
+| `formula_offset` | per-class correction to backbone + chains, e.g. `O` for PC |
+| `split_comp` | compartment of the SLIME split reactions; empty means none |
+| `biomass_met` | class metabolite consumed by the lipid pseudoreaction; empty if the class is not in biomass |
 
-**`lipid_chains.tsv`**: one row per acyl chain:
+About 30 rows for yeast-GEM: the classes in `r_4063`, the other di- and triacyl classes
+(phosphoinositides, CDP-DAG, PGP, MLCL, PG, PMME, PDME), and the lyso classes (LPA, LPC, LPE,
+LPS, LPI, sn-2-acyl lyso-PI, MAG, acyl-DHAP).
 
-| column | meaning |
-|---|---|
-| `label` | `16:0`, `18:1`, … |
-| `formula` | chain formula as a free fatty acid, e.g. `C16H32O2` |
-| `coa_met` | the model's acyl-CoA metabolite name, e.g. `palmitoyl-CoA` |
-| `fa_met` | the free fatty acid name, e.g. `palmitate` |
-| `code` | chain code used in default ids; empty means the derived code (`16:0` gives `160`) |
+### `lipids/species.tsv`: one row per species
 
-Molecular weights are computed from formulas, never configured.
-
-**`lipid_species.tsv`**: one row per species; this is the list of allowed chain
-configurations.
+One row per class, compartment and chain configuration (about 700 rows for yeast-GEM). This is
+also the list of allowed chain configurations.
 
 | column | meaning |
 |---|---|
-| `class` | lipid class, as in `lipid_classes.tsv` |
+| `class` | lipid class, as in `classes.tsv` |
 | `comp` | compartment |
 | `chains` | chain labels in positional order, e.g. `16:0;18:1` |
 | `parent_met` | *referenced*: the class metabolite in the pooled model |
 | `met_id` | *created*: species id; empty means the default id |
 | `name` | species name; empty means the name built from class and chains |
-| `split_rxn_id` | *created*: id of the SLIME split reaction; empty means the default id |
+| `formula` | species formula; empty means backbone + chains + offset |
+| `split_rxn_id` | *created*: id of the SLIME split reaction; used only when `comp` is the class's `split_comp`; empty means the default id |
 
-**`lipid_reactions.tsv`**: one row per expanded reaction whose id, name or GPR is not the
-default. `unslimer` writes a row for every reaction of the published model, including the
-reactions that the merge in the pooled model combines.
+### `lipids/reactions.tsv`: one row per expanded reaction with a non-default id, name or GPR
+
+`unslimer` writes a row for every chain-specific reaction of the published model (about 1500
+rows), including the reactions that the merge in the pooled model combines.
 
 | column | meaning |
 |---|---|
@@ -271,29 +315,41 @@ reactions that the merge in the pooled model combines.
 | `name` | reaction name |
 | `gpr` | gene association, when it differs from the parent |
 
-**`lipid_exceptions.tsv`**: optional, one row per reaction the expander cannot resolve:
-reaction id, and either an explicit chain mapping or `skip`. Also carries explicit formulas
-for the species whose formula rule does not hold. Expected to be short; for yeast-GEM, the
-sphingolipid entry reactions and their species.
+### `lipids/exceptions.tsv`: reactions the expander cannot resolve
 
-**Formula offset.** Species formula is backbone + Σ chains for 138 of yeast-GEM's 186 SLIME
-species. The rest need one constant per class: PC `+O`, fatty acid `−H`, sn-2-acyl-lyso-PI
-`+H6`. The four sphingolipid classes are the exception: their offset varies *within* the
-class, because the long-chain base is hydroxylated independently of the acyl chain, so those
-species carry explicit formulas in `lipid_exceptions.tsv`.
+| column | meaning |
+|---|---|
+| `parent_rxn` | *referenced*: the reaction in the pooled model |
+| `action` | `skip` (do not expand) or `map` |
+| `mapping` | for `map`: the chain configuration of each lipid participant |
 
-### Measured data: changes often
+`unslimer` writes this file by expanding the pooled model and comparing the result with the
+published model.
 
-Mirrors the per-condition layout already in `data/lipidData_Lahtvee2017.csv` and
-`data/chainData_Lahtvee2017.csv`: one row per component, one column per condition.
+### Measured data: `lipids/class_abundance.tsv` and `lipids/chain_abundance.tsv`
 
-**`lipid_abundance.tsv`**: class abundances, g/gDW, one column per condition.
-**`chain_abundance.tsv`**: chain (FAME) abundances, g/gDW, one column per condition.
+One row per class or chain, one column per condition, values in g/gDW, in the layout of
+`data/lipidData_Lahtvee2017.csv` and `data/chainData_Lahtvee2017.csv`. A new dataset adds
+columns. Both files name classes and chains only, so the same data apply to the pooled and the
+SLIME model.
 
-Neither file knows anything about model structure beyond the class or chain name, so the same
-dataset applies to a pooled or a SLIME model unchanged. That is the point of separating them:
-refitting a model to a new lipidomics dataset should never touch the structure files, and
-should not require regenerating anything.
+### Excluded classes
+
+Classes in `excluded_classes` are not collapsed, pooled or expanded: their species stay as
+they are in the pooled model, and `slimer` adds no split reactions for them. For yeast-GEM
+these are the sphingolipids and the long-chain bases and their phosphates. In 9.1.x their 44
+SLIME reactions carry no flux, their cytoplasmic backbones (`s_3722` to `s_3725`, `s_3727`,
+`s_3729`) have no consuming reaction, and sphingolipids are not in biomass. The sphingolipid
+layer needs curation first; this is recorded in yeast-GEM issue #289. The acceptance test
+reports their split reactions and the C24:0 and C26:0 chain metabolites as expected
+differences.
+
+### Formula rule
+
+Species formula is backbone + chains + class offset for 138 of yeast-GEM's 186 SLIME species;
+the remaining non-sphingolipid ones need one constant per class: PC `+O`, fatty acid `-H`,
+sn-2-acyl-lyso-PI `+H6`. A species whose formula follows neither rule carries it in the
+`formula` column of `species.tsv`.
 
 ## Functions
 
@@ -309,7 +365,7 @@ slimer(model, config, condition)                -> SLIME model
 3. Replaces the SLIME biomass layer (`r_4063`, `r_4065`, the merge reaction) with the mmol
    lipid pseudoreaction `r_2108` (see "Pooled model biomass layout").
 4. Writes the config: structure files from the model, abundance files from `r_4063` and
-   `r_4065`, and `lipid_exceptions.tsv` by expanding the pooled model again and comparing the
+   `r_4065`, and `lipids/exceptions.tsv` by expanding the pooled model again and comparing the
    result with the input.
 
 `slimer`:
@@ -362,11 +418,12 @@ all species and SLIME reactions.
 2. **The pooled model collapses the backbone into the class metabolite**: no separate backbone
    metabolites in the pooled model. Biomass uses the mmol layout in "Pooled model biomass
    layout".
-3. **Sphingolipids**: not fixed here; raised as a yeast-GEM issue for curation.
+3. **Sphingolipids and long-chain bases are excluded** from the config until curated; see
+   "Excluded classes" and yeast-GEM issue #289.
 4. **Config lives in this repo first, moving into `data/yeastgem/` of yeast-GEM once stable.**
 5. **Ambiguity gets a switch**: `--strict` fails and names the reaction, `--first-match`
    takes the first allowed configuration. Strict is the default.
-6. **`unslimer` generates `lipid_exceptions.tsv`** by diffing its own expansion against the
+6. **`unslimer` generates `lipids/exceptions.tsv`** by diffing its own expansion against the
    published model, so exceptions are discovered rather than hunted for.
 
 ### Merge specification
