@@ -39,12 +39,10 @@ them.** That decides several things this document had left open.
   do not maintain an independent implementation *in this repo*.
 
 **Biomass coupling.** yeast-GEM `develop` (the 9.1.2 line) reads its biomass layout from
-`data/yeastgem/config.yml`. The `lipid_backbone` component lists the lipid chain pseudoreaction
-under `scale_with`, so `raven_toolbox.biomass.scale_biomass` and `rescale_pseudoreaction` scale
-both pseudoreactions together and `yeastgem/biomass.py` no longer special-cases them. A pooled
-model has neither `r_4063` nor `r_4065`, so a lipid component configured for the SLIME
-layout does not apply to it; the `config.yml` of a pooled model has to name the class terms of `r_4041`
-instead. In the SLIME model, `slimer` writes the abundances into `r_4063` and `r_4065`.
+`data/yeastgem/config.yml`. In the SLIME model the `lipid_backbone` component lists the lipid
+chain pseudoreaction under `scale_with`, so `raven_toolbox.biomass.scale_biomass` and
+`rescale_pseudoreaction` scale both pseudoreactions together. The pooled model uses the
+layout in "Pooled model biomass layout", so its lipid component is `r_2108` instead.
 
 ## Decisions taken
 
@@ -60,6 +58,9 @@ instead. In the SLIME model, `slimer` writes the abundances into `r_4063` and `r
 | 8 | Default ids for objects `slimer` creates | Content-addressed, see "Id policy". |
 | 9 | Ids for objects `unslimer` adds to the pooled model | Next free numeric `s_` and `r_` ids. |
 | 10 | Equality test | `slimer(unslimer(published))` against `published`, with `raven_toolbox.comparison.diff_models`. |
+| 11 | Lipid biomass layout of the pooled model | A lipid pseudoreaction in mmol, as in yeast-GEM 8.0.2, see "Pooled model biomass layout". |
+| 12 | Where the config lives | A `lipids:` section in yeast-GEM's `data/yeastgem/config.yml`, plus TSV files it references. |
+| 13 | Ergosterol coefficient in `r_4063` | Migrated unchanged, then corrected in a separate curation. |
 
 ## Roles of the two tools
 
@@ -179,7 +180,42 @@ Two conventions the model already follows, which the builder needs to know:
 **`lipid_transport.tsv` disappears entirely.** A transport never changes chains, so it is the
 purest case of the propagation rule; the generic transports already in the model expand 1:1.
 
+## Pooled model biomass layout
+
+```
+r_2108  lipid pseudoreaction:  a PC[c] + b PE[c] + ... + e ergosterol[c] + ...  ->  lipid[c]   (mmol/gDW)
+r_4041  biomass pseudoreaction:  ... + 1 lipid[c] + ...  ->  biomass
+```
+
+- This is the layout of yeast-GEM 8.0.2, the last release before SLIME, with the same ids
+  `r_2108` and `s_1096`. It is also the pattern of every other biomass component in yeast-GEM
+  (protein, carbohydrate, RNA, DNA, cofactor, ion: real metabolites in mmol, one component
+  metabolite, consumed once by `r_4041`) and of `xLIPID` in iYali.
+- Class metabolites carry R-group formulas, as in 8.0.2 (PC `C10H19NO8PR2`, TAG `C6H5O6R3`,
+  fatty acid `CHO2R`). The pooled acyl-CoA carries R as well, so acylation reactions are
+  element-balanced.
+- The name-lookup classes (fatty acid, ergosterol ester, long-chain base, long-chain base
+  phosphate) follow the same rule: their pooled drain reactions produce the class metabolite
+  in mmol.
+- Coefficients are the measured class abundances (g/gDW) divided by the mean species MW of the
+  class. The mean species MW is computed from the backbone formula and the chain ratio in the
+  config; it is never stored. `slimer` writes the same abundances into `r_4063` in g/gDW.
+- R-group formulas give no MW, so `sum_biomass` cannot count lipid mass from formulas.
+  `yeastgem.config` and `yeastConfig.m` compute the mean species MW from the `lipids:` section
+  and pass it to the biomass functions. This requires `raven_toolbox.biomass` and RAVEN's
+  biomass functions to accept a MW per metabolite from the caller.
+- **Ergosterol.** In the SLIME model, `r_4063` gives ergosterol (`s_0666`, a real metabolite
+  in mmol) its g/gDW abundance, 0.026583, as the original SLIMEr does for every term. The model
+  makes 10.5 mg ergosterol per gDW and counts 26.6 mg. `unslimer` carries the value over
+  unchanged, so that the acceptance test compares like with like; a separate curation then
+  converts it (0.0670 mmol/gDW, growth 0.082843 to 0.080326 in `develop`).
+
 ## Config
+
+The config is part of yeast-GEM: a `lipids:` section in `data/yeastgem/config.yml` holds the
+classes, the chains and the link to the lipid biomass component. The larger tables are TSV
+files that the section references, under `data/yeastgem/lipids/`. Until the config moves to
+yeast-GEM, this repository uses the same folder layout.
 
 Structure and measured data are separate, because they change on completely different
 timescales. Structure is curated once per organism; abundances change per strain, per
@@ -270,7 +306,9 @@ slimer(model, config, condition)                -> SLIME model
 
 1. Collapses chain-specific species onto their class metabolites and pools the acyl chains.
 2. Merges the reactions that become identical (see "Merge specification").
-3. Writes the config: structure files from the model, abundance files from `r_4063` and
+3. Replaces the SLIME biomass layer (`r_4063`, `r_4065`, the merge reaction) with the mmol
+   lipid pseudoreaction `r_2108` (see "Pooled model biomass layout").
+4. Writes the config: structure files from the model, abundance files from `r_4063` and
    `r_4065`, and `lipid_exceptions.tsv` by expanding the pooled model again and comparing the
    result with the input.
 
@@ -279,7 +317,8 @@ slimer(model, config, condition)                -> SLIME model
 1. Refuses to run if the model already contains an id the config would create.
 2. Removes the artefacts of the pooled model: the acyl-CoA pools and their pooling and drain reactions.
 3. Expands every reaction that touches a configured lipid class, adds the species and the
-   SLIME split reactions, and adds `r_4063`, `r_4065` and `r_2108`.
+   SLIME split reactions, adds `r_4063` and `r_4065`, and rewrites `r_2108` as the reaction
+   that merges lipid backbone and lipid chain into lipid.
 4. Writes the abundances for `condition` into `r_4063` and `r_4065`.
 
 A new lipidomics dataset is a new column in the abundance files. It needs no change to the pooled
@@ -321,9 +360,10 @@ all species and SLIME reactions.
 
 1. **Duplicate reactions in the pooled model: merge, unioning GPRs.**
 2. **The pooled model collapses the backbone into the class metabolite**: no separate backbone
-   metabolites in the pooled model. See the caveat below.
+   metabolites in the pooled model. Biomass uses the mmol layout in "Pooled model biomass
+   layout".
 3. **Sphingolipids**: not fixed here; raised as a yeast-GEM issue for curation.
-4. **Config lives in this repo first, moving into `yeast-GEM/data/` once stable.**
+4. **Config lives in this repo first, moving into `data/yeastgem/` of yeast-GEM once stable.**
 5. **Ambiguity gets a switch**: `--strict` fails and names the reaction, `--first-match`
    takes the first allowed configuration. Strict is the default.
 6. **`unslimer` generates `lipid_exceptions.tsv`** by diffing its own expansion against the
@@ -353,21 +393,6 @@ an over-collapse, not a duplicate, and it belongs in the sphingolipid issue (3).
 Separately: **1434 reactions in the current pooled model still carry a chain configuration in their
 name** while their metabolites are generic. Stripping names during the merge fixes this.
 
-### Caveat on decision 2
-
-Collapsing the backbone into the class metabolite pulls against the "unified biomass
-structure" proposed in review, the one that gives the pooled model the same `r_4063` / `r_4065` /
-`r_2108` layout as the SLIME model and thereby deletes the g→mmol conversion and
-`biomass_class_mw.tsv`. With the backbone collapsed, biomass consumes the class metabolite in
-mmol, so the conversion stays, and the two abundance files stay coupled through the mean
-species MW.
-
-A middle option exists: collapse the *metabolite* but keep a per-class drain
-(`PC[c] -> 0.7511 lipid_backbone[c]`), which is the pattern the name-lookup classes already
-use (`oleate -> 0.28146 fatty acid backbone`). Biomass then works in grams, the conversion
-disappears, and no per-class backbone metabolite is introduced. Undecided.
-
 ## Still open
 
 - Does the SLIME model ship as a release artefact built in CI, so no user ever runs a converter?
-- Unified biomass structure, per the caveat above.
