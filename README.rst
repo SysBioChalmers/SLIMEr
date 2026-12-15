@@ -19,6 +19,12 @@ Required Software:
 -  The `COBRA toolbox for MATLAB <https://github.com/opencobra/cobratoolbox>`__.
 -  For performing the lipid validation: `optGpSampler <http://cs.ru.nl/~wmegchel/optGpSampler/>`__ downloaded and unzipped in `/simulations`. Make sure the path to your solver is in your system path variable.
 
+Required Software for ``unslimer/``:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+-  MATLAB scripts (``unslimer.m``, ``reslimer.m``): the `RAVEN Toolbox <https://github.com/CompMetEng/RAVEN>`__ (3.0.0b3), for ``readYAMLmodel`` and ``writeYAMLmodel``.
+-  Python scripts (``unslimer.py``, ``reslimer.py``): `raven-toolbox <https://github.com/CompMetEng/raven-toolbox>`__ (3.0.0b3) and ``ruamel.yaml``.
+
 Dependencies - Recommended Software:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

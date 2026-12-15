@@ -1,0 +1,183 @@
+{
+  "round": "2026-08-20 completion of the interrupted oleaginous-yeast deep-reads",
+  "method": "direct inspection of published model files (SBML/YAML/JSON/MAT) and GitHub repository contents; paper text used only where no model file was reachable",
+  "supersedes": "entries for the same models in FINDINGS.json and SURVEY_DISTINCT.json",
+  "findings": [
+    {
+      "model_name": "iYali (iYali4 / iYali4.1.2 / iYali 4.2.0)",
+      "organism": "Yarrowia lipolytica",
+      "year": "2016-2024",
+      "prior_category": "C_generic_acyl_pool_restrictive",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CONFIRMED",
+      "evidence_type": "model_file",
+      "evidence_source": "SysBioChalmers/Yarrowia_lipolytica_W29-GEM model/iYali.txt",
+      "evidence": "Eight fixed-ratio pooling reactions xPOOL_AC_{EM,LP,MM} and xPOOL_FA_{EM,EN,LP,MI,MM}, e.g. xPOOL_AC_LP: 0.003 lauroyl-CoA + 0.002 myristoyl-CoA + 0.19 palmitoyl-CoA + 0.042 stearoyl-CoA + 0.515 oleoyl-CoA + 0.199 linoleoyl-CoA <=> 0.951 acyl-CoA[lp]. All acyltransferases consume the generic acyl-CoA. xLIPID supplies class coefficients to biomass."
+    },
+    {
+      "model_name": "iYLI647 (iYLI647_corr)",
+      "organism": "Yarrowia lipolytica",
+      "year": "2017",
+      "prior_category": "B_classes_fixed_composition",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CORRECTED",
+      "evidence_type": "model_file",
+      "evidence_source": "AgileBioFoundry/LstarkeyiGSM models/twoModels/iYLI647_corr.mat",
+      "evidence": "AGAT_SC (1-acyl-glycerol-3-phosphate acyltransferase): 0.01 1ag3p_SC + 0.27 pmtcoa + 0.17 hdcoa + 0.05 stcoa + 0.24 odecoa + 0.09 ocdycacoa + 0.02 dcacoa + 0.06 ddcacoa + 0.1 tdcoa --> 0.01 pa_SC. Measured FAME distribution is inlined in the acylation step; class metabolites are x100 pools (pc_SC, pe_SC, ps_SC, ptd1ino_SC, pa_SC, triglyc_SC) in biomass_C."
+    },
+    {
+      "model_name": "iYli21",
+      "organism": "Yarrowia lipolytica W29",
+      "year": "2022",
+      "prior_category": "B_classes_fixed_composition",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CORRECTED",
+      "evidence_type": "model_file",
+      "evidence_source": "Wheeldon-Lab/iyali26_gem data/iyli21.xml; Ampholyt/ppa-yli-comparison results/biomass_comparison/iYli21_biomass_metabolites.txt",
+      "evidence": "Model carries 'Acyl-CoAs pool', 'Fatty acids pool' and 'Lipids pool' subsystems (iYali lineage). biomass_C draws on R-group class metabolites, e.g. phosphatidylcholine_C10H18NO8PR2 [C_lp] at -0.000346, phosphatidylethanolamine [C_lp], triglyceride [C_lp], phosphatidyl-L-serine [C_em], PI [C_em], PA [C_lp], ergosterol, zymosterol."
+    },
+    {
+      "model_name": "iyali26_gem",
+      "organism": "Yarrowia lipolytica",
+      "year": "2026",
+      "prior_category": "not_in_survey",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "NEW",
+      "evidence_type": "model_file",
+      "evidence_source": "Wheeldon-Lab/iyali26_gem model.yml",
+      "evidence": "Retains the iYali pooling architecture unchanged: xBIOMASS, xLIPID, xPOOL_AC_{EM,LP,MM}, xPOOL_FA_{EM,EN,LP,MI,MM}. A 2026 model still shipping formulation C."
+    },
+    {
+      "model_name": "iNP636_Coleaginosus_ATCC20509",
+      "organism": "Cutaneotrichosporon oleaginosus ATCC 20509",
+      "year": "2021",
+      "prior_category": "C_generic_acyl_pool_restrictive",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CONFIRMED",
+      "evidence_type": "paper_quote",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7788717/",
+      "evidence": "The authors create 'an artificial acyl-CoA pool for lipid synthesis'; 'Coefficients of fatty acids in the acyl-CoA pool reaction represent their weight percentages in the lipid of C. oleaginosus ATCC 20509 according to data' — 25% C16:0, 10% C18:0, 57% C18:1, 7% C18:2. Phospholipid classes enter biomass with fixed weights; TAG 90% / phospholipid 10%."
+    },
+    {
+      "model_name": "iRhto1108 (Rt_IFO0880)",
+      "organism": "Rhodosporidium / Rhodotorula toruloides IFO0880",
+      "year": "2019",
+      "prior_category": "B_classes_fixed_composition",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CORRECTED",
+      "evidence_type": "model_file",
+      "evidence_source": "AgileBioFoundry/LstarkeyiGSM models/Rt_IFO0880.json",
+      "evidence": "LPCATer_RT: 0.37 ocdycacoa + 0.32 odecoa + 0.1 lnlncgcoa + 0.09 pmtcoa + 0.07 stcoa + 0.02 hpdcacoa + 0.02 ttccoa + 0.01 arachcoa + 0.01 1agpc_RT --> 0.01 pc_RT + coa. BIOMASS_RT draws on x100 pooled class metabolites (pc_RT_r formula C4040H7844N100O800P100, pe_RT_r, ps_RT_r, ergstest_RT_r, zymstest_RT_d) plus free sterols. Explicit-species names survive only in reaction names; the metabolites are pooled."
+    },
+    {
+      "model_name": "iLst996 / Lst (LstarkeyiGSM)",
+      "organism": "Lipomyces starkeyi NRRL Y-11557",
+      "year": "2024",
+      "prior_category": "conflicting: B_classes_fixed_composition / E_explicit_species / F_hybrid_other",
+      "verified_category": "C_generic_acyl_pool_restrictive",
+      "verdict": "CORRECTED",
+      "evidence_type": "model_file",
+      "evidence_source": "AgileBioFoundry/LstarkeyiGSM models/Lst_v0_4_forPUB.json",
+      "evidence": "LPCATer_LS: 0.45 odecoa + 0.37 pmtcoa + 0.12 stcoa + 0.04 hdcoa + 0.02 ocdycacoa + 0.01 1agpc_LS --> 0.01 pc_LS. BIOMASS_Ls uses the same x100 pooled class scaffold as Rt_IFO0880, from which the model was derived (see Notebooks/Step1_Lst_draft_model_from_Rt_IFO0880_initial_scaffold_forPUB.ipynb)."
+    },
+    {
+      "model_name": "lista-GEM",
+      "organism": "Lipomyces starkeyi",
+      "year": "2023",
+      "prior_category": "conflicting: D_SLIME_split / B / F",
+      "verified_category": "D_SLIME_split",
+      "verdict": "CONFIRMED_AND_DISAMBIGUATED",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/LabFisUFV/lista-GEM",
+      "evidence": "code/addSLIMEreactions.m, code/makeLipidRxns.m, data/reconstruction/SLIMERtemplates.txt, data/reconstruction/lipidTemplates.csv; template models data/templateModels/iYali.xml and rhto.xml. NOTE: lista-GEM and iLst996 are two DIFFERENT L. starkeyi models; the earlier conflicting deep-reads conflated them."
+    },
+    {
+      "model_name": "rhto-GEM",
+      "organism": "Rhodotorula toruloides",
+      "year": "2019",
+      "prior_category": "D_SLIME_split",
+      "verified_category": "D_SLIME_split",
+      "verdict": "CONFIRMED",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/SysBioChalmers/rhto-GEM",
+      "evidence": "ComplementaryScripts/reconstruction/addSLIMEreactions.m adds SLIME reactions from templates over chains 16:0, 16:1, 18:0, 18:1, 18:2, 18:3 with backbone MWs; r5_lipids_curation.m applies them."
+    },
+    {
+      "model_name": "ecRhtoGEM",
+      "organism": "Rhodotorula toruloides CCT 7815",
+      "year": "2023",
+      "prior_category": "D_SLIME_split / F_hybrid_other",
+      "verified_category": "D_SLIME_split",
+      "verdict": "CONFIRMED",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/alinarekena/ecRhtoGEM",
+      "evidence": "Retains the rhto-GEM SLIME layer: data/lipidChain.csv, data/lipidChain_adj_TAG.csv, data/lipidContent.txt, code/scaleLipidsRhto.m, code/loadLipidChainData.m. GECKO enzyme constraints sit on top of formulation D."
+    },
+    {
+      "model_name": "papla-GEM",
+      "organism": "Papiliotrema laurentii",
+      "year": "2022",
+      "prior_category": "not_in_survey",
+      "verified_category": "D_SLIME_split",
+      "verdict": "NEW",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/SysBioChalmers/papla-GEM",
+      "evidence": "code/lipidMetabolism/addSLIMEreactions.m"
+    },
+    {
+      "model_name": "hanpo-GEM",
+      "organism": "Ogataea (Hansenula) polymorpha",
+      "year": "2021-2024",
+      "prior_category": "not_in_survey",
+      "verified_category": "D_SLIME_split",
+      "verdict": "NEW",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/SysBioChalmers/hanpo-GEM",
+      "evidence": "code/lipidMetabolism/addSLIMEreactions.m, code/reconstructionProtocol.m"
+    },
+    {
+      "model_name": "dha-GEM",
+      "organism": "Debaryomyces hansenii",
+      "year": "2023",
+      "prior_category": "not_in_survey",
+      "verified_category": "D_SLIME_split",
+      "verdict": "NEW",
+      "evidence_type": "repository",
+      "evidence_source": "https://github.com/SysBioChalmers/dha-GEM",
+      "evidence": "code/lipidMetabolism/addSLIMEreactions.m"
+    },
+    {
+      "model_name": "Plant Lipid Module (PLM) in AraCore",
+      "organism": "Arabidopsis thaliana",
+      "year": "2023",
+      "prior_category": "D_SLIME_split",
+      "verified_category": "D_SLIME_split",
+      "verdict": "CONFIRMED",
+      "evidence_type": "paper_quote",
+      "evidence_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10425450/",
+      "evidence": "'The PLM also includes constraints on both lipid classes and acyl chain distributions following the SLIME approach, which we expanded to allow modeling of glycerolipids, glycerophospholipids, and wax monomers'; 'the stoichiometric coefficients for chain- and backbone-SLIME pseudo reactions were assigned according to' Sanchez et al. 2019. The only adoption of D found outside the RAVEN/yeast-GEM reconstruction toolchain."
+    },
+    {
+      "model_name": "yeast-GEM 9.1.0 (reference for D)",
+      "organism": "Saccharomyces cerevisiae",
+      "year": "2024-2026",
+      "prior_category": "D_SLIME_split",
+      "verified_category": "D_SLIME_split",
+      "verdict": "CONFIRMED",
+      "evidence_type": "model_file",
+      "evidence_source": "SysBioChalmers/yeast-GEM model/yeast-GEM.txt (local, main branch)",
+      "evidence": "186 reactions of the form specific species -> backbone + chains (e.g. r_3988: phosphatidylcholine (1-16:0, 2-16:1)[erm] => 0.73204 phosphatidylcholine backbone[erm] + 0.25643 C16:0 chain[c] + 0.25441 C16:1 chain[c]); r_4063 (8 backbone terms) and r_4065 (4 chain terms) constrain class and FAME distributions independently; r_2108 recombines them."
+    },
+    {
+      "model_name": "yeast-GEM-restrictive.yml (un-SLIMEr output)",
+      "organism": "Saccharomyces cerevisiae",
+      "year": "2026",
+      "prior_category": "C_generic_acyl_pool_restrictive (project's own label)",
+      "verified_category": "B_classes_fixed_composition",
+      "verdict": "CORRECTED",
+      "evidence_type": "model_file",
+      "evidence_source": "SLIMEr models/yeast-GEM-restrictive.yml (this repository)",
+      "evidence": "No acyl-chain pseudo-metabolites remain (every 'chain' string is a sphingoid long-chain base); r_4062/r_4063/r_4064/r_4065/r_2108 are absent; biomass r_4041 carries the eight class coefficients from r_4063; PC[erm] is producible by 16 routes and PA[erm] by 28, drawing on more than one acyl-CoA. No constraint ties the acyl distribution to FAME data, which is the SLIMEr paper's definition of the PERMISSIVE formulation, not the restrictive one. Consistent with the observed FBA ratio restrictive/SLIME = 1.019."
+    }
+  ]
+}
