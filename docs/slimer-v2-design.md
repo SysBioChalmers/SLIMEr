@@ -1,12 +1,16 @@
-# slimer v2 — design
+# slimer v2: design
 
-Status: draft for review. Targets **yeast-GEM 9.1.2** (`develop`, built against raven-toolbox 3.0.0b and RAVEN `develop3`). Supersedes the ad-hoc
+Status: draft for review. Targets **yeast-GEM 9.1.2** (`develop`, built against raven-toolbox and RAVEN 3.0.0b3). Supersedes the ad-hoc
 `unslimer.py` / `reslimer.py` pair, which was built to convert one model once and does not
 survive repeated use.
 
-The lipid layer is identical in 9.1.0, 9.1.1 and `develop` — 186 SLIME reactions, identical `r_4063`
-and `r_4065` coefficients, C24:0 and C26:0 still dead ends — so every measurement in this
+The lipid layer is identical in 9.1.0, 9.1.1 and `develop` (186 SLIME reactions, identical `r_4063`
+and `r_4065` coefficients, C24:0 and C26:0 still dead ends), so every measurement in this
 document holds for the current release.
+
+**Terms.** A *pooled model* has one metabolite per lipid class and draws all acyl chains from
+a pooled acyl-CoA at a fixed ratio (category C in `lipid-formulation-survey-2020-2026.md`). A
+*SLIME model* has chain-specific lipid species and SLIME reactions (category D).
 
 ## What 9.1.1 settles
 
@@ -24,9 +28,9 @@ them.** That decides several things this document had left open.
   uses it as a CI gate. Reuse it.
 - **Do not build a duplicate-reaction check.** `raven_toolbox.manipulation.find_duplicate_reactions`
   and `yeastgem/model_tests/find_duplicated_rxns.py` exist, which means the 16 identical
-  PC-producing reactions in C-mode will fail an existing test. That makes it a release
+  PC-producing reactions in the pooled model will fail an existing test. That makes it a release
   blocker, not a deferral.
-- **`set_composition` overlaps `raven_toolbox.biomass`**, which already has `BiomassConfig`,
+- **Setting the lipid composition of the pooled model overlaps `raven_toolbox.biomass`**, which already has `BiomassConfig`,
   `BiomassComponent`, `sum_biomass` and `rescale_pseudoreaction`. Whatever we build should be
   a lipid-aware configuration of that engine rather than a parallel one.
 - **A MATLAB counterpart is not a third implementation.** The established pattern is generic
@@ -37,76 +41,97 @@ them.** That decides several things this document had left open.
 **Biomass coupling.** yeast-GEM `develop` (the 9.1.2 line) reads its biomass layout from
 `data/yeastgem/config.yml`. The `lipid_backbone` component lists the lipid chain pseudoreaction
 under `scale_with`, so `raven_toolbox.biomass.scale_biomass` and `rescale_pseudoreaction` scale
-both pseudoreactions together and `yeastgem/biomass.py` no longer special-cases them. A C-mode
-model has neither `r_4063` nor `r_4065`, so a lipid component configured for the D-mode
-layout does not apply to it; a C-mode `config.yml` has to name the class terms of `r_4041`
-instead. `set_composition` has to cover both layouts.
+both pseudoreactions together and `yeastgem/biomass.py` no longer special-cases them. A pooled
+model has neither `r_4063` nor `r_4065`, so a lipid component configured for the SLIME
+layout does not apply to it; the `config.yml` of a pooled model has to name the class terms of `r_4041`
+instead. In the SLIME model, `slimer` writes the abundances into `r_4063` and `r_4065`.
 
 ## Decisions taken
 
 | # | question | decision |
 |---|---|---|
-| 1 | Is D derived or editable? | **Derived.** Regenerate, never merge edits back. |
+| 1 | Is the SLIME model derived or editable? | **Derived.** Regenerate, never merge edits back. |
 | 2 | Embedded species or additive layer? | **Embedded**, with the reaction expansion *derived* from chain balance rather than configured. |
-| 3 | Canonical yeast-GEM ids in the output? | Not required — ships as **version 10**. |
-| 4 | What happens to the acyl-CoA pool? | **Deleted** in D-mode; it is a C-mode artefact. |
-| 5 | Scope of `unslimer` | Only models this toolchain produced. |
-| 6 | Equality test | id set + stoichiometry hash, 9 significant figures. |
+| 3 | Canonical yeast-GEM ids in the output? | **Kept where they exist.** The config stores the 9.1.x id of every species and SLIME-related reaction, and `slimer` reuses them. |
+| 4 | What happens to the acyl-CoA pool? | **Deleted** in the SLIME model; it is an artefact of the pooled model. |
+| 5 | Which format is developed? | **Pooled.** The pooled model is the development version of yeast-GEM; lipid curation that concerns chains is done in the config. |
+| 6 | Role of `unslimer` | **One-off migration**, also available to users: converts a SLIME model to a pooled model and writes the config that `slimer` reads. |
 | 7 | Compartments | **Per-compartment**, as the templates already express. |
+| 8 | Default ids for objects `slimer` creates | Content-addressed, see "Id policy". |
+| 9 | Ids for objects `unslimer` adds to the pooled model | Next free numeric `s_` and `r_` ids. |
+| 10 | Equality test | `slimer(unslimer(published))` against `published`, with `raven_toolbox.comparison.diff_models`. |
 
-## The architecture: strip and build, in both directions
+## Roles of the two tools
 
-The failure mode of the current pair is that both functions *transform in place*. Every
-transformation has to be inverted exactly, and anything they touch outside their own
-namespace — the biomass reaction, the acyl pool, the acylation reactions — is a place where
-the inverse can drift. Three round trips reduced the model to an infeasible stub.
-
-v2 does not transform. Both directions are:
+The two tools are not inverses that a user chains repeatedly. They have different jobs:
 
 ```
-strip everything in the reserved namespace  ->  chain-agnostic core
-build the lipid network from the config     ->  C-mode or D-mode artefact
+unslimer(SLIME model)                    ->  pooled model + config   (once per SLIME model)
+slimer(pooled model, config, condition)  ->  SLIME model             (whenever a SLIME model is wanted)
 ```
 
-`slimer(model, config)` and `unslimer(model, config)` differ only in which mode they build.
-Reproducibility is then structural rather than a property to be tested for: any sequence of
-`slimer` and `unslimer` calls passes through the same core and rebuilds from the same config,
-so `slimer(unslimer(slimer(C)))` is byte-identical to `slimer(C)` by construction.
+- **The pooled model is the source of truth for metabolism.** Curators edit it like any other
+  yeast-GEM version.
+- **The config is the source of truth for chains.** It lists the lipid classes, the allowed
+  chain configurations, the chains, the exceptions and the measured abundances. Chain-related
+  curation edits the config, not a model.
+- **The SLIME model is derived.** `slimer` builds it from the pooled model and the config. Nothing edits a SLIME
+  model, so a SLIME model can always be rebuilt.
+- **`unslimer` records everything the collapse removes**, so that `slimer` can restore it:
+  species ids, names and formulas, SLIME reaction ids, the original ids, names and GPRs of
+  reactions that the merge in the pooled model combines, and the reactions the chain-balance rule cannot
+  expand (written to `lipid_exceptions.tsv`).
+- `unslimer` may transform in place. It runs once on a known model, and its result is checked
+  by rebuilding the SLIME model from it (see "Acceptance tests").
 
-The consequence is that **`unslimer` needs the config too.** The reserved-namespace suffix
-tells it what to delete; it cannot tell it what the deleted objects displaced. Given the
-config is one small directory that ships with the model, this is a good trade for making the
-round trip correct by construction rather than by careful inversion.
+## Id policy
 
-### C-mode and D-mode from one template set
+**Ids from the config always take precedence.** Every config row that creates an object has
+an id column. `unslimer` fills it with the published 9.1.x id, and a curator may fill it for a
+new row. A default id is generated only for an empty cell.
 
-The two modes are the same templates evaluated over different chain sets:
+**Default ids are content-addressed.** They are built from the parent object in the pooled model
+and the chain configuration, so the same pooled model and config always give the same ids, and
+adding a row never changes the id of another object.
 
-- **D-mode** evaluates each template once per chain combination listed for it, producing
-  chain-specific species, the SLIME reactions that split them, and `r_4063` / `r_4065` /
-  `r_2108`.
-- **C-mode** evaluates each template exactly once with a single pooled pseudo-chain: the
-  species name loses its `(1-CHAIN1, 2-CHAIN2)` suffix, `CHAINn_COA` resolves to the pooled
-  `acyl-CoA` metabolite rather than a specific acyl-CoA, and `CHAINn_ATE` to generic
-  `fatty acid`. The pooling reactions themselves are generated from the chain abundances.
+| object | format | example |
+|---|---|---|
+| species | `slm_<parent met number>_<chain codes>` | `slm_1346_160_181` |
+| expanded reaction | `slr_<parent rxn number>_<chain codes>` | `slr_0961_160_181` |
+| SLIME split reaction | `sls_<species tail>` | `sls_1346_160_181` |
 
-So the acyl pool is not something `slimer` deletes and `unslimer` reconstructs — it is simply
-what C-mode emits and D-mode does not.
+- The parent number is the numeric part of the pooled-model id (`s_1346` gives `1346`). This
+  requires numeric `s_` and `r_` ids in the pooled model (decision 9).
+- A chain code is the carbon count in two digits followed by the number of double bonds in
+  one digit (`16:0` gives `160`). `lipid_chains.tsv` has a `code` column that overrides it
+  for chains outside that pattern, for example hydroxylated or branched chains.
+- Chain codes are written in positional order (sn-1, sn-2, ...) and are never sorted, because
+  PC(1-16:0, 2-18:1) and PC(1-18:1, 2-16:0) are different species.
+- An expanded reaction takes the chain configuration of its participant with the most acyl
+  positions. When two participants have the same number of positions and different chains,
+  both configurations are appended.
+- The compartment is not part of the id; the parent metabolite already belongs to one
+  compartment.
+- The species tail is shared by a species and its SLIME split reaction, so either id gives
+  the other by exchanging the prefix.
+- No prefix starts with `s_` or `r_`, so RAVEN `generateNewIds` ignores these ids. It takes
+  the last id in text order and restarts at `0001` when that id is not a number.
+- Ids carry the marker; names do not.
 
-## Reserved namespace and id policy
+**Ids `unslimer` adds to the pooled model** (class metabolites in new compartments, pooled
+acyl-CoA metabolites, pooling and drain reactions) are the next free numeric `s_` and `r_`
+ids, assigned in a fixed order so that a rerun gives the same ids.
 
-- Marker lives in **metabolite and reaction ids only, never in names**. `phosphatidylcholine
-  backbone_slm` reads badly in a model; `s_1346` staying `phosphatidylcholine backbone` while
-  its id carries the marker does not.
-- Prefix `slm_`, not a suffix — the whole lipid layer then sorts together in any id-ordered
-  listing, which matters when reading a 4000-reaction model.
-- **The config assigns ids where it can.** A template row may name the id to use, so the
-  generated model can carry stable, meaningful ids (including yeast-GEM's originals where we
-  want them). The `slm_` namespace is the deterministic fallback for anything unnamed:
-  `slm_<class-slug>_<chain-config>_<comp>`, never a counter, so ids never depend on
-  iteration order.
-- Both functions **refuse to run** if the input already contains `slm_` ids that the config
-  does not account for.
+**Reserved ids.** The config distinguishes two kinds of id columns:
+
+- *created* ids: species, split reactions and expanded reactions that `slimer` adds;
+- *referenced* ids: the parent metabolites and reactions in the pooled model.
+
+A test in yeast-GEM checks every model version against the config: no created id is in the
+model, and every referenced id is. The first check keeps a curation from reusing an id that
+`slimer` will add; the second catches a parent that was renamed or deleted without updating
+the config. Until the config moves to yeast-GEM, the test runs in this repository against
+yeast-GEM `develop`.
 
 ## Reaction expansion is derived, not configured
 
@@ -128,16 +153,16 @@ model. One rule excludes all of them:
 > Expand a reaction only if it touches at least one metabolite belonging to a configured
 > lipid class.
 
-Of the remainder, the sterol-ester acyltransferases and hydrolases balance too — they encode
+Of the remainder, the sterol-ester acyltransferases and hydrolases balance too: they encode
 the chain in the metabolite *name* (`ergosteryl palmitoleate`) rather than a parenthesised
 configuration, which is the existing `name_lookup` convention. What is genuinely left is
 sphingolipid entry (ceramide synthases, ceramidases, serine palmitoyltransferase), GPI
-inositol acylation, and one putative esterase — under ten reactions.
+inositol acylation, and one putative esterase, under ten reactions.
 
 **So the algorithm is:** for each reaction touching a configured lipid class, match the
 substrate and product chain multisets, and pick each product's configuration from the list
 allowed for its class. Where a class has two allowed configurations with the same multiset,
-the match is ambiguous — the builder must **fail loudly and name the reaction** rather than
+the match is ambiguous; the builder must **fail loudly and name the reaction** rather than
 guess. The exceptions file exists to resolve exactly those cases, and it should stay near
 empty.
 
@@ -160,9 +185,9 @@ Structure and measured data are separate, because they change on completely diff
 timescales. Structure is curated once per organism; abundances change per strain, per
 condition, per paper.
 
-### Structure — changes rarely
+### Structure: changes rarely
 
-**`lipid_classes.tsv`** — one row per lipid class:
+**`lipid_classes.tsv`**: one row per lipid class:
 
 | column | meaning |
 |---|---|
@@ -172,9 +197,8 @@ condition, per paper.
 | `formula_offset` | per-class correction, see below |
 | `n_positions` | how many acyl positions the class carries |
 | `comps` | compartments this class exists in |
-| `chains` | the allowed chain combinations, one per column — this *is* the species list |
 
-**`lipid_chains.tsv`** — one row per acyl chain:
+**`lipid_chains.tsv`**: one row per acyl chain:
 
 | column | meaning |
 |---|---|
@@ -182,106 +206,133 @@ condition, per paper.
 | `formula` | chain formula as a free fatty acid, e.g. `C16H32O2` |
 | `coa_met` | the model's acyl-CoA metabolite name, e.g. `palmitoyl-CoA` |
 | `fa_met` | the free fatty acid name, e.g. `palmitate` |
+| `code` | chain code used in default ids; empty means the derived code (`16:0` gives `160`) |
 
 Molecular weights are computed from formulas, never configured.
 
-**`lipid_exceptions.tsv`** — optional, one row per reaction the expander cannot resolve:
+**`lipid_species.tsv`**: one row per species; this is the list of allowed chain
+configurations.
+
+| column | meaning |
+|---|---|
+| `class` | lipid class, as in `lipid_classes.tsv` |
+| `comp` | compartment |
+| `chains` | chain labels in positional order, e.g. `16:0;18:1` |
+| `parent_met` | *referenced*: the class metabolite in the pooled model |
+| `met_id` | *created*: species id; empty means the default id |
+| `name` | species name; empty means the name built from class and chains |
+| `split_rxn_id` | *created*: id of the SLIME split reaction; empty means the default id |
+
+**`lipid_reactions.tsv`**: one row per expanded reaction whose id, name or GPR is not the
+default. `unslimer` writes a row for every reaction of the published model, including the
+reactions that the merge in the pooled model combines.
+
+| column | meaning |
+|---|---|
+| `parent_rxn` | *referenced*: the reaction in the pooled model |
+| `chains` | chain configuration that selects this expansion |
+| `rxn_id` | *created*: reaction id |
+| `name` | reaction name |
+| `gpr` | gene association, when it differs from the parent |
+
+**`lipid_exceptions.tsv`**: optional, one row per reaction the expander cannot resolve:
 reaction id, and either an explicit chain mapping or `skip`. Also carries explicit formulas
 for the species whose formula rule does not hold. Expected to be short; for yeast-GEM, the
 sphingolipid entry reactions and their species.
 
 **Formula offset.** Species formula is backbone + Σ chains for 138 of yeast-GEM's 186 SLIME
 species. The rest need one constant per class: PC `+O`, fatty acid `−H`, sn-2-acyl-lyso-PI
-`+H6`. The four sphingolipid classes are the exception — their offset varies *within* the
+`+H6`. The four sphingolipid classes are the exception: their offset varies *within* the
 class, because the long-chain base is hydroxylated independently of the acyl chain, so those
 species carry explicit formulas in `lipid_exceptions.tsv`.
 
-### Measured data — changes often, applies to either mode
+### Measured data: changes often
 
 Mirrors the per-condition layout already in `data/lipidData_Lahtvee2017.csv` and
 `data/chainData_Lahtvee2017.csv`: one row per component, one column per condition.
 
-**`lipid_abundance.tsv`** — class abundances, g/gDW, one column per condition.
-**`chain_abundance.tsv`** — chain (FAME) abundances, g/gDW, one column per condition.
+**`lipid_abundance.tsv`**: class abundances, g/gDW, one column per condition.
+**`chain_abundance.tsv`**: chain (FAME) abundances, g/gDW, one column per condition.
 
 Neither file knows anything about model structure beyond the class or chain name, so the same
-dataset applies to a C-mode or a D-mode model unchanged. That is the point of separating them:
+dataset applies to a pooled or a SLIME model unchanged. That is the point of separating them:
 refitting a model to a new lipidomics dataset should never touch the structure files, and
 should not require regenerating anything.
 
 ## Functions
 
 ```
-slimer(model, structure)                        -> D-mode model
-unslimer(model, structure)                      -> C-mode model
-set_composition(model, abundances, condition)   -> same model, new lipid numbers
+unslimer(model)                                 -> pooled model, config
+slimer(model, config, condition)                -> SLIME model
 ```
 
-Equality is `raven_toolbox.comparison.diff_models`, not a hash of our own.
+`unslimer`:
 
-Both conversion functions:
+1. Collapses chain-specific species onto their class metabolites and pools the acyl chains.
+2. Merges the reactions that become identical (see "Merge specification").
+3. Writes the config: structure files from the model, abundance files from `r_4063` and
+   `r_4065`, and `lipid_exceptions.tsv` by expanding the pooled model again and comparing the
+   result with the input.
 
-1. Refuse to run on an input with unaccounted `slm_` ids.
-2. Strip every reserved-namespace metabolite and reaction, leaving the chain-agnostic core.
-3. Rebuild the lipid network in the requested mode from the structure config.
-4. Report the resulting `model_hash`.
+`slimer`:
 
-Neither reads a number off the model, so `x/mw*mw` round-trip drift never arises.
+1. Refuses to run if the model already contains an id the config would create.
+2. Removes the artefacts of the pooled model: the acyl-CoA pools and their pooling and drain reactions.
+3. Expands every reaction that touches a configured lipid class, adds the species and the
+   SLIME split reactions, and adds `r_4063`, `r_4065` and `r_2108`.
+4. Writes the abundances for `condition` into `r_4063` and `r_4065`.
 
-`set_composition` is the third function and the reason abundances are separate files. It
-detects which mode the model is in and writes the numbers accordingly — `r_4063` and `r_4065`
-in D-mode, the biomass class terms and the pooling ratios in C-mode — and touches nothing
-else. This is the same split as `changeLipidComp.m` / `changeChainComp.m` in the original
-SLIMEr, and it means swapping in a new lipidomics dataset is one call against whichever model
-you already have, with no regeneration.
+A new lipidomics dataset is a new column in the abundance files. It needs no change to the pooled
+model and no rerun of `unslimer`.
 
 ## Acceptance tests
 
+On the published SLIME model `published` (yeast-GEM 9.1.x):
+
 ```
-hash(unslimer(slimer(C)))          == hash(C)
-hash(slimer(unslimer(slimer(C))))  == hash(slimer(C))
+diff_models(slimer(unslimer(published), config), published)  ->  no differences
 ```
 
-Implemented with `raven_toolbox.comparison.diff_models`, which already backs the round-trip
-gate in yeast-GEM's CI. Plus, on the D-mode model:
+`diff_models` is `raven_toolbox.comparison.diff_models`, which already backs the round-trip
+gate in yeast-GEM's CI. A difference means the config is missing information, and the fix
+goes into `unslimer`. Plus, on the SLIME model:
 
-- growth within a stated tolerance of the C-mode model;
+- growth within a stated tolerance of the pooled model;
 - chain distribution pinned to the configured FAME profile (FVA width at optimum);
 - no chain-mass generation: total `r_4065` inflow is bounded at fixed growth.
 
 ## Migration
 
-`unslimer` no longer converts a foreign SLIME model, so the yeast-GEM 9.1.0 → v10 step is a
-**separate one-off tool**, `import_slime`. It takes the published model and emits both the
-C-mode model and the initial config, which is how the ~90 config rows get written without
-anyone typing them. Hand-authoring is only for a new organism, and there the existing
-rhto-GEM/lista-GEM configs are the worked examples.
+The step from yeast-GEM 9.1.x to the first pooled version is one `unslimer` run on the
+released model. It writes the pooled model and the initial config, so the config rows do not have
+to be typed. For a new organism the config is written by hand, with the rhto-GEM and
+lista-GEM configs as examples.
 
-## What shipping v10 as C costs
+## What shipping v10 as a pooled model costs
 
 Worth stating plainly, since it is the visible consequence for users: relative to 9.1.0, the
-C-mode model drops 642 chain-specific metabolites and 186 SLIME reactions (2748 → 2160 mets,
+pooled model drops 642 chain-specific metabolites and 186 SLIME reactions (2748 → 2160 mets,
 4102 → 3920 reactions in the current prototype). Scripts that reference a species id such as
 `s_3545`, or a SLIME reaction id, will break. Reaction ids for the rest of metabolism are
-unaffected. Anyone needing the old shape runs `slimer` and gets a D model back — structurally
-similar to 9.1.0, though not id-identical.
+unaffected. Anyone needing the old shape runs `slimer` and gets a SLIME model back with the 9.1.x ids of
+all species and SLIME reactions.
 
 ## Resolved
 
-1. **Duplicate reactions in C-mode — merge, unioning GPRs.**
-2. **C-mode collapses the backbone into the class metabolite** — no separate backbone
-   metabolites in C-mode. See the caveat below.
-3. **Sphingolipids** — not fixed here; raised as a yeast-GEM issue for curation.
+1. **Duplicate reactions in the pooled model: merge, unioning GPRs.**
+2. **The pooled model collapses the backbone into the class metabolite**: no separate backbone
+   metabolites in the pooled model. See the caveat below.
+3. **Sphingolipids**: not fixed here; raised as a yeast-GEM issue for curation.
 4. **Config lives in this repo first, moving into `yeast-GEM/data/` once stable.**
-5. **Ambiguity gets a switch** — `--strict` fails and names the reaction, `--first-match`
+5. **Ambiguity gets a switch**: `--strict` fails and names the reaction, `--first-match`
    takes the first allowed configuration. Strict is the default.
-6. **The importer generates `lipid_exceptions.tsv`** by diffing its own expansion against the
+6. **`unslimer` generates `lipid_exceptions.tsv`** by diffing its own expansion against the
    published model, so exceptions are discovered rather than hunted for.
 
 ### Merge specification
 
-Measured on the C model built from 9.1.1: **144 duplicate groups covering 1272 reactions.**
-Merging takes C-mode from 3923 to **2651 reactions** — a third of the model, far more than the
+Measured on the pooled model built from 9.1.1: **144 duplicate groups covering 1272 reactions.**
+Merging takes the pooled model from 3923 to **2651 reactions**, a third of the model, far more than the
 16 PC producers first noticed.
 
 - **Group key:** identical stoichiometry plus identical bounds.
@@ -290,8 +341,8 @@ Merging takes C-mode from 3923 to **2651 reactions** — a third of the model, f
 - **Name:** strip the chain annotation. 142 of the 144 groups have names that agree exactly
   once stripped, which is the check that the merge is sound.
 - **GPR:** union with `or`. Only 7 groups actually contain distinct GPRs, so this is nearly a
-  no-op — but it has to be done, or gene associations are silently lost.
-- **Do not merge a group whose stripped names still differ** — fail and report it.
+  no-op, but it has to be done, or gene associations are silently lost.
+- **Do not merge a group whose stripped names still differ**: fail and report it.
 
 Two groups fail that last test, and both are sphingolipid reactions: `inositolphosphotransferase`
 over MIPC-A / MIPC-B / MIPC-B′, and `IPC synthase` over ceramide-1 / ceramide-2 / ceramide-2′.
@@ -299,14 +350,14 @@ They are genuinely different reactions that became identical only because collap
 chain-specific species also erased the distinction between those sphingolipid subtypes. That is
 an over-collapse, not a duplicate, and it belongs in the sphingolipid issue (3).
 
-Separately: **1434 reactions in the current C model still carry a chain configuration in their
+Separately: **1434 reactions in the current pooled model still carry a chain configuration in their
 name** while their metabolites are generic. Stripping names during the merge fixes this.
 
 ### Caveat on decision 2
 
 Collapsing the backbone into the class metabolite pulls against the "unified biomass
-structure" proposed in review — the one that gives C-mode the same `r_4063` / `r_4065` /
-`r_2108` layout as D-mode and thereby deletes the g→mmol conversion and
+structure" proposed in review, the one that gives the pooled model the same `r_4063` / `r_4065` /
+`r_2108` layout as the SLIME model and thereby deletes the g→mmol conversion and
 `biomass_class_mw.tsv`. With the backbone collapsed, biomass consumes the class metabolite in
 mmol, so the conversion stays, and the two abundance files stay coupled through the mean
 species MW.
@@ -318,5 +369,5 @@ disappears, and no per-class backbone metabolite is introduced. Undecided.
 
 ## Still open
 
-- Does D ship as a release artefact built in CI, so no user ever runs a converter?
+- Does the SLIME model ship as a release artefact built in CI, so no user ever runs a converter?
 - Unified biomass structure, per the caveat above.
