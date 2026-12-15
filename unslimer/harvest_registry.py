@@ -14,7 +14,7 @@ Outputs (written to <repo>/registry/):
 Usage:
   python unslimer/harvest_registry.py [path-to-yeast-GEM.yml]
 
-Requires: raven_toolbox (pip install raven-toolbox), ruamel.yaml
+Requires: raven_toolbox (pip install raven-toolbox==3.0.0b3), ruamel.yaml
 """
 import csv
 import re

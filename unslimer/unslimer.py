@@ -29,6 +29,7 @@ Steps:
      from r_4063).
   5. Remove SLIME reactions.
   6. Add drain reactions for name_lookup species.
+  6b. Pool the acyl chains at the measured FAME ratio (see below).
   7. Remove SLIME-layer pseudo-reactions.
   8. Remove orphaned specific-species mets.
   9. Remove chain pseudo-mets and generic layer mets.
@@ -36,10 +37,21 @@ Steps:
 
 Backbone transport reactions are KEPT as generic lipid-class transports.
 
+Why step 6b matters:
+  Collapsing the species is only half of C.  With the chain layer gone and
+  nothing put in its place, the acyl distribution becomes a free variable —
+  the model can build every lipid from one acyl-CoA — which is the permissive
+  (B) formulation, not the restrictive one.  Step 6b restores the constraint
+  the way iYali and the other published C models do it: a generic acyl-CoA
+  metabolite per compartment, fed by a fixed-ratio pooling reaction whose
+  composition comes from r_4065, with the acylation reactions rewired onto it.
+  The transformation is recorded in registry/acyl_pool*.tsv so reslimer.py can
+  undo it.
+
 Usage:
   python unslimer/unslimer.py [input.yml] [output.yml]
 
-Requires: raven_toolbox (pip install raven-toolbox)
+Requires: raven_toolbox (pip install raven-toolbox==3.0.0b3)
 """
 import re
 import sys
@@ -65,6 +77,24 @@ SLIME_LAYER_RXNS    = {"r_4062", "r_4063", "r_4064", "r_4065", "r_2108"}
 GENERIC_LAYER_MET_IDS = {"s_3746", "s_3747", "s_1096"}
 
 CHAIN_MET_RE = re.compile(r"^C\d+:\d+ chain$")
+
+# Acyl chains constrained by r_4065, and the metabolites that carry them.
+# Pooling these at their measured molar ratio is what makes the output model
+# restrictive (C) rather than permissive (B): every lipid class then draws its
+# acyl groups from one distribution instead of choosing chains freely.
+CHAIN_ACYL_COA = {
+    "C16:0": ("palmitoyl-CoA",),
+    "C16:1": ("palmitoleoyl-CoA", "palmitoleoyl-CoA(4-)"),
+    "C18:0": ("stearoyl-CoA",),
+    "C18:1": ("oleoyl-CoA",),
+}
+# Free fatty acid name -> chain, used to pool the name_lookup drains.
+# Matched as a name suffix, so this also covers e.g. "ergosteryl oleate".
+FA_NAME_CHAIN = {
+    "palmitate": "C16:0", "palmitoleate": "C16:1",
+    "stearate": "C18:0",  "oleate": "C18:1",
+}
+_FA_NAMES_BY_LEN = sorted(FA_NAME_CHAIN, key=len, reverse=True)
 
 # Lipid classes handled by SLIME rxns
 POSITIONAL_CLASSES = frozenset({
@@ -149,6 +179,13 @@ def _build_full_backbone_mapping(model):
     new_backbone_mets = []
     new_bb_counter  = [0]  # mutable counter
 
+    # ---- Phase 0: register every existing backbone met by (class, compartment),
+    # so Phase 2 reuses it instead of creating a second met with the same name ----
+    for m in model.metabolites:
+        name = m.name or ""
+        if name.endswith(" backbone") and m.id not in GENERIC_LAYER_MET_IDS:
+            backbone_for.setdefault((name[:-len(" backbone")], m.compartment), m.id)
+
     # ---- Phase 1: parse SLIME reactions ----
     for rxn in model.reactions:
         if "SLIME rxn" not in (rxn.name or ""):
@@ -211,6 +248,228 @@ def _get_biomass_lipid_coefficients(model):
             if c < 0}
 
 
+def _class_mean_species_mw(model):
+    """
+    Mean species molecular weight per lipid class, {class_name: g/mmol}.
+
+    In a SLIME reaction the backbone coefficient is the *whole species* MW
+    (see registry/slime_reactions.tsv, where backbone_stoich ==
+    species_mw_g_per_mmol), so one unit of a backbone pseudo-met is one gram
+    of lipid.  Once the species are collapsed, the class metabolite is made by
+    ordinary reactions and is therefore counted in mmol, so the r_4063
+    coefficients — which are g/gDW — have to be divided by this weight to stay
+    the same amount of lipid.  Without that the model demands 20-40% less
+    lipid than the SLIME model it came from.
+    """
+    sums, counts = {}, {}
+    for rxn in model.reactions:
+        if "SLIME rxn" not in (rxn.name or ""):
+            continue
+        for m, c in rxn.metabolites.items():
+            if c > 0 and (m.name or "").endswith(" backbone"):
+                cls = m.name[: -len(" backbone")]
+                sums[cls] = sums.get(cls, 0.0) + c
+                counts[cls] = counts.get(cls, 0) + 1
+    return {cls: sums[cls] / counts[cls] for cls in sums}, counts
+
+
+def _get_chain_molar_amounts(model):
+    """
+    Molar amount of each acyl chain in the FAME constraint, {label: mmol/gDW}.
+
+    r_4065 coefficients are mass fractions (g chain / gDW); each SLIME reaction
+    carries the chain's molecular weight (g/mmol) as its stoichiometric
+    coefficient.  Dividing one by the other gives the molar amount, which is
+    what a pooling reaction needs.  Must be called before r_4065 is removed.
+    """
+    r4065 = model.reactions.get_by_id("r_4065")
+    mass  = {m: abs(c) for m, c in r4065.metabolites.items() if c < 0}
+
+    mw = {}
+    for rxn in model.reactions:
+        if "SLIME rxn" not in (rxn.name or ""):
+            continue
+        for m, c in rxn.metabolites.items():
+            if c > 0 and m in mass:
+                mw.setdefault(m, c)
+
+    return {(m.name or "").replace(" chain", "").strip(): g / mw[m]
+            for m, g in mass.items() if mw.get(m)}
+
+
+def _chain_of_species_name(name):
+    """Chain label for a species named after its fatty acid, else None."""
+    low = (name or "").lower()
+    for fa in _FA_NAMES_BY_LEN:
+        if low.endswith(fa):
+            return FA_NAME_CHAIN[fa]
+    return None
+
+
+def _renormalise(molar, labels):
+    """Molar fractions of `labels`, renormalised to sum to 1."""
+    total = sum(molar[l] for l in labels)
+    return {l: molar[l] / total for l in labels}
+
+
+# ---------------------------------------------------------------------------
+def _pool_acyl_chains(model, chain_molar, backbone_met_ids, drain_rxn_ids):
+    """
+    Constrain the acyl distribution to the measured FAME profile (formulation C).
+
+    Two things happen, mirroring iYali's xPOOL_AC_* / xPOOL_FA_* reactions:
+
+      1. Every compartment where acyl-CoA is incorporated into a lipid class gets
+         a generic `acyl-CoA` metabolite fed by a fixed-ratio pooling reaction,
+         and the acylation reactions there are rewired onto it.
+      2. Drain reactions whose species differ only in their acyl chain (free
+         fatty acids, ergosterol esters) are merged into one pooled drain at the
+         same fixed ratio.
+
+    Without this the converted model constrains lipid classes but leaves the
+    chain distribution free, which is the permissive (B) formulation.
+
+    Returns (pool_rows, rxn_rows) describing the transformation, so that
+    reslimer.py can reverse it.
+    """
+    coa_label = {}
+    for label, names in CHAIN_ACYL_COA.items():
+        if label not in chain_molar:
+            continue
+        for n in names:
+            coa_label[n] = label
+
+    # Which specific acyl-CoA carries which chain, per compartment
+    available = {}
+    for met in model.metabolites:
+        label = coa_label.get(met.name or "")
+        if label:
+            available.setdefault(met.compartment, {}).setdefault(label, met)
+
+    # Reactions where an acyl-CoA meets a lipid-class backbone.  Both directions
+    # count: a reversible acyltransferase run backwards releases acyl-CoA, and
+    # that release must follow the same distribution.
+    targets = []
+    for rxn in model.reactions:
+        if rxn.id in drain_rxn_ids:
+            continue
+        acyl = [(m, c) for m, c in rxn.metabolites.items()
+                if (m.name or "") in coa_label]
+        if not acyl:
+            continue
+        if not any(m.id in backbone_met_ids for m in rxn.metabolites):
+            continue
+        targets.append((rxn, acyl))
+
+    pool_rows, rxn_rows = [], []
+    pool_met_for = {}
+    n_swapped = 0
+
+    for comp in sorted({m.compartment for _, acyl in targets for m, _ in acyl}):
+        labels = sorted(available.get(comp, {}))
+        if len(labels) < 2:
+            print(f"  NOTE: [{comp}] carries only {labels} — left unpooled")
+            continue
+
+        fracs = _renormalise(chain_molar, labels)
+        pool  = cobra.Metabolite(id=f"s_acoa_{comp}", name="acyl-CoA",
+                                 formula=None, compartment=comp)
+        model.add_metabolites([pool])
+        pool_met_for[comp] = pool
+
+        pooling = cobra.Reaction(id=f"r_pool_acyl_{comp}",
+                                 name=f"acyl-CoA pool ({comp})",
+                                 lower_bound=-1000.0, upper_bound=1000.0)
+        model.add_reactions([pooling])
+        pooling.add_metabolites(
+            {available[comp][l]: -fracs[l] for l in labels} | {pool: 1.0}
+        )
+
+        missing = sorted(set(chain_molar) - set(labels))
+        note = f"  (renormalised — {', '.join(missing)} absent)" if missing else ""
+        print(f"  Pooled acyl-CoA in [{comp}]: "
+              + ", ".join(f"{l} {fracs[l]:.4f}" for l in labels) + note)
+
+        for l in labels:
+            pool_rows.append((pool.id, comp, l, available[comp][l].id,
+                              available[comp][l].name, f"{fracs[l]:.8f}"))
+
+    # Rewire the acylation reactions onto the pool
+    for rxn, acyl in targets:
+        for met, coeff in acyl:
+            pool = pool_met_for.get(met.compartment)
+            if pool is None:
+                continue
+            rxn.subtract_metabolites({met: coeff})
+            rxn.add_metabolites({pool: coeff}, combine=True)
+            rxn_rows.append((rxn.id, pool.id, met.id, f"{coeff:.10g}"))
+            n_swapped += 1
+    print(f"  Rewired {n_swapped} acyl-CoA terms in "
+          f"{len({r.id for r, _ in targets})} reactions onto the pools")
+
+    # Pool the name_lookup drains that differ only in acyl chain
+    groups = {}
+    for rxn in model.reactions:
+        if rxn.id not in drain_rxn_ids:
+            continue
+        subs  = [m for m, c in rxn.metabolites.items() if c < 0]
+        prods = [(m, c) for m, c in rxn.metabolites.items() if c > 0]
+        if len(subs) != 1 or len(prods) != 1:
+            continue
+        label = _chain_of_species_name(subs[0].name)
+        if label in chain_molar:
+            groups.setdefault(prods[0][0], []).append((rxn, subs[0], prods[0][1], label))
+
+    for bk_met, members in groups.items():
+        if len(members) < 2:
+            continue
+        fracs = _renormalise(chain_molar, [lab for *_, lab in members])
+        stoichs = {sp: -fracs[lab] for _, sp, _, lab in members}
+        stoichs[bk_met] = sum(fracs[lab] * bk_stoich
+                              for _, _, bk_stoich, lab in members)
+
+        pooled = cobra.Reaction(id=f"r_pool_drain_{bk_met.id}",
+                                name=f"{bk_met.name} pooled drain",
+                                lower_bound=0.0, upper_bound=1000.0)
+        model.add_reactions([pooled])
+        pooled.add_metabolites(stoichs)
+        model.remove_reactions([rxn for rxn, *_ in members])
+        print(f"  Pooled {len(members)} drains into {pooled.id} "
+              f"({bk_met.name}): "
+              + ", ".join(f"{lab} {fracs[lab]:.4f}" for *_, lab in members))
+
+    return pool_rows, rxn_rows
+
+
+def _write_pool_registry(pool_rows, rxn_rows, class_mw_rows):
+    """Record the pooling and the g->mmol conversion so reslimer.py can undo them."""
+    reg = REPO / "registry"
+    reg.mkdir(parents=True, exist_ok=True)
+
+    mw_file = reg / "biomass_class_mw.tsv"
+    with mw_file.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("class_name\tmet_id\tmean_species_mw_g_per_mmol\tn_species\n")
+        for row in class_mw_rows:
+            fh.write("\t".join(row) + "\n")
+    print(f"  Wrote {mw_file.relative_to(REPO)} ({len(class_mw_rows)} rows)")
+
+    comp_file = reg / "acyl_pool.tsv"
+    with comp_file.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("pool_met_id\tcompartment\tchain_label\tspecific_met_id\t"
+                 "specific_name\tmolar_fraction\n")
+        for row in pool_rows:
+            fh.write("\t".join(row) + "\n")
+
+    rxn_file = reg / "acyl_pool_rxns.tsv"
+    with rxn_file.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write("rxn_id\tpool_met_id\tspecific_met_id\tstoich\n")
+        for row in rxn_rows:
+            fh.write("\t".join(row) + "\n")
+
+    print(f"  Wrote {comp_file.relative_to(REPO)} ({len(pool_rows)} rows) and "
+          f"{rxn_file.relative_to(REPO)} ({len(rxn_rows)} rows)")
+
+
 # ---------------------------------------------------------------------------
 def unslimer(model):
     print(f"Model: {model.id}  rxns={len(model.reactions)}  mets={len(model.metabolites)}")
@@ -239,6 +498,15 @@ def unslimer(model):
     # Read biomass lipid-class stoichiometries from r_4063 BEFORE removing it
     biomass_lipid_stoichs = _get_biomass_lipid_coefficients(model)
     print(f"  Biomass lipid classes (from r_4063):   {len(biomass_lipid_stoichs)}")
+
+    # Read the FAME distribution from r_4065 BEFORE removing it — it becomes the
+    # composition of the acyl-CoA pools in step 6b
+    chain_molar = _get_chain_molar_amounts(model)
+    class_species_mw, class_species_n = _class_mean_species_mw(model)
+    total_molar = sum(chain_molar.values())
+    print(f"  Chain distribution (from r_4065):      "
+          + ", ".join(f"{l} {v / total_molar:.1%}"
+                      for l, v in sorted(chain_molar.items())))
 
     # ------------------------------------------------------------------
     # Step 2. Add new backbone mets to model
@@ -319,10 +587,26 @@ def unslimer(model):
     biomass   = model.reactions.get_by_id("r_4041")
     lipid_met = model.metabolites.get_by_id("s_1096")
     biomass.subtract_metabolites({lipid_met: 1.0})
+    class_mw_rows = []
     for class_met_id, stoich in biomass_lipid_stoichs.items():
         class_met = model.metabolites.get_by_id(class_met_id)
+        cls = (class_met.name or "").replace(" backbone", "")
+        # Name-lookup classes keep their drain reactions, which carry the species
+        # MW as their coefficient, so those mets stay gram-scaled.  Ergosterol is
+        # a real metabolite and is already in mmol.  Everything else is now made
+        # by ordinary reactions and has to be converted g -> mmol.
+        mw = None
+        if (class_met.name or "") not in _NAME_LOOKUP_BACKBONE_NAMES:
+            mw = class_species_mw.get(cls)
+        if mw:
+            stoich = stoich / mw
+            class_mw_rows.append((cls, class_met_id, f"{mw:.8f}",
+                                  str(class_species_n[cls])))
         biomass.add_metabolites({class_met: -stoich}, combine=True)
     print(f"  Biomass updated — consuming {len(biomass_lipid_stoichs)} class mets directly")
+    if class_mw_rows:
+        print("  Converted g/gDW -> mmol/gDW for "
+              + ", ".join(f"{c} (/{float(mw):.4f})" for c, _, mw, _ in class_mw_rows))
 
     # ------------------------------------------------------------------
     # Step 5. Remove SLIME reactions
@@ -334,7 +618,8 @@ def unslimer(model):
     # ------------------------------------------------------------------
     # Step 6. Add drain reactions for name_lookup class species
     # ------------------------------------------------------------------
-    added_drains = 0
+    added_drains  = 0
+    drain_rxn_ids = set()
     for sp_id, (bk_id, bk_stoich) in name_lookup_drains.items():
         sp_met = model.metabolites.get_by_id(sp_id)
         bk_met = model.metabolites.get_by_id(bk_id)
@@ -346,8 +631,17 @@ def unslimer(model):
         )
         model.add_reactions([drain])
         drain.add_metabolites({sp_met: -1.0, bk_met: bk_stoich})
+        drain_rxn_ids.add(drain.id)
         added_drains += 1
     print(f"  Added {added_drains} drain reactions for name-lookup species")
+
+    # ------------------------------------------------------------------
+    # Step 6b. Pool the acyl chains → formulation C
+    # ------------------------------------------------------------------
+    pool_rows, pool_rxn_rows = _pool_acyl_chains(
+        model, chain_molar, backbone_met_ids, drain_rxn_ids
+    )
+    _write_pool_registry(pool_rows, pool_rxn_rows, class_mw_rows)
 
     # ------------------------------------------------------------------
     # Step 7. Remove SLIME-layer pseudo-reactions
@@ -404,6 +698,22 @@ def unslimer(model):
 
     drain_mets = [m for m in model.metabolites if m.id in name_lookup_ids]
     print(f"  OK: {len(drain_mets)} name-lookup species retained (with drain rxns)")
+
+    # Every acyl group entering a lipid must now come from a pool, or the model
+    # is permissive (B) rather than restrictive (C).
+    pooled_comps = {r.id.rsplit("_", 1)[1] for r in model.reactions
+                    if r.id.startswith("r_pool_acyl_")}
+    coa_names = {n for names in CHAIN_ACYL_COA.values() for n in names}
+    leaked = [r.id for r in model.reactions
+              if any((m.name or "") in coa_names and m.compartment in pooled_comps
+                     for m in r.metabolites)
+              and any(m.id in backbone_met_ids for m in r.metabolites)
+              and not r.id.startswith("r_pool_acyl_")]
+    if leaked:
+        print(f"  WARN: {len(leaked)} lipid reactions still draw on a specific "
+              f"acyl-CoA: {leaked[:5]}")
+    else:
+        print("  OK: all lipid acylation draws on the pooled acyl-CoA")
 
     if "s_1096" in {m.id for m in model.metabolites}:
         print("  WARN: s_1096 (generic lipid) still in model!")

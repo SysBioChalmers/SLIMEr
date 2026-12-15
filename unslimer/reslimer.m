@@ -54,6 +54,27 @@ slimeTbl = readtable(fullfile(regDir, 'slime_reactions.tsv'), ...
 bbcTbl = readtable(fullfile(regDir, 'backbone_c.csv'), ...
     'FileType','text', 'Delimiter',',', 'TextType','string');
 
+% acyl_pool_rxns.tsv / biomass_class_mw.tsv: written by unslimer, describing the
+% formulation-C transformation that has to be undone here.  Absent when the
+% input model was produced by an older unslimer.
+poolRxnTbl = table();
+poolRxnFile = fullfile(regDir, 'acyl_pool_rxns.tsv');
+if isfile(poolRxnFile)
+    poolRxnTbl = readtable(poolRxnFile, 'FileType','text', ...
+        'Delimiter','\t', 'TextType','string');
+end
+classMwMap = containers.Map('KeyType','char','ValueType','double');
+classMwFile = fullfile(regDir, 'biomass_class_mw.tsv');
+if isfile(classMwFile)
+    classMwTbl = readtable(classMwFile, 'FileType','text', ...
+        'Delimiter','\t', 'TextType','string');
+    for k = 1:height(classMwTbl)
+        classMwMap(char(classMwTbl.class_name(k))) = classMwTbl.mean_species_mw_g_per_mmol(k);
+    end
+    fprintf('  Read g/mmol factors for %d classes from biomass_class_mw.tsv\n', ...
+            classMwMap.Count);
+end
+
 % Map: chain_label -> struct(met_id, formula, mw)
 chainLabelMap = containers.Map('KeyType','char','ValueType','any');
 for k = 1:height(chainMetsTbl)
@@ -79,17 +100,107 @@ fprintf('\nLoading %s ...\n', inputFile);
 model = readYAMLmodel(inputFile);
 fprintf('Model: %s  rxns=%d  mets=%d\n', model.id, numel(model.rxns), numel(model.mets));
 
+% readYAMLmodel drops trailing empty subSystems, which leaves the field shorter
+% than the reaction list and makes removeReactions fail on an out-of-range
+% delete.  Pad it back before touching any reaction.
+if isfield(model, 'subSystems') && numel(model.subSystems) < numel(model.rxns)
+    nested = ~isempty(model.subSystems) && iscell(model.subSystems{1});
+    for k = numel(model.subSystems)+1 : numel(model.rxns)
+        if nested
+            model.subSystems{k} = {''};
+        else
+            model.subSystems{k} = '';
+        end
+    end
+end
+
 biomassCol = find(strcmp(model.rxns, 'r_4041'));
 
-% Build nlInfo map: species_full_id -> {bk_full_id, bk_stoich} from drain rxns
+% -----------------------------------------------------------------------
+% Step 0. Undo the acyl-CoA pooling that unslimer applied for formulation C.
+%         The SLIME layer constrains the acyl distribution through r_4065, so
+%         leaving the pools in place would pin it twice.  acyl_pool_rxns.tsv
+%         records which specific acyl-CoA each reaction used before pooling,
+%         which is what makes the round trip exact.
+% -----------------------------------------------------------------------
+nRestored = 0; nMissing = 0;
+for k = 1:height(poolRxnTbl)
+    col  = find(strcmp(model.rxns, char(poolRxnTbl.rxn_id(k))), 1);
+    pRow = find(strcmp(model.mets, char(poolRxnTbl.pool_met_id(k))), 1);
+    sRow = find(strcmp(model.mets, char(poolRxnTbl.specific_met_id(k))), 1);
+    if isempty(col) || isempty(pRow) || isempty(sRow) || model.S(pRow, col) == 0
+        nMissing = nMissing + 1;
+        continue;
+    end
+    % readtable types this column as numeric or text depending on its contents
+    raw = poolRxnTbl.stoich(k);
+    if isnumeric(raw)
+        coeff = raw;
+    else
+        coeff = str2double(raw);
+    end
+    if ~isfinite(coeff)
+        nMissing = nMissing + 1;
+        continue;
+    end
+    model.S(sRow, col) = model.S(sRow, col) + coeff;
+    model.S(pRow, col) = model.S(pRow, col) - coeff;
+    nRestored = nRestored + 1;
+end
+poolRxnIds = model.rxns(startsWith(model.rxns, 'r_pool_acyl_'));
+if ~isempty(poolRxnIds)
+    model = removeReactions(model, poolRxnIds);
+    poolRows   = find(startsWith(model.mets, 's_acoa_'));
+    stillUsed  = false(size(poolRows));
+    for k = 1:numel(poolRows)
+        stillUsed(k) = any(model.S(poolRows(k), :) ~= 0);
+    end
+    nPoolMets = sum(~stillUsed);
+    if nPoolMets > 0
+        model = removeMets(model, model.mets(poolRows(~stillUsed)));
+    end
+else
+    nPoolMets = 0;
+end
+if height(poolRxnTbl) > 0
+    fprintf('  Un-pooled %d acyl-CoA terms; removed %d pooling rxns and %d pool mets', ...
+            nRestored, numel(poolRxnIds), nPoolMets);
+    if nMissing > 0
+        fprintf(' (%d rows no longer applicable)', nMissing);
+    end
+    fprintf('\n');
+else
+    fprintf('  INFO: no acyl_pool_rxns.tsv — model has no acyl-CoA pools to undo\n');
+end
+
+% Build nlInfo map: species_full_id -> {bk_full_id, bk_stoich} from drain rxns.
+% In the restrictive (C) model the drains of one class are merged into a single
+% pooled reaction, which no longer carries the per-species coefficient — that
+% comes from the registry instead (species MW == backbone stoich by construction).
+regMw = containers.Map('KeyType','char','ValueType','double');
+for k = 1:height(slimeTbl)
+    if strcmp(slimeTbl.naming_convention(k), "name_lookup")
+        regMw(char(slimeTbl.species_met_id(k))) = slimeTbl.species_mw_g_per_mmol(k);
+    end
+end
+
 nlInfo = containers.Map('KeyType','char','ValueType','any');
 for col = 1:numel(model.rxns)
-    if ~startsWith(model.rxns{col}, 'r_drain_'), continue; end
+    if ~startsWith(model.rxns{col}, 'r_drain_') && ...
+       ~startsWith(model.rxns{col}, 'r_pool_drain_'), continue; end
     sv  = full(model.S(:, col));
     spR = find(sv < 0);
     bkR = find(sv > 0);
-    if numel(spR) == 1 && numel(bkR) == 1
-        nlInfo(model.mets{spR}) = {model.mets{bkR}, sv(bkR)};
+    if numel(bkR) ~= 1, continue; end
+    for r = spR(:)'
+        if numel(spR) == 1
+            nlInfo(model.mets{r}) = {model.mets{bkR}, sv(bkR)};
+        else
+            origId = strtok(model.mets{r}, '[');
+            if isKey(regMw, origId)
+                nlInfo(model.mets{r}) = {model.mets{bkR}, regMw(origId)};
+            end
+        end
     end
 end
 
@@ -139,7 +250,12 @@ for ci = 1:numel(classes)
     bkCRow = find(strcmp(model.mets, bkCId));
     if isempty(bkCRow), continue; end
 
+    % unslimer stored this in mmol/gDW; the SLIME layer counts backbones in
+    % grams, so the g -> mmol conversion it applied is undone here.
     bmSt = -full(model.S(bkCRow, biomassCol));   % positive
+    if isKey(classMwMap, cls)
+        bmSt = bmSt * classMwMap(cls);
+    end
     if bmSt == 0
         fprintf('  INFO: %s not in biomass — skip\n', cls);
         continue;
@@ -235,13 +351,22 @@ for ci = 1:numel(nlClasses)
             sMetRows, sStoichs, 0, 1000);
         nNL = nNL + 1;
 
-        drainId = ['r_drain_', spOrigId];
-        if any(strcmp(model.rxns, drainId))
-            drainRm{end+1} = drainId;
+        % Queue the drain this species came through.  A pooled drain serves
+        % several species, so only queue it once.
+        for col = 1:numel(model.rxns)
+            if ~startsWith(model.rxns{col}, 'r_drain_') && ...
+               ~startsWith(model.rxns{col}, 'r_pool_drain_'), continue; end
+            if model.S(spRow, col) == 0, continue; end
+            if ~any(strcmp(drainRm, model.rxns{col}))
+                drainRm{end+1} = model.rxns{col}; %#ok<AGROW>
+            end
+            break;
         end
     end
 end
-model = removeReactions(model, drainRm);
+if ~isempty(drainRm)
+    model = removeReactions(model, drainRm);
+end
 fprintf('  Replaced %d drain rxns with %d name-lookup SLIME rxns\n', numel(drainRm), nNL);
 
 % -----------------------------------------------------------------------
@@ -321,7 +446,15 @@ fprintf('  Biomass: removed %d backbone terms, added s_1096 (-1.0)\n', numel(rea
 fprintf('\nResult: %s  rxns=%d  mets=%d\n', model.id, numel(model.rxns), numel(model.mets));
 fprintf('  SLIME reactions: %d\n', sum(contains(model.rxnNames, 'SLIME rxn')));
 fprintf('  s_1096 in biomass: %g\n', full(model.S(s1096Row, biomassCol)));
-nDrain = sum(startsWith(model.rxns, 'r_drain_'));
+nPool = sum(startsWith(model.rxns, 'r_pool_acyl_'));
+if nPool == 0
+    fprintf('  OK: acyl-CoA pools removed — chains constrained by r_4065 only\n');
+else
+    fprintf('  WARN: %d acyl-CoA pooling reactions remain\n', nPool);
+end
+
+nDrain = sum(startsWith(model.rxns, 'r_drain_')) + ...
+         sum(startsWith(model.rxns, 'r_pool_drain_'));
 if nDrain == 0
     fprintf('  OK: all drain reactions replaced\n');
 else

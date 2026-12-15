@@ -1,0 +1,11 @@
+pool_met_id	compartment	chain_label	specific_met_id	specific_name	molar_fraction
+s_acoa_erm	erm	C16:0	s_2789	palmitoyl-CoA	0.19274504
+s_acoa_erm	erm	C16:1	s_2819	palmitoleoyl-CoA(4-)	0.57014754
+s_acoa_erm	erm	C18:0	s_2791	stearoyl-CoA	0.04869560
+s_acoa_erm	erm	C18:1	s_2821	oleoyl-CoA	0.18841182
+s_acoa_lp	lp	C16:0	s_2847	palmitoyl-CoA	0.19274504
+s_acoa_lp	lp	C16:1	s_2849	palmitoleoyl-CoA(4-)	0.57014754
+s_acoa_lp	lp	C18:0	s_2851	stearoyl-CoA	0.04869560
+s_acoa_lp	lp	C18:1	s_2853	oleoyl-CoA	0.18841182
+s_acoa_mm	mm	C16:1	s_3320	palmitoleoyl-CoA(4-)	0.75161888
+s_acoa_mm	mm	C18:1	s_3322	oleoyl-CoA	0.24838112

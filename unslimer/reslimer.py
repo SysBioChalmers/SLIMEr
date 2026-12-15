@@ -5,6 +5,10 @@ Add a SLIME tracking layer to a restrictive-formulation yeast-GEM.
 Starting from the restrictive (C) model produced by unslimer.py, this script
 recreates the SLIME (D) formulation by:
 
+  0. Undoing the acyl-CoA pooling (registry/acyl_pool_rxns.tsv) and the per-class
+     g -> mmol conversion (registry/biomass_class_mw.tsv) that unslimer.py applied.
+     The SLIME layer constrains the acyl distribution through r_4065, so leaving
+     the pools in place would pin it twice.
   1. Adding chain pseudo-metabolites (C16:0, C16:1, C18:0, C18:1, C24:0, C26:0 [c]).
   2. Adding backbone pseudo-metabolites (one per lipid class, in [c]).
   3. For every positional/sphingo lipid class:
@@ -35,7 +39,7 @@ Usage:
   input.yml  – restrictive model (default: models/yeast-GEM-restrictive.yml)
   output.yml – SLIME output     (default: models/yeast-GEM-reslimed.yml)
 
-Requires: raven_toolbox (pip install raven-toolbox), ruamel.yaml
+Requires: raven_toolbox (pip install raven-toolbox==3.0.0b3), ruamel.yaml
 """
 import sys
 from pathlib import Path
@@ -85,25 +89,103 @@ def _slug(name):
     return name.replace(" ", "_").replace("-", "_").replace("(", "").replace(")", "").replace(",", "")
 
 
+def _read_tsv(path):
+    """Rows of a registry TSV as dicts; empty list if the file is absent."""
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as fh:
+        header = fh.readline().rstrip("\n").split("\t")
+        return [dict(zip(header, line.rstrip("\n").split("\t")))
+                for line in fh if line.strip()]
+
+
+def _unpool_acyl_chains(model):
+    """
+    Undo the acyl-CoA pooling that unslimer.py applied for formulation C.
+
+    The SLIME layer constrains the acyl distribution through r_4065, so leaving
+    the pools in place would pin it twice.  registry/acyl_pool_rxns.tsv records
+    which specific acyl-CoA each reaction used before pooling, which is what
+    makes the round trip exact.
+    """
+    rows = _read_tsv(REPO / "registry" / "acyl_pool_rxns.tsv")
+    if not rows:
+        print("  INFO: no acyl_pool_rxns.tsv — model has no acyl-CoA pools to undo")
+        return
+
+    restored, missing = 0, 0
+    for row in rows:
+        try:
+            rxn  = model.reactions.get_by_id(row["rxn_id"])
+            pool = model.metabolites.get_by_id(row["pool_met_id"])
+            spec = model.metabolites.get_by_id(row["specific_met_id"])
+        except KeyError:
+            missing += 1
+            continue
+        if pool not in rxn.metabolites:
+            missing += 1
+            continue
+        coeff = float(row["stoich"])
+        rxn.subtract_metabolites({pool: coeff})
+        rxn.add_metabolites({spec: coeff}, combine=True)
+        restored += 1
+
+    pool_rxns = [r for r in model.reactions if r.id.startswith("r_pool_acyl_")]
+    model.remove_reactions(pool_rxns)
+    pool_mets = [m for m in model.metabolites
+                 if m.id.startswith("s_acoa_") and not m.reactions]
+    model.remove_metabolites(pool_mets)
+
+    print(f"  Un-pooled {restored} acyl-CoA terms; removed {len(pool_rxns)} pooling "
+          f"rxns and {len(pool_mets)} pool mets"
+          + (f" ({missing} rows no longer applicable)" if missing else ""))
+
+
 # ---------------------------------------------------------------------------
 def reslimer(model, registry):
     print(f"Model: {model.id}  rxns={len(model.reactions)}  mets={len(model.metabolites)}")
 
-    # Identify existing drain reactions for name_lookup species
-    drain_ids = {r.id for r in model.reactions if r.id.startswith("r_drain_")}
+    # Undo the acyl-CoA pooling before rebuilding the SLIME layer
+    _unpool_acyl_chains(model)
 
-    # Map name_lookup species -> (backbone_met_id, backbone_stoich) from drains
+    # Per-class g -> mmol factors applied by unslimer.py when it wrote the
+    # biomass reaction; the SLIME layer works in grams, so they get undone.
+    class_mw = {row["class_name"]: float(row["mean_species_mw_g_per_mmol"])
+                for row in _read_tsv(REPO / "registry" / "biomass_class_mw.tsv")}
+    if class_mw:
+        print(f"  Read g/mmol factors for {len(class_mw)} classes from "
+              f"biomass_class_mw.tsv")
+
+    # Identify existing drain reactions for name_lookup species.  In the
+    # restrictive (C) model the drains of one class are merged into a single
+    # pooled reaction, so a drain may carry several species.
+    drain_ids = {r.id for r in model.reactions
+                 if r.id.startswith(("r_drain_", "r_pool_drain_"))}
+
+    # Map name_lookup species -> (backbone_met_id, backbone_stoich) from drains.
+    # A pooled drain no longer carries the per-species coefficient, so that comes
+    # from the registry instead (species MW == backbone stoich, by construction).
+    registry_mw = {}
+    for class_info in registry["lipid_classes"].values():
+        if class_info["naming_convention"] != "name_lookup":
+            continue
+        for sp_info in class_info["species"]:
+            registry_mw[sp_info["met_id"]] = sp_info.get("mw_g_per_mmol")
+
     name_lookup_info = {}   # sp_met_id -> {bk_met, bk_stoich}
     for rxn in model.reactions:
         if rxn.id not in drain_ids:
             continue
-        sp_mets  = [m for m, c in rxn.metabolites.items() if c < 0]
-        bk_mets  = [m for m, c in rxn.metabolites.items() if c > 0]
-        if len(sp_mets) == 1 and len(bk_mets) == 1:
-            sp = sp_mets[0]
-            bk = bk_mets[0]
-            bk_stoich = rxn.metabolites[bk]
-            name_lookup_info[sp.id] = {"bk_met": bk, "bk_stoich": bk_stoich}
+        sp_mets = [m for m, c in rxn.metabolites.items() if c < 0]
+        bk_mets = [m for m, c in rxn.metabolites.items() if c > 0]
+        if len(bk_mets) != 1:
+            continue
+        bk = bk_mets[0]
+        for sp in sp_mets:
+            bk_stoich = (rxn.metabolites[bk] if len(sp_mets) == 1
+                         else registry_mw.get(sp.id))
+            if bk_stoich:
+                name_lookup_info[sp.id] = {"bk_met": bk, "bk_stoich": bk_stoich}
 
     # ------------------------------------------------------------------
     # Step 1. Add chain pseudo-metabolites [c]
@@ -182,8 +264,10 @@ def reslimer(model, registry):
 
         backbone_c_met = model.metabolites.get_by_id(backbone_c_id)
 
-        # Biomass stoich for this class (used as r_4063 stoich)
+        # Biomass stoich for this class (used as r_4063 stoich).  unslimer.py
+        # stored it in mmol/gDW; the SLIME layer counts backbones in grams.
         bm_stoich = abs(biomass.metabolites.get(backbone_c_met, 0.0))
+        bm_stoich *= class_mw.get(class_name, 1.0)
         if bm_stoich == 0.0:
             print(f"  INFO: class '{class_name}' not in biomass — skipping SLIME layer")
             continue
@@ -273,10 +357,13 @@ def reslimer(model, registry):
             bk_met   = info["bk_met"]
             bk_stoich = info["bk_stoich"]
 
-            # Remove old drain reaction
+            # Remove the drain this species came through.  A pooled drain serves
+            # several species, so only queue it once.
             for rxn in list(model.reactions):
-                if rxn.id.startswith(f"r_drain_{sp_id}"):
-                    drains_to_remove.append(rxn)
+                if rxn.id in drain_ids and any(m.id == sp_id
+                                               for m in rxn.metabolites):
+                    if rxn not in drains_to_remove:
+                        drains_to_remove.append(rxn)
                     break
 
             # Add SLIME reaction: specific → backbone_met + chain_mets
@@ -431,11 +518,19 @@ def reslimer(model, registry):
     bm_1096_stoich = biomass.metabolites.get(s_1096, None)
     print(f"  s_1096 biomass stoich: {bm_1096_stoich}")
 
-    drain_remain = [r for r in model.reactions if r.id.startswith("r_drain_")]
+    drain_remain = [r for r in model.reactions
+                    if r.id.startswith(("r_drain_", "r_pool_drain_"))]
     if drain_remain:
-        print(f"  WARN: {len(drain_remain)} drain reactions remain")
+        print(f"  WARN: {len(drain_remain)} drain reactions remain: "
+              f"{[r.id for r in drain_remain][:5]}")
     else:
         print("  OK: all drain reactions replaced")
+
+    pool_remain = [r for r in model.reactions if r.id.startswith("r_pool_acyl_")]
+    if pool_remain:
+        print(f"  WARN: {len(pool_remain)} acyl-CoA pooling reactions remain")
+    else:
+        print("  OK: acyl-CoA pools removed — chains constrained by r_4065 only")
 
     return model
 
