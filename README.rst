@@ -25,6 +25,8 @@ Required Software for ``unslimer/``:
 -  MATLAB scripts (``unslimer.m``, ``reslimer.m``): the `RAVEN Toolbox <https://github.com/CompMetEng/RAVEN>`__ (3.0.0b3), for ``readYAMLmodel`` and ``writeYAMLmodel``.
 -  Python scripts (``unslimer.py``, ``reslimer.py``): `raven-toolbox <https://github.com/CompMetEng/raven-toolbox>`__ (3.0.0b3) and ``ruamel.yaml``.
 
+Version 2 of the converters is the Python package ``slimer/``. Its design is in `docs/slimer-v2-design.md <docs/slimer-v2-design.md>`__, and its status, use and remaining steps are in `docs/handover.md <docs/handover.md>`__.
+
 Dependencies - Recommended Software:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
