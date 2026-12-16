@@ -1,0 +1,701 @@
+class	comp	chains	parent_met	met_id	name	formula	split_rxn_id
+1,2-diacylglycerol 3-diphosphate	gm	16:0;16:1	s_4336	s_3624			
+1,2-diacylglycerol 3-diphosphate	gm	16:0;18:1	s_4336	s_3628			
+1,2-diacylglycerol 3-diphosphate	gm	16:1;16:1	s_4336	s_3625			
+1,2-diacylglycerol 3-diphosphate	gm	16:1;18:1	s_4336	s_3629			
+1,2-diacylglycerol 3-diphosphate	gm	18:0;16:1	s_4336	s_3626			
+1,2-diacylglycerol 3-diphosphate	gm	18:0;18:1	s_4336	s_3630			
+1,2-diacylglycerol 3-diphosphate	gm	18:1;16:1	s_4336	s_3627			
+1,2-diacylglycerol 3-diphosphate	gm	18:1;18:1	s_4336	s_3631			
+1,2-diacylglycerol 3-diphosphate	vm	16:0;16:1	s_4337	s_3616			
+1,2-diacylglycerol 3-diphosphate	vm	16:0;18:1	s_4337	s_3620			
+1,2-diacylglycerol 3-diphosphate	vm	16:1;16:1	s_4337	s_3617			
+1,2-diacylglycerol 3-diphosphate	vm	16:1;18:1	s_4337	s_3621			
+1,2-diacylglycerol 3-diphosphate	vm	18:0;16:1	s_4337	s_3618			
+1,2-diacylglycerol 3-diphosphate	vm	18:0;18:1	s_4337	s_3622			
+1,2-diacylglycerol 3-diphosphate	vm	18:1;16:1	s_4337	s_3619			
+1,2-diacylglycerol 3-diphosphate	vm	18:1;18:1	s_4337	s_3623			
+1-acyl-sn-glycerol 3-phosphate	c	16:0	s_4338	s_3632			
+1-acyl-sn-glycerol 3-phosphate	c	16:1	s_4338	s_3634			
+1-acyl-sn-glycerol 3-phosphate	c	18:0	s_4338	s_3636			
+1-acyl-sn-glycerol 3-phosphate	c	18:1	s_4338	s_3638			
+1-acyl-sn-glycerol 3-phosphate	erm	16:0	s_4339	s_2935			
+1-acyl-sn-glycerol 3-phosphate	erm	16:1	s_4339	s_2936			
+1-acyl-sn-glycerol 3-phosphate	erm	18:0	s_4339	s_2937			
+1-acyl-sn-glycerol 3-phosphate	erm	18:1	s_4339	s_2938			
+1-acyl-sn-glycerol 3-phosphate	gm	16:0	s_4340	s_3648			
+1-acyl-sn-glycerol 3-phosphate	gm	16:1	s_4340	s_3650			
+1-acyl-sn-glycerol 3-phosphate	gm	18:0	s_4340	s_3652			
+1-acyl-sn-glycerol 3-phosphate	gm	18:1	s_4340	s_3654			
+1-acyl-sn-glycerol 3-phosphate	lp	16:0	s_4341	s_2944			
+1-acyl-sn-glycerol 3-phosphate	lp	16:1	s_4341	s_2945			
+1-acyl-sn-glycerol 3-phosphate	lp	18:0	s_4341	s_2946			
+1-acyl-sn-glycerol 3-phosphate	lp	18:1	s_4341	s_2947			
+1-acyl-sn-glycerol 3-phosphate	vm	16:0	s_4342	s_3640			
+1-acyl-sn-glycerol 3-phosphate	vm	16:1	s_4342	s_3642			
+1-acyl-sn-glycerol 3-phosphate	vm	18:0	s_4342	s_3644			
+1-acyl-sn-glycerol 3-phosphate	vm	18:1	s_4342	s_3646			
+1-acylglycerophosphocholine	ce	16:0	s_4343	s_3450			
+1-acylglycerophosphocholine	ce	16:1	s_4343	s_3453			
+1-acylglycerophosphocholine	ce	18:0	s_4343	s_3455			
+1-acylglycerophosphocholine	ce	18:1	s_4343	s_3457			
+1-acylglycerophosphocholine	erm	16:0	s_4344	s_3428			
+1-acylglycerophosphocholine	erm	16:1	s_4344	s_3429			
+1-acylglycerophosphocholine	erm	18:0	s_4344	s_3430			
+1-acylglycerophosphocholine	erm	18:1	s_4344	s_3431			
+1-acylglycerophosphocholine	lp	16:0	s_4345	s_3694			
+1-acylglycerophosphocholine	lp	16:1	s_4345	s_3696			
+1-acylglycerophosphocholine	lp	18:0	s_4345	s_3698			
+1-acylglycerophosphocholine	lp	18:1	s_4345	s_3700			
+1-acylglycerophosphocholine	mm	16:0	s_4346	s_3297			
+1-acylglycerophosphocholine	mm	16:1	s_4346	s_3299			
+1-acylglycerophosphocholine	mm	18:0	s_4346	s_3301			
+1-acylglycerophosphocholine	mm	18:1	s_4346	s_3303			
+1-acylglycerophosphoethanolamine	ce	16:0	s_4347	s_3466			
+1-acylglycerophosphoethanolamine	ce	16:1	s_4347	s_3468			
+1-acylglycerophosphoethanolamine	ce	18:0	s_4347	s_3470			
+1-acylglycerophosphoethanolamine	ce	18:1	s_4347	s_3472			
+1-acylglycerophosphoethanolamine	erm	16:0	s_4348	s_3424			
+1-acylglycerophosphoethanolamine	erm	16:1	s_4348	s_3425			
+1-acylglycerophosphoethanolamine	erm	18:0	s_4348	s_3426			
+1-acylglycerophosphoethanolamine	erm	18:1	s_4348	s_3427			
+1-acylglycerophosphoethanolamine	lp	16:0	s_4349	s_3685			
+1-acylglycerophosphoethanolamine	lp	16:1	s_4349	s_3687			
+1-acylglycerophosphoethanolamine	lp	18:0	s_4349	s_3689			
+1-acylglycerophosphoethanolamine	lp	18:1	s_4349	s_3691			
+1-acylglycerophosphoinositol	ce	16:0	s_4350	s_3491			
+1-acylglycerophosphoinositol	ce	16:1	s_4350	s_3492			
+1-acylglycerophosphoinositol	ce	18:0	s_4350	s_3493			
+1-acylglycerophosphoinositol	ce	18:1	s_4350	s_3494			
+1-acylglycerophosphoserine	ce	16:0	s_4351	s_3479			
+1-acylglycerophosphoserine	ce	16:1	s_4351	s_3481			
+1-acylglycerophosphoserine	ce	18:0	s_4351	s_3483			
+1-acylglycerophosphoserine	ce	18:1	s_4351	s_3485			
+1-monoglyceride	c	16:0	s_4352	s_3633			
+1-monoglyceride	c	16:1	s_4352	s_3635			
+1-monoglyceride	c	18:0	s_4352	s_3637			
+1-monoglyceride	c	18:1	s_4352	s_3639			
+1-monoglyceride	gm	16:0	s_4353	s_3649			
+1-monoglyceride	gm	16:1	s_4353	s_3651			
+1-monoglyceride	gm	18:0	s_4353	s_3653			
+1-monoglyceride	gm	18:1	s_4353	s_3655			
+1-monoglyceride	lp	16:0	s_4354	s_3671			
+1-monoglyceride	lp	16:1	s_4354	s_3672			
+1-monoglyceride	lp	18:0	s_4354	s_3673			
+1-monoglyceride	lp	18:1	s_4354	s_3674			
+1-monoglyceride	m	16:0	s_4355	s_3676			
+1-monoglyceride	m	16:1	s_4355	s_3679			
+1-monoglyceride	m	18:0	s_4355	s_3681			
+1-monoglyceride	m	18:1	s_4355	s_3683			
+1-monoglyceride	vm	16:0	s_4356	s_3641			
+1-monoglyceride	vm	16:1	s_4356	s_3643			
+1-monoglyceride	vm	18:0	s_4356	s_3645			
+1-monoglyceride	vm	18:1	s_4356	s_3647			
+1-phosphatidyl-1D-myo-inositol	c	16:0;16:1	s_0089	s_3545			r_3963
+1-phosphatidyl-1D-myo-inositol	c	16:0;18:1	s_0089	s_3553			r_3967
+1-phosphatidyl-1D-myo-inositol	c	16:1;16:1	s_0089	s_3547			r_3964
+1-phosphatidyl-1D-myo-inositol	c	16:1;18:1	s_0089	s_3555			r_3968
+1-phosphatidyl-1D-myo-inositol	c	18:0;16:1	s_0089	s_3549			r_3965
+1-phosphatidyl-1D-myo-inositol	c	18:0;18:1	s_0089	s_3557			r_3969
+1-phosphatidyl-1D-myo-inositol	c	18:1;16:1	s_0089	s_3551			r_3966
+1-phosphatidyl-1D-myo-inositol	c	18:1;18:1	s_0089	s_3559			r_3970
+1-phosphatidyl-1D-myo-inositol	ce	16:0;16:1	s_4357	s_3323			
+1-phosphatidyl-1D-myo-inositol	ce	16:0;18:1	s_4357	s_3332			
+1-phosphatidyl-1D-myo-inositol	ce	16:1;16:1	s_4357	s_3326			
+1-phosphatidyl-1D-myo-inositol	ce	16:1;18:1	s_4357	s_3334			
+1-phosphatidyl-1D-myo-inositol	ce	18:0;16:1	s_4357	s_3328			
+1-phosphatidyl-1D-myo-inositol	ce	18:0;18:1	s_4357	s_3336			
+1-phosphatidyl-1D-myo-inositol	ce	18:1;16:1	s_4357	s_3330			
+1-phosphatidyl-1D-myo-inositol	ce	18:1;18:1	s_4357	s_3338			
+1-phosphatidyl-1D-myo-inositol	erm	16:0;16:1	s_4358	s_3118			
+1-phosphatidyl-1D-myo-inositol	erm	16:0;18:1	s_4358	s_3122			
+1-phosphatidyl-1D-myo-inositol	erm	16:1;16:1	s_4358	s_3119			
+1-phosphatidyl-1D-myo-inositol	erm	16:1;18:1	s_4358	s_3123			
+1-phosphatidyl-1D-myo-inositol	erm	18:0;16:1	s_4358	s_3120			
+1-phosphatidyl-1D-myo-inositol	erm	18:0;18:1	s_4358	s_3124			
+1-phosphatidyl-1D-myo-inositol	erm	18:1;16:1	s_4358	s_3121			
+1-phosphatidyl-1D-myo-inositol	erm	18:1;18:1	s_4358	s_3125			
+1-phosphatidyl-1D-myo-inositol	gm	16:0;16:1	s_4359	s_3358			
+1-phosphatidyl-1D-myo-inositol	gm	16:0;18:1	s_4359	s_3368			
+1-phosphatidyl-1D-myo-inositol	gm	16:1;16:1	s_4359	s_3362			
+1-phosphatidyl-1D-myo-inositol	gm	16:1;18:1	s_4359	s_3370			
+1-phosphatidyl-1D-myo-inositol	gm	18:0;16:1	s_4359	s_3364			
+1-phosphatidyl-1D-myo-inositol	gm	18:0;18:1	s_4359	s_3372			
+1-phosphatidyl-1D-myo-inositol	gm	18:1;16:1	s_4359	s_3366			
+1-phosphatidyl-1D-myo-inositol	gm	18:1;18:1	s_4359	s_3374			
+1-phosphatidyl-1D-myo-inositol	n	16:0;16:1	s_4360	s_3376			
+1-phosphatidyl-1D-myo-inositol	n	16:0;18:1	s_4360	s_3384			
+1-phosphatidyl-1D-myo-inositol	n	16:1;16:1	s_4360	s_3378			
+1-phosphatidyl-1D-myo-inositol	n	16:1;18:1	s_4360	s_3386			
+1-phosphatidyl-1D-myo-inositol	n	18:0;16:1	s_4360	s_3380			
+1-phosphatidyl-1D-myo-inositol	n	18:0;18:1	s_4360	s_3388			
+1-phosphatidyl-1D-myo-inositol	n	18:1;16:1	s_4360	s_3382			
+1-phosphatidyl-1D-myo-inositol	n	18:1;18:1	s_4360	s_3390			
+1-phosphatidyl-1D-myo-inositol	vm	16:0;16:1	s_4361	s_3340			
+1-phosphatidyl-1D-myo-inositol	vm	16:0;18:1	s_4361	s_3350			
+1-phosphatidyl-1D-myo-inositol	vm	16:1;16:1	s_4361	s_3344			
+1-phosphatidyl-1D-myo-inositol	vm	16:1;18:1	s_4361	s_3352			
+1-phosphatidyl-1D-myo-inositol	vm	18:0;16:1	s_4361	s_3346			
+1-phosphatidyl-1D-myo-inositol	vm	18:0;18:1	s_4361	s_3354			
+1-phosphatidyl-1D-myo-inositol	vm	18:1;16:1	s_4361	s_3348			
+1-phosphatidyl-1D-myo-inositol	vm	18:1;18:1	s_4361	s_3356			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	16:0;16:1	s_4362	s_3600			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	16:0;18:1	s_4362	s_3604			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	16:1;16:1	s_4362	s_3601			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	16:1;18:1	s_4362	s_3605			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	18:0;16:1	s_4362	s_3602			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	18:0;18:1	s_4362	s_3606			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	18:1;16:1	s_4362	s_3603			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	c	18:1;18:1	s_4362	s_3607			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	16:0;16:1	s_4363	s_3592			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	16:0;18:1	s_4363	s_3596			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	16:1;16:1	s_4363	s_3593			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	16:1;18:1	s_4363	s_3597			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	18:0;16:1	s_4363	s_3594			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	18:0;18:1	s_4363	s_3598			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	18:1;16:1	s_4363	s_3595			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	ce	18:1;18:1	s_4363	s_3599			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	16:0;16:1	s_4364	s_3416			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	16:0;18:1	s_4364	s_3420			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	16:1;16:1	s_4364	s_3417			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	16:1;18:1	s_4364	s_3421			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	18:0;16:1	s_4364	s_3418			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	18:0;18:1	s_4364	s_3422			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	18:1;16:1	s_4364	s_3419			
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	vm	18:1;18:1	s_4364	s_3423			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	16:0;16:1	s_4365	s_3544			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	16:0;18:1	s_4365	s_3552			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	16:1;16:1	s_4365	s_3546			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	16:1;18:1	s_4365	s_3554			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	18:0;16:1	s_4365	s_3548			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	18:0;18:1	s_4365	s_3556			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	18:1;16:1	s_4365	s_3550			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	c	18:1;18:1	s_4365	s_3558			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	16:0;16:1	s_4366	s_3535			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	16:0;18:1	s_4366	s_3540			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	16:1;16:1	s_4366	s_3537			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	16:1;18:1	s_4366	s_3541			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	18:0;16:1	s_4366	s_3538			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	18:0;18:1	s_4366	s_3542			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	18:1;16:1	s_4366	s_3539			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	ce	18:1;18:1	s_4366	s_3543			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	16:0;16:1	s_4367	s_3560			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	16:0;18:1	s_4367	s_3564			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	16:1;16:1	s_4367	s_3561			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	16:1;18:1	s_4367	s_3565			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	18:0;16:1	s_4367	s_3562			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	18:0;18:1	s_4367	s_3566			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	18:1;16:1	s_4367	s_3563			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	erm	18:1;18:1	s_4367	s_3567			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	16:0;16:1	s_4368	s_3568			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	16:0;18:1	s_4368	s_3572			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	16:1;16:1	s_4368	s_3569			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	16:1;18:1	s_4368	s_3573			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	18:0;16:1	s_4368	s_3570			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	18:0;18:1	s_4368	s_3574			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	18:1;16:1	s_4368	s_3571			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	gm	18:1;18:1	s_4368	s_3575			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	16:0;16:1	s_4369	s_3392			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	16:0;18:1	s_4369	s_3396			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	16:1;16:1	s_4369	s_3393			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	16:1;18:1	s_4369	s_3397			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	18:0;16:1	s_4369	s_3394			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	18:0;18:1	s_4369	s_3398			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	18:1;16:1	s_4369	s_3395			
+1-phosphatidyl-1D-myo-inositol 3-phosphate	vm	18:1;18:1	s_4369	s_3399			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	16:0;16:1	s_4370	s_3496			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	16:0;18:1	s_4370	s_3505			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	16:1;16:1	s_4370	s_3499			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	16:1;18:1	s_4370	s_3507			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	18:0;16:1	s_4370	s_3501			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	18:0;18:1	s_4370	s_3509			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	18:1;16:1	s_4370	s_3503			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	c	18:1;18:1	s_4370	s_3511			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	16:0;16:1	s_4371	s_3408			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	16:0;18:1	s_4371	s_3412			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	16:1;16:1	s_4371	s_3409			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	16:1;18:1	s_4371	s_3413			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	18:0;16:1	s_4371	s_3410			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	18:0;18:1	s_4371	s_3414			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	18:1;16:1	s_4371	s_3411			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	ce	18:1;18:1	s_4371	s_3415			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	16:0;16:1	s_4372	s_3608			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	16:0;18:1	s_4372	s_3612			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	16:1;16:1	s_4372	s_3609			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	16:1;18:1	s_4372	s_3613			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	18:0;16:1	s_4372	s_3610			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	18:0;18:1	s_4372	s_3614			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	18:1;16:1	s_4372	s_3611			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	erm	18:1;18:1	s_4372	s_3615			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	16:0;16:1	s_4373	s_3400			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	16:0;18:1	s_4373	s_3404			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	16:1;16:1	s_4373	s_3401			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	16:1;18:1	s_4373	s_3405			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	18:0;16:1	s_4373	s_3402			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	18:0;18:1	s_4373	s_3406			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	18:1;16:1	s_4373	s_3403			
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	n	18:1;18:1	s_4373	s_3407			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	16:0;16:1	s_4374	s_3576			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	16:0;18:1	s_4374	s_3580			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	16:1;16:1	s_4374	s_3577			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	16:1;18:1	s_4374	s_3581			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	18:0;16:1	s_4374	s_3578			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	18:0;18:1	s_4374	s_3582			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	18:1;16:1	s_4374	s_3579			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	c	18:1;18:1	s_4374	s_3583			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	16:0;16:1	s_4375	s_3325			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	16:0;18:1	s_4375	s_3333			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	16:1;16:1	s_4375	s_3327			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	16:1;18:1	s_4375	s_3335			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	18:0;16:1	s_4375	s_3329			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	18:0;18:1	s_4375	s_3337			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	18:1;16:1	s_4375	s_3331			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	ce	18:1;18:1	s_4375	s_3339			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	16:0;16:1	s_4376	s_3584			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	16:0;18:1	s_4376	s_3588			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	16:1;16:1	s_4376	s_3585			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	16:1;18:1	s_4376	s_3589			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	18:0;16:1	s_4376	s_3586			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	18:0;18:1	s_4376	s_3590			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	18:1;16:1	s_4376	s_3587			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	erm	18:1;18:1	s_4376	s_3591			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	16:0;16:1	s_4377	s_3361			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	16:0;18:1	s_4377	s_3369			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	16:1;16:1	s_4377	s_3363			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	16:1;18:1	s_4377	s_3371			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	18:0;16:1	s_4377	s_3365			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	18:0;18:1	s_4377	s_3373			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	18:1;16:1	s_4377	s_3367			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	gm	18:1;18:1	s_4377	s_3375			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	16:0;16:1	s_4378	s_3377			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	16:0;18:1	s_4378	s_3385			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	16:1;16:1	s_4378	s_3379			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	16:1;18:1	s_4378	s_3387			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	18:0;16:1	s_4378	s_3381			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	18:0;18:1	s_4378	s_3389			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	18:1;16:1	s_4378	s_3383			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	n	18:1;18:1	s_4378	s_3391			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	16:0;16:1	s_4379	s_3343			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	16:0;18:1	s_4379	s_3351			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	16:1;16:1	s_4379	s_3345			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	16:1;18:1	s_4379	s_3353			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	18:0;16:1	s_4379	s_3347			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	18:0;18:1	s_4379	s_3355			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	18:1;16:1	s_4379	s_3349			
+1-phosphatidyl-1D-myo-inositol 4-phosphate	vm	18:1;18:1	s_4379	s_3357			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	16:0;16:1	s_4380	s_3220			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	16:0;18:1	s_4380	s_3224			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	16:1;16:1	s_4380	s_3221			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	16:1;18:1	s_4380	s_3225			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	18:0;16:1	s_4380	s_3222			
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	mm	18:1;16:1	s_4380	s_3223			
+CDP-diacylglycerol	erm	16:0;16:1	s_4381	s_3084			
+CDP-diacylglycerol	erm	16:0;18:1	s_4381	s_3088			
+CDP-diacylglycerol	erm	16:1;16:1	s_4381	s_3085			
+CDP-diacylglycerol	erm	16:1;18:1	s_4381	s_3089			
+CDP-diacylglycerol	erm	18:0;16:1	s_4381	s_3086			
+CDP-diacylglycerol	erm	18:0;18:1	s_4381	s_3090			
+CDP-diacylglycerol	erm	18:1;16:1	s_4381	s_3087			
+CDP-diacylglycerol	erm	18:1;18:1	s_4381	s_3091			
+CDP-diacylglycerol	mm	16:0;16:1	s_4382	s_3096			
+CDP-diacylglycerol	mm	16:0;18:1	s_4382	s_3104			
+CDP-diacylglycerol	mm	16:1;16:1	s_4382	s_3098			
+CDP-diacylglycerol	mm	16:1;18:1	s_4382	s_3106			
+CDP-diacylglycerol	mm	18:0;16:1	s_4382	s_3100			
+CDP-diacylglycerol	mm	18:1;16:1	s_4382	s_3102			
+acylglycerone phosphate	erm	16:0	s_4383	s_2940			
+acylglycerone phosphate	erm	16:1	s_4383	s_2941			
+acylglycerone phosphate	erm	18:0	s_4383	s_2942			
+acylglycerone phosphate	erm	18:1	s_4383	s_2943			
+acylglycerone phosphate	lp	16:0	s_4384	s_2948			
+acylglycerone phosphate	lp	16:1	s_4384	s_2949			
+acylglycerone phosphate	lp	18:0	s_4384	s_2950			
+acylglycerone phosphate	lp	18:1	s_4384	s_2951			
+cardiolipin	mm	16:0;16:1;16:0;16:1	s_4385	s_3234			
+cardiolipin	mm	16:0;16:1;16:0;18:1	s_4385	s_3238			
+cardiolipin	mm	16:0;16:1;16:1;16:1	s_4385	s_3235			
+cardiolipin	mm	16:0;16:1;16:1;18:1	s_4385	s_3239			
+cardiolipin	mm	16:0;16:1;18:0;16:1	s_4385	s_3236			
+cardiolipin	mm	16:0;16:1;18:1;16:1	s_4385	s_3237			
+cardiolipin	mm	16:0;16:1;18:1;18:1	s_4385	s_3314			
+cardiolipin	mm	16:0;18:1;16:0;16:1	s_4385	s_3258			
+cardiolipin	mm	16:0;18:1;16:0;18:1	s_4385	s_3262			
+cardiolipin	mm	16:0;18:1;16:1;16:1	s_4385	s_3259			
+cardiolipin	mm	16:0;18:1;16:1;18:1	s_4385	s_3263			
+cardiolipin	mm	16:0;18:1;18:0;16:1	s_4385	s_3260			
+cardiolipin	mm	16:0;18:1;18:1;16:1	s_4385	s_3261			
+cardiolipin	mm	16:0;18:1;18:1;18:1	s_4385	s_3318			
+cardiolipin	mm	16:1;16:1;16:0;16:1	s_4385	s_3240			
+cardiolipin	mm	16:1;16:1;16:0;18:1	s_4385	s_3244			
+cardiolipin	mm	16:1;16:1;16:1;16:1	s_4385	s_3241			
+cardiolipin	mm	16:1;16:1;16:1;18:1	s_4385	s_3245			
+cardiolipin	mm	16:1;16:1;18:0;16:1	s_4385	s_3242			
+cardiolipin	mm	16:1;16:1;18:1;16:1	s_4385	s_3243			
+cardiolipin	mm	16:1;16:1;18:1;18:1	s_4385	s_3315			
+cardiolipin	mm	16:1;18:1;16:0;16:1	s_4385	s_3264			
+cardiolipin	mm	16:1;18:1;16:0;18:1	s_4385	s_3268			
+cardiolipin	mm	16:1;18:1;16:1;16:1	s_4385	s_3265			
+cardiolipin	mm	16:1;18:1;16:1;18:1	s_4385	s_3269			
+cardiolipin	mm	16:1;18:1;18:0;16:1	s_4385	s_3266			
+cardiolipin	mm	16:1;18:1;18:1;16:1	s_4385	s_3267			
+cardiolipin	mm	16:1;18:1;18:1;18:1	s_4385	s_3319			
+cardiolipin	mm	18:0;16:1;16:0;16:1	s_4385	s_3246			
+cardiolipin	mm	18:0;16:1;16:0;18:1	s_4385	s_3250			
+cardiolipin	mm	18:0;16:1;16:1;16:1	s_4385	s_3247			
+cardiolipin	mm	18:0;16:1;16:1;18:1	s_4385	s_3251			
+cardiolipin	mm	18:0;16:1;18:0;16:1	s_4385	s_3248			
+cardiolipin	mm	18:0;16:1;18:1;16:1	s_4385	s_3249			
+cardiolipin	mm	18:0;16:1;18:1;18:1	s_4385	s_3316			
+cardiolipin	mm	18:1;16:1;16:0;16:1	s_4385	s_3252			
+cardiolipin	mm	18:1;16:1;16:0;18:1	s_4385	s_3256			
+cardiolipin	mm	18:1;16:1;16:1;16:1	s_4385	s_3253			
+cardiolipin	mm	18:1;16:1;16:1;18:1	s_4385	s_3257			
+cardiolipin	mm	18:1;16:1;18:0;16:1	s_4385	s_3254			
+cardiolipin	mm	18:1;16:1;18:1;16:1	s_4385	s_3255			
+cardiolipin	mm	18:1;16:1;18:1;18:1	s_4385	s_3317			
+cardiolipin	mm	18:1;18:1;16:0;16:1	s_4385	s_3308			
+cardiolipin	mm	18:1;18:1;16:0;18:1	s_4385	s_3312			
+cardiolipin	mm	18:1;18:1;16:1;16:1	s_4385	s_3309			
+cardiolipin	mm	18:1;18:1;16:1;18:1	s_4385	s_3313			
+cardiolipin	mm	18:1;18:1;18:0;16:1	s_4385	s_3310			
+cardiolipin	mm	18:1;18:1;18:1;16:1	s_4385	s_3311			
+diglyceride	c	16:0;16:1	s_4386	s_3497			
+diglyceride	c	16:0;18:1	s_4386	s_3506			
+diglyceride	c	16:1;16:1	s_4386	s_3500			
+diglyceride	c	16:1;18:1	s_4386	s_3508			
+diglyceride	c	18:0;16:1	s_4386	s_3502			
+diglyceride	c	18:0;18:1	s_4386	s_3510			
+diglyceride	c	18:1;16:1	s_4386	s_3504			
+diglyceride	c	18:1;18:1	s_4386	s_3512			
+diglyceride	erm	16:0;16:1	s_4387	s_2967			
+diglyceride	erm	16:0;18:1	s_4387	s_2968			
+diglyceride	erm	16:1;16:1	s_4387	s_2969			
+diglyceride	erm	16:1;18:1	s_4387	s_2970			
+diglyceride	erm	18:0;16:1	s_4387	s_2971			
+diglyceride	erm	18:0;18:1	s_4387	s_2972			
+diglyceride	erm	18:1;16:1	s_4387	s_2973			
+diglyceride	erm	18:1;18:1	s_4387	s_2974			
+diglyceride	gm	16:0;16:1	s_4388	s_2996			
+diglyceride	gm	16:0;18:1	s_4388	s_2998			
+diglyceride	gm	16:1;16:1	s_4388	s_3000			
+diglyceride	gm	16:1;18:1	s_4388	s_3002			
+diglyceride	gm	18:0;16:1	s_4388	s_3004			
+diglyceride	gm	18:0;18:1	s_4388	s_3006			
+diglyceride	gm	18:1;16:1	s_4388	s_3008			
+diglyceride	gm	18:1;18:1	s_4388	s_3010			
+diglyceride	lp	16:0;16:1	s_4389	s_3043			
+diglyceride	lp	16:0;18:1	s_4389	s_3045			
+diglyceride	lp	16:1;16:1	s_4389	s_3047			
+diglyceride	lp	16:1;18:1	s_4389	s_3049			
+diglyceride	lp	18:0;16:1	s_4389	s_3051			
+diglyceride	lp	18:0;18:1	s_4389	s_3053			
+diglyceride	lp	18:1;16:1	s_4389	s_3055			
+diglyceride	lp	18:1;18:1	s_4389	s_3057			
+diglyceride	m	16:0;18:1	s_4390	s_3675			
+diglyceride	m	16:1;18:1	s_4390	s_3678			
+diglyceride	m	18:0;18:1	s_4390	s_3680			
+diglyceride	m	18:1;18:1	s_4390	s_3682			
+diglyceride	mm	16:0;16:1	s_4391	s_3521			
+diglyceride	mm	16:0;18:1	s_4391	s_3525			
+diglyceride	mm	16:1;16:1	s_4391	s_3522			
+diglyceride	mm	16:1;18:1	s_4391	s_3526			
+diglyceride	mm	18:0;16:1	s_4391	s_3523			
+diglyceride	mm	18:1;16:1	s_4391	s_3524			
+diglyceride	n	16:0;16:1	s_4392	s_3513			
+diglyceride	n	16:0;18:1	s_4392	s_3517			
+diglyceride	n	16:1;16:1	s_4392	s_3514			
+diglyceride	n	16:1;18:1	s_4392	s_3518			
+diglyceride	n	18:0;16:1	s_4392	s_3515			
+diglyceride	n	18:0;18:1	s_4392	s_3519			
+diglyceride	n	18:1;16:1	s_4392	s_3516			
+diglyceride	n	18:1;18:1	s_4392	s_3520			
+diglyceride	vm	16:0;16:1	s_4393	s_2978			
+diglyceride	vm	16:0;18:1	s_4393	s_2980			
+diglyceride	vm	16:1;16:1	s_4393	s_2982			
+diglyceride	vm	16:1;18:1	s_4393	s_2984			
+diglyceride	vm	18:0;16:1	s_4393	s_2986			
+diglyceride	vm	18:0;18:1	s_4393	s_2988			
+diglyceride	vm	18:1;16:1	s_4393	s_2990			
+diglyceride	vm	18:1;18:1	s_4393	s_2992			
+ergosterol ester	erm	16:1	s_3709	s_3443	ergosteryl palmitoleate		r_3971
+ergosterol ester	erm	18:1	s_3709	s_3442	ergosteryl oleate		r_3972
+ergosterol ester	lp	16:1	s_4394	s_3656	ergosteryl palmitoleate		
+ergosterol ester	lp	18:1	s_4394	s_3658	ergosteryl oleate		
+fatty acid	c	16:0	s_0694	s_1286	palmitate		r_3975
+fatty acid	c	16:1	s_0694	s_1293	palmitoleate		r_3976
+fatty acid	c	18:0	s_0694	s_1449	stearate		r_3977
+fatty acid	c	18:1	s_0694	s_1260	oleate		r_3978
+monolysocardiolipin	mm	;16:1;16:0;16:1	s_4395	s_3270			
+monolysocardiolipin	mm	;16:1;16:0;18:1	s_4395	s_3275			
+monolysocardiolipin	mm	;16:1;16:1;16:1	s_4395	s_3272			
+monolysocardiolipin	mm	;16:1;16:1;18:1	s_4395	s_3276			
+monolysocardiolipin	mm	;16:1;18:0;16:1	s_4395	s_3273			
+monolysocardiolipin	mm	;16:1;18:1;16:1	s_4395	s_3274			
+monolysocardiolipin	mm	;18:1;16:0;16:1	s_4395	s_3278			
+monolysocardiolipin	mm	;18:1;16:0;18:1	s_4395	s_3282			
+monolysocardiolipin	mm	;18:1;16:1;16:1	s_4395	s_3279			
+monolysocardiolipin	mm	;18:1;16:1;18:1	s_4395	s_3283			
+monolysocardiolipin	mm	;18:1;18:0;16:1	s_4395	s_3280			
+monolysocardiolipin	mm	;18:1;18:1;16:1	s_4395	s_3281			
+monolysocardiolipin	mm	16:0;16:1;;16:1	s_4395	s_3284			
+monolysocardiolipin	mm	16:0;16:1;;18:1	s_4395	s_3285			
+monolysocardiolipin	mm	16:0;18:1;;16:1	s_4395	s_3292			
+monolysocardiolipin	mm	16:0;18:1;;18:1	s_4395	s_3293			
+monolysocardiolipin	mm	16:1;16:1;;16:1	s_4395	s_3286			
+monolysocardiolipin	mm	16:1;16:1;;18:1	s_4395	s_3287			
+monolysocardiolipin	mm	16:1;18:1;;16:1	s_4395	s_3294			
+monolysocardiolipin	mm	16:1;18:1;;18:1	s_4395	s_3295			
+monolysocardiolipin	mm	18:0;16:1;;16:1	s_4395	s_3288			
+monolysocardiolipin	mm	18:0;16:1;;18:1	s_4395	s_3289			
+monolysocardiolipin	mm	18:1;16:1;;16:1	s_4395	s_3290			
+monolysocardiolipin	mm	18:1;16:1;;18:1	s_4395	s_3291			
+phosphatidate	ce	16:0;16:1	s_4396	s_3527			
+phosphatidate	ce	16:0;18:1	s_4396	s_3531			
+phosphatidate	ce	16:1;16:1	s_4396	s_3528			
+phosphatidate	ce	16:1;18:1	s_4396	s_3532			
+phosphatidate	ce	18:0;16:1	s_4396	s_3529			
+phosphatidate	ce	18:0;18:1	s_4396	s_3533			
+phosphatidate	ce	18:1;16:1	s_4396	s_3530			
+phosphatidate	ce	18:1;18:1	s_4396	s_3534			
+phosphatidate	erm	16:0;16:1	s_4397	s_2954			
+phosphatidate	erm	16:0;18:1	s_4397	s_2955			
+phosphatidate	erm	16:1;16:1	s_4397	s_2956			
+phosphatidate	erm	16:1;18:1	s_4397	s_2957			
+phosphatidate	erm	18:0;16:1	s_4397	s_2958			
+phosphatidate	erm	18:0;18:1	s_4397	s_2959			
+phosphatidate	erm	18:1;16:1	s_4397	s_2960			
+phosphatidate	erm	18:1;18:1	s_4397	s_2961			
+phosphatidate	gm	16:0;16:1	s_4398	s_2993			
+phosphatidate	gm	16:0;18:1	s_4398	s_2997			
+phosphatidate	gm	16:1;16:1	s_4398	s_2999			
+phosphatidate	gm	16:1;18:1	s_4398	s_3001			
+phosphatidate	gm	18:0;16:1	s_4398	s_3003			
+phosphatidate	gm	18:0;18:1	s_4398	s_3005			
+phosphatidate	gm	18:1;16:1	s_4398	s_3007			
+phosphatidate	gm	18:1;18:1	s_4398	s_3009			
+phosphatidate	lp	16:0;18:1	s_4399	s_2962			
+phosphatidate	lp	16:1;18:1	s_4399	s_2963			
+phosphatidate	lp	18:0;18:1	s_4399	s_2964			
+phosphatidate	lp	18:1;18:1	s_4399	s_2965			
+phosphatidate	mm	16:0;16:1	s_4400	s_3092			
+phosphatidate	mm	16:0;18:1	s_4400	s_3103			
+phosphatidate	mm	16:1;16:1	s_4400	s_3097			
+phosphatidate	mm	16:1;18:1	s_4400	s_3105			
+phosphatidate	mm	18:0;16:1	s_4400	s_3099			
+phosphatidate	mm	18:1;16:1	s_4400	s_3101			
+phosphatidate	vm	16:0;16:1	s_4401	s_2975			
+phosphatidate	vm	16:0;18:1	s_4401	s_2979			
+phosphatidate	vm	16:1;16:1	s_4401	s_2981			
+phosphatidate	vm	16:1;18:1	s_4401	s_2983			
+phosphatidate	vm	18:0;16:1	s_4401	s_2985			
+phosphatidate	vm	18:0;18:1	s_4401	s_2987			
+phosphatidate	vm	18:1;16:1	s_4401	s_2989			
+phosphatidate	vm	18:1;18:1	s_4401	s_2991			
+phosphatidyl-L-serine	ce	16:0;16:1	s_4402	s_3478			
+phosphatidyl-L-serine	ce	16:0;18:1	s_4402	s_3486			
+phosphatidyl-L-serine	ce	16:1;16:1	s_4402	s_3480			
+phosphatidyl-L-serine	ce	16:1;18:1	s_4402	s_3487			
+phosphatidyl-L-serine	ce	18:0;16:1	s_4402	s_3482			
+phosphatidyl-L-serine	ce	18:0;18:1	s_4402	s_3488			
+phosphatidyl-L-serine	ce	18:1;16:1	s_4402	s_3484			
+phosphatidyl-L-serine	ce	18:1;18:1	s_4402	s_3489			
+phosphatidyl-L-serine	erm	16:0;16:1	s_3710	s_3109			r_3979
+phosphatidyl-L-serine	erm	16:0;18:1	s_3710	s_3113			r_3983
+phosphatidyl-L-serine	erm	16:1;16:1	s_3710	s_3110			r_3980
+phosphatidyl-L-serine	erm	16:1;18:1	s_3710	s_3114			r_3984
+phosphatidyl-L-serine	erm	18:0;16:1	s_3710	s_3111			r_3981
+phosphatidyl-L-serine	erm	18:0;18:1	s_3710	s_3115			r_3985
+phosphatidyl-L-serine	erm	18:1;16:1	s_3710	s_3112			r_3982
+phosphatidyl-L-serine	erm	18:1;18:1	s_3710	s_3116			r_3986
+phosphatidyl-L-serine	gm	16:0;16:1	s_4403	s_3145			
+phosphatidyl-L-serine	gm	16:0;18:1	s_4403	s_3155			
+phosphatidyl-L-serine	gm	16:1;16:1	s_4403	s_3149			
+phosphatidyl-L-serine	gm	16:1;18:1	s_4403	s_3157			
+phosphatidyl-L-serine	gm	18:0;16:1	s_4403	s_3151			
+phosphatidyl-L-serine	gm	18:0;18:1	s_4403	s_3159			
+phosphatidyl-L-serine	gm	18:1;16:1	s_4403	s_3153			
+phosphatidyl-L-serine	gm	18:1;18:1	s_4403	s_3161			
+phosphatidyl-L-serine	mm	16:0;16:1	s_4404	s_3128			
+phosphatidyl-L-serine	mm	16:0;18:1	s_4404	s_3137			
+phosphatidyl-L-serine	mm	16:1;16:1	s_4404	s_3131			
+phosphatidyl-L-serine	mm	16:1;18:1	s_4404	s_3139			
+phosphatidyl-L-serine	mm	18:0;16:1	s_4404	s_3133			
+phosphatidyl-L-serine	mm	18:0;18:1	s_4404	s_3141			
+phosphatidyl-L-serine	mm	18:1;16:1	s_4404	s_3135			
+phosphatidyl-L-serine	mm	18:1;18:1	s_4404	s_3143			
+phosphatidyl-L-serine	vm	16:0;16:1	s_4405	s_3163			
+phosphatidyl-L-serine	vm	16:0;18:1	s_4405	s_3173			
+phosphatidyl-L-serine	vm	16:1;16:1	s_4405	s_3167			
+phosphatidyl-L-serine	vm	16:1;18:1	s_4405	s_3175			
+phosphatidyl-L-serine	vm	18:0;16:1	s_4405	s_3169			
+phosphatidyl-L-serine	vm	18:0;18:1	s_4405	s_3177			
+phosphatidyl-L-serine	vm	18:1;16:1	s_4405	s_3171			
+phosphatidyl-L-serine	vm	18:1;18:1	s_4405	s_3179			
+phosphatidyl-N,N-dimethylethanolamine	erm	16:0;16:1	s_4406	s_3199			
+phosphatidyl-N,N-dimethylethanolamine	erm	16:0;18:1	s_4406	s_3203			
+phosphatidyl-N,N-dimethylethanolamine	erm	16:1;16:1	s_4406	s_3200			
+phosphatidyl-N,N-dimethylethanolamine	erm	16:1;18:1	s_4406	s_3204			
+phosphatidyl-N,N-dimethylethanolamine	erm	18:0;16:1	s_4406	s_3201			
+phosphatidyl-N,N-dimethylethanolamine	erm	18:0;18:1	s_4406	s_3205			
+phosphatidyl-N,N-dimethylethanolamine	erm	18:1;16:1	s_4406	s_3202			
+phosphatidyl-N,N-dimethylethanolamine	erm	18:1;18:1	s_4406	s_3206			
+phosphatidyl-N-methylethanolamine	erm	16:0;16:1	s_4407	s_3184			
+phosphatidyl-N-methylethanolamine	erm	16:0;18:1	s_4407	s_3192			
+phosphatidyl-N-methylethanolamine	erm	16:1;16:1	s_4407	s_3186			
+phosphatidyl-N-methylethanolamine	erm	16:1;18:1	s_4407	s_3194			
+phosphatidyl-N-methylethanolamine	erm	18:0;16:1	s_4407	s_3188			
+phosphatidyl-N-methylethanolamine	erm	18:0;18:1	s_4407	s_3196			
+phosphatidyl-N-methylethanolamine	erm	18:1;16:1	s_4407	s_3190			
+phosphatidyl-N-methylethanolamine	erm	18:1;18:1	s_4407	s_3198			
+phosphatidylcholine	ce	16:0;16:1	s_4408	s_3448			
+phosphatidylcholine	ce	16:0;18:1	s_4408	s_3458			
+phosphatidylcholine	ce	16:1;16:1	s_4408	s_3452			
+phosphatidylcholine	ce	16:1;18:1	s_4408	s_3460			
+phosphatidylcholine	ce	18:0;16:1	s_4408	s_3454			
+phosphatidylcholine	ce	18:0;18:1	s_4408	s_3461			
+phosphatidylcholine	ce	18:1;16:1	s_4408	s_3456			
+phosphatidylcholine	ce	18:1;18:1	s_4408	s_3462			
+phosphatidylcholine	erm	16:0;16:1	s_3711	s_3207			r_3988
+phosphatidylcholine	erm	16:0;18:1	s_3711	s_3211			r_3992
+phosphatidylcholine	erm	16:1;16:1	s_3711	s_3208			r_3989
+phosphatidylcholine	erm	16:1;18:1	s_3711	s_3212			r_3993
+phosphatidylcholine	erm	18:0;16:1	s_3711	s_3209			r_3990
+phosphatidylcholine	erm	18:0;18:1	s_3711	s_3213			r_3994
+phosphatidylcholine	erm	18:1;16:1	s_3711	s_3210			r_3991
+phosphatidylcholine	erm	18:1;18:1	s_3711	s_3214			r_3995
+phosphatidylcholine	lp	16:0;16:1	s_4409	s_3693			
+phosphatidylcholine	lp	16:0;18:1	s_4409	s_3701			
+phosphatidylcholine	lp	16:1;16:1	s_4409	s_3695			
+phosphatidylcholine	lp	16:1;18:1	s_4409	s_3702			
+phosphatidylcholine	lp	18:0;16:1	s_4409	s_3697			
+phosphatidylcholine	lp	18:0;18:1	s_4409	s_3703			
+phosphatidylcholine	lp	18:1;16:1	s_4409	s_3699			
+phosphatidylcholine	lp	18:1;18:1	s_4409	s_3704			
+phosphatidylcholine	mm	16:0;16:1	s_4410	s_3296			
+phosphatidylcholine	mm	16:0;18:1	s_4410	s_3304			
+phosphatidylcholine	mm	16:1;16:1	s_4410	s_3298			
+phosphatidylcholine	mm	16:1;18:1	s_4410	s_3305			
+phosphatidylcholine	mm	18:0;16:1	s_4410	s_3300			
+phosphatidylcholine	mm	18:0;18:1	s_4410	s_3306			
+phosphatidylcholine	mm	18:1;16:1	s_4410	s_3302			
+phosphatidylcholine	mm	18:1;18:1	s_4410	s_3307			
+phosphatidylethanolamine	ce	16:0;16:1	s_4411	s_3465			
+phosphatidylethanolamine	ce	16:0;18:1	s_4411	s_3473			
+phosphatidylethanolamine	ce	16:1;16:1	s_4411	s_3467			
+phosphatidylethanolamine	ce	16:1;18:1	s_4411	s_3474			
+phosphatidylethanolamine	ce	18:0;16:1	s_4411	s_3469			
+phosphatidylethanolamine	ce	18:0;18:1	s_4411	s_3475			
+phosphatidylethanolamine	ce	18:1;16:1	s_4411	s_3471			
+phosphatidylethanolamine	ce	18:1;18:1	s_4411	s_3476			
+phosphatidylethanolamine	erm	16:0;16:1	s_3712	s_3181			r_3997
+phosphatidylethanolamine	erm	16:0;18:1	s_3712	s_3191			r_4001
+phosphatidylethanolamine	erm	16:1;16:1	s_3712	s_3185			r_3998
+phosphatidylethanolamine	erm	16:1;18:1	s_3712	s_3193			r_4002
+phosphatidylethanolamine	erm	18:0;16:1	s_3712	s_3187			r_3999
+phosphatidylethanolamine	erm	18:0;18:1	s_3712	s_3195			r_4003
+phosphatidylethanolamine	erm	18:1;16:1	s_3712	s_3189			r_4000
+phosphatidylethanolamine	erm	18:1;18:1	s_3712	s_3197			r_4004
+phosphatidylethanolamine	gm	16:0;16:1	s_4412	s_3148			
+phosphatidylethanolamine	gm	16:0;18:1	s_4412	s_3156			
+phosphatidylethanolamine	gm	16:1;16:1	s_4412	s_3150			
+phosphatidylethanolamine	gm	16:1;18:1	s_4412	s_3158			
+phosphatidylethanolamine	gm	18:0;16:1	s_4412	s_3152			
+phosphatidylethanolamine	gm	18:0;18:1	s_4412	s_3160			
+phosphatidylethanolamine	gm	18:1;16:1	s_4412	s_3154			
+phosphatidylethanolamine	gm	18:1;18:1	s_4412	s_3162			
+phosphatidylethanolamine	lp	16:0;16:1	s_4413	s_3705			
+phosphatidylethanolamine	lp	16:0;18:1	s_4413	s_3686			
+phosphatidylethanolamine	lp	16:1;16:1	s_4413	s_3706			
+phosphatidylethanolamine	lp	16:1;18:1	s_4413	s_3688			
+phosphatidylethanolamine	lp	18:0;16:1	s_4413	s_3707			
+phosphatidylethanolamine	lp	18:0;18:1	s_4413	s_3690			
+phosphatidylethanolamine	lp	18:1;16:1	s_4413	s_3708			
+phosphatidylethanolamine	lp	18:1;18:1	s_4413	s_3692			
+phosphatidylethanolamine	mm	16:0;16:1	s_4414	s_3130			
+phosphatidylethanolamine	mm	16:0;18:1	s_4414	s_3138			
+phosphatidylethanolamine	mm	16:1;16:1	s_4414	s_3132			
+phosphatidylethanolamine	mm	16:1;18:1	s_4414	s_3140			
+phosphatidylethanolamine	mm	18:0;16:1	s_4414	s_3134			
+phosphatidylethanolamine	mm	18:0;18:1	s_4414	s_3142			
+phosphatidylethanolamine	mm	18:1;16:1	s_4414	s_3136			
+phosphatidylethanolamine	mm	18:1;18:1	s_4414	s_3144			
+phosphatidylethanolamine	vm	16:0;16:1	s_4415	s_3166			
+phosphatidylethanolamine	vm	16:0;18:1	s_4415	s_3174			
+phosphatidylethanolamine	vm	16:1;16:1	s_4415	s_3168			
+phosphatidylethanolamine	vm	16:1;18:1	s_4415	s_3176			
+phosphatidylethanolamine	vm	18:0;16:1	s_4415	s_3170			
+phosphatidylethanolamine	vm	18:0;18:1	s_4415	s_3178			
+phosphatidylethanolamine	vm	18:1;16:1	s_4415	s_3172			
+phosphatidylethanolamine	vm	18:1;18:1	s_4415	s_3180			
+phosphatidylglycerol	mm	16:0;16:1	s_4416	s_3227			
+phosphatidylglycerol	mm	16:0;18:1	s_4416	s_3232			
+phosphatidylglycerol	mm	16:1;16:1	s_4416	s_3229			
+phosphatidylglycerol	mm	16:1;18:1	s_4416	s_3233			
+phosphatidylglycerol	mm	18:0;16:1	s_4416	s_3230			
+phosphatidylglycerol	mm	18:1;16:1	s_4416	s_3231			
+sn-2-acyl-1-lysophosphatidylinositol	erm	16:1	s_4417	s_3126			
+sn-2-acyl-1-lysophosphatidylinositol	erm	18:1	s_4417	s_3127			
+triglyceride	erm	16:0;16:1;16:0	s_3713	s_3011			r_4006
+triglyceride	erm	16:0;16:1;16:1	s_3713	s_3019			r_4014
+triglyceride	erm	16:0;16:1;18:0	s_3713	s_3027			r_4022
+triglyceride	erm	16:0;16:1;18:1	s_3713	s_3035			r_4030
+triglyceride	erm	16:0;18:1;16:0	s_3713	s_3012			r_4007
+triglyceride	erm	16:0;18:1;16:1	s_3713	s_3020			r_4015
+triglyceride	erm	16:0;18:1;18:0	s_3713	s_3028			r_4023
+triglyceride	erm	16:0;18:1;18:1	s_3713	s_3036			r_4031
+triglyceride	erm	16:1;16:1;16:0	s_3713	s_3013			r_4008
+triglyceride	erm	16:1;16:1;16:1	s_3713	s_3021			r_4016
+triglyceride	erm	16:1;16:1;18:0	s_3713	s_3029			r_4024
+triglyceride	erm	16:1;16:1;18:1	s_3713	s_3037			r_4032
+triglyceride	erm	16:1;18:1;16:0	s_3713	s_3014			r_4009
+triglyceride	erm	16:1;18:1;16:1	s_3713	s_3022			r_4017
+triglyceride	erm	16:1;18:1;18:0	s_3713	s_3030			r_4025
+triglyceride	erm	16:1;18:1;18:1	s_3713	s_3038			r_4033
+triglyceride	erm	18:0;16:1;16:0	s_3713	s_3015			r_4010
+triglyceride	erm	18:0;16:1;16:1	s_3713	s_3023			r_4018
+triglyceride	erm	18:0;16:1;18:0	s_3713	s_3031			r_4026
+triglyceride	erm	18:0;16:1;18:1	s_3713	s_3039			r_4034
+triglyceride	erm	18:0;18:1;16:0	s_3713	s_3016			r_4011
+triglyceride	erm	18:0;18:1;16:1	s_3713	s_3024			r_4019
+triglyceride	erm	18:0;18:1;18:0	s_3713	s_3032			r_4027
+triglyceride	erm	18:0;18:1;18:1	s_3713	s_3040			r_4035
+triglyceride	erm	18:1;16:1;16:0	s_3713	s_3017			r_4012
+triglyceride	erm	18:1;16:1;16:1	s_3713	s_3025			r_4020
+triglyceride	erm	18:1;16:1;18:0	s_3713	s_3033			r_4028
+triglyceride	erm	18:1;16:1;18:1	s_3713	s_3041			r_4036
+triglyceride	erm	18:1;18:1;16:0	s_3713	s_3018			r_4013
+triglyceride	erm	18:1;18:1;16:1	s_3713	s_3026			r_4021
+triglyceride	erm	18:1;18:1;18:0	s_3713	s_3034			r_4029
+triglyceride	erm	18:1;18:1;18:1	s_3713	s_3042			r_4037
+triglyceride	lp	16:0;16:1;16:0	s_4418	s_3044			
+triglyceride	lp	16:0;16:1;16:1	s_4418	s_3059			
+triglyceride	lp	16:0;16:1;18:0	s_4418	s_3067			
+triglyceride	lp	16:0;16:1;18:1	s_4418	s_3075			
+triglyceride	lp	16:0;18:1;16:0	s_4418	s_3046			
+triglyceride	lp	16:0;18:1;16:1	s_4418	s_3060			
+triglyceride	lp	16:0;18:1;18:0	s_4418	s_3068			
+triglyceride	lp	16:0;18:1;18:1	s_4418	s_3076			
+triglyceride	lp	16:1;16:1;16:0	s_4418	s_3048			
+triglyceride	lp	16:1;16:1;16:1	s_4418	s_3061			
+triglyceride	lp	16:1;16:1;18:0	s_4418	s_3069			
+triglyceride	lp	16:1;16:1;18:1	s_4418	s_3077			
+triglyceride	lp	16:1;18:1;16:0	s_4418	s_3050			
+triglyceride	lp	16:1;18:1;16:1	s_4418	s_3062			
+triglyceride	lp	16:1;18:1;18:0	s_4418	s_3070			
+triglyceride	lp	16:1;18:1;18:1	s_4418	s_3078			
+triglyceride	lp	18:0;16:1;16:0	s_4418	s_3052			
+triglyceride	lp	18:0;16:1;16:1	s_4418	s_3063			
+triglyceride	lp	18:0;16:1;18:0	s_4418	s_3071			
+triglyceride	lp	18:0;16:1;18:1	s_4418	s_3079			
+triglyceride	lp	18:0;18:1;16:0	s_4418	s_3054			
+triglyceride	lp	18:0;18:1;16:1	s_4418	s_3064			
+triglyceride	lp	18:0;18:1;18:0	s_4418	s_3072			
+triglyceride	lp	18:0;18:1;18:1	s_4418	s_3080			
+triglyceride	lp	18:1;16:1;16:0	s_4418	s_3056			
+triglyceride	lp	18:1;16:1;16:1	s_4418	s_3065			
+triglyceride	lp	18:1;16:1;18:0	s_4418	s_3073			
+triglyceride	lp	18:1;16:1;18:1	s_4418	s_3081			
+triglyceride	lp	18:1;18:1;16:0	s_4418	s_3058			
+triglyceride	lp	18:1;18:1;16:1	s_4418	s_3066			
+triglyceride	lp	18:1;18:1;18:0	s_4418	s_3074			
+triglyceride	lp	18:1;18:1;18:1	s_4418	s_3082			

@@ -1,0 +1,1505 @@
+parent_rxn	chains	rxn_id	name	gpr	note
+r_0127	18:1	r_0127	acyl-CoA:sterol acyltransferase (oleoyl-CoA:ergosterol), ER membrane		
+r_0132	16:1	r_0132	acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:ergosterol), ER membrane		
+r_2308	16:0	r_2308	glycerol-3-phosphate acyltransferase (16:0), ER membrane		
+r_2308	16:1	r_2309	glycerol-3-phosphate acyltransferase (16:1), ER membrane		model.S(1281,1001) curated (PR #222)
+r_2308	18:0	r_2310	glycerol-3-phosphate acyltransferase (18:0), ER membrane	YKR067W	model.S(1281,1002) curated (PR #222)
+r_2308	18:1	r_2311	glycerol-3-phosphate acyltransferase (18:1), ER membrane	YKR067W	model.S(1281,1003) curated (PR #222)
+r_2312	16:0	r_2312	dihydroxyacetone phosphate acyltransferase (16:0), ER membrane		
+r_2312	16:1	r_2313	dihydroxyacetone phosphate acyltransferase (16:1), ER membrane		model.S(1281,1005) curated (PR #222)
+r_2312	18:0	r_2314	dihydroxyacetone phosphate acyltransferase (18:0), ER membrane	YKR067W	model.S(1281,1006) curated (PR #222)
+r_2312	18:1	r_2315	dihydroxyacetone phosphate acyltransferase (18:1), ER membrane	YKR067W	model.S(1281,1007) curated (PR #222)
+r_2316	16:0	r_2316	glycerol-3-phosphate acyltransferase (16:0), lipid particle		
+r_2316	16:1	r_2317	glycerol-3-phosphate acyltransferase (16:1), lipid particle		model.S(1281,1009) curated (PR #222)
+r_2316	18:0	r_2318	glycerol-3-phosphate acyltransferase (18:0), lipid particle		model.S(1281,1010) curated (PR #222)
+r_2316	18:1	r_2319	glycerol-3-phosphate acyltransferase (18:1), lipid particle		model.S(1281,1011) curated (PR #222)
+r_2320	16:0	r_2320	dihydroxyacetone phosphate acyltransferase (16:0), lipid particle		
+r_2320	16:1	r_2321	dihydroxyacetone phosphate acyltransferase (16:1), lipid particle		model.S(605,1013) curated (PR #222)
+r_2320	18:0	r_2322	dihydroxyacetone phosphate acyltransferase (18:0), lipid particle		model.S(605,1014) curated (PR #222)
+r_2320	18:1	r_2323	dihydroxyacetone phosphate acyltransferase (18:1), lipid particle		model.S(605,1015) curated (PR #222)
+r_2324	16:0	r_2324	acyl dhap reductase (16:0), ER membrane		
+r_2324	16:1	r_2325	acyl dhap reductase (16:1), ER membrane		
+r_2324	18:0	r_2326	acyl dhap reductase (18:0), ER membrane		
+r_2324	18:1	r_2327	acyl dhap reductase (18:1), ER membrane		
+r_2328	16:0	r_2328	acyl dhap reductase (16:0), lipid particle		
+r_2328	16:1	r_2329	acyl dhap reductase (16:1), lipid particle		
+r_2328	18:0	r_2330	acyl dhap reductase (18:0), lipid particle		
+r_2328	18:1	r_2331	acyl dhap reductase (18:1), lipid particle		
+r_2332	16:0;16:1	r_2332	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:0, 2-16:1), ER membrane	YOR175C	
+r_2332	16:0;18:1	r_2333	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:0, 2-18:1), ER membrane	YOR175C or YPR139C	
+r_2332	16:1;16:1	r_2334	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:1, 2-16:1), ER membrane	YOR175C	
+r_2332	16:1;18:1	r_2335	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:1, 2-18:1), ER membrane	YOR175C or YPR139C	
+r_2332	18:0;16:1	r_2336	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:0, 2-16:1), ER membrane	YOR175C	
+r_2332	18:0;18:1	r_2337	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:0, 2-18:1), ER membrane	YOR175C or YPR139C	
+r_2332	18:1;16:1	r_2338	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:1, 2-16:1), ER membrane	YOR175C	
+r_2332	18:1;18:1	r_2339	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:1, 2-18:1), ER membrane	YDL052C or YOR175C	
+r_2340	16:0;18:1	r_2340	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:0, 2-18:1), lipid particle		
+r_2340	16:1;18:1	r_2341	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-16:1, 2-18:1), lipid particle		
+r_2340	18:0;18:1	r_2342	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:0, 2-18:1), lipid particle		
+r_2340	18:1;18:1	r_2343	1-acyl-sn-glycerol-3-phosphate acyltransferase (1-18:1, 2-18:1), lipid particle		
+r_2344	16:0;16:1	r_2344	PA phosphatase (1-16:0, 2-16:1), ER membrane		
+r_2344	16:0;18:1	r_2345	PA phosphatase (1-16:0, 2-18:1), ER membrane		model.S(1281,1037) curated (PR #222)
+r_2344	16:1;16:1	r_2346	PA phosphatase (1-16:1, 2-16:1), ER membrane		model.S(1281,1038) curated (PR #222)
+r_2344	16:1;18:1	r_2347	PA phosphatase (1-16:1, 2-18:1), ER membrane		model.S(1281,1039) curated (PR #222)
+r_2344	18:0;16:1	r_2348	PA phosphatase (1-18:0, 2-16:1), ER membrane		model.S(1281,1040) curated (PR #222)
+r_2344	18:0;18:1	r_2349	PA phosphatase (1-18:0, 2-18:1), ER membrane		model.S(1281,1041) curated (PR #222)
+r_2344	18:1;16:1	r_2350	PA phosphatase (1-18:1, 2-16:1), ER membrane		model.S(1281,1042) curated (PR #222)
+r_2344	18:1;18:1	r_2351	PA phosphatase (1-18:1, 2-18:1), ER membrane		model.S(1281,1043) curated (PR #222)
+r_2352	16:0;16:1	r_2352	PA phosphatase (1-16:0, 2-16:1), vacuolar membrane		
+r_2352	16:0;18:1	r_2353	PA phosphatase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1045) curated (PR #222)
+r_2352	16:1;16:1	r_2354	PA phosphatase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1046) curated (PR #222)
+r_2352	16:1;18:1	r_2355	PA phosphatase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1047) curated (PR #222)
+r_2352	18:0;16:1	r_2356	PA phosphatase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1048) curated (PR #222)
+r_2352	18:0;18:1	r_2357	PA phosphatase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1049) curated (PR #222)
+r_2352	18:1;16:1	r_2358	PA phosphatase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1050) curated (PR #222)
+r_2352	18:1;18:1	r_2359	PA phosphatase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1051) curated (PR #222)
+r_2360	16:0;16:1	r_2360	PA phosphatase (1-16:0, 2-16:1), Golgi membrane		
+r_2360	16:0;18:1	r_2361	PA phosphatase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1053) curated (PR #222)
+r_2360	16:1;16:1	r_2362	PA phosphatase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1054) curated (PR #222)
+r_2360	16:1;18:1	r_2363	PA phosphatase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1055) curated (PR #222)
+r_2360	18:0;16:1	r_2364	PA phosphatase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1056) curated (PR #222)
+r_2360	18:0;18:1	r_2365	PA phosphatase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1057) curated (PR #222)
+r_2360	18:1;16:1	r_2366	PA phosphatase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1058) curated (PR #222)
+r_2360	18:1;18:1	r_2367	PA phosphatase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1059) curated (PR #222)
+r_2368	16:0;16:1;16:0	r_2368	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-16:0), ER membrane		
+r_2368	16:0;18:1;16:0	r_2369	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-16:0), ER membrane		
+r_2368	16:1;16:1;16:0	r_2370	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-16:0), ER membrane		
+r_2368	16:1;18:1;16:0	r_2371	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-16:0), ER membrane		
+r_2368	18:0;16:1;16:0	r_2372	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-16:0), ER membrane		
+r_2368	18:0;18:1;16:0	r_2373	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-16:0), ER membrane		
+r_2368	18:1;16:1;16:0	r_2374	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-16:0), ER membrane		
+r_2368	18:1;18:1;16:0	r_2375	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-16:0), ER membrane		
+r_2368	16:0;16:1;16:1	r_2376	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-16:1), ER membrane		
+r_2368	16:0;18:1;16:1	r_2377	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-16:1), ER membrane		
+r_2368	16:1;16:1;16:1	r_2378	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-16:1), ER membrane		
+r_2368	16:1;18:1;16:1	r_2379	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-16:1), ER membrane		
+r_2368	18:0;16:1;16:1	r_2380	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-16:1), ER membrane		
+r_2368	18:0;18:1;16:1	r_2381	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-16:1), ER membrane		
+r_2368	18:1;16:1;16:1	r_2382	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-16:1), ER membrane		
+r_2368	18:1;18:1;16:1	r_2383	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-16:1), ER membrane		
+r_2368	16:0;16:1;18:0	r_2384	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-18:0), ER membrane		
+r_2368	16:0;18:1;18:0	r_2385	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-18:0), ER membrane		
+r_2368	16:1;16:1;18:0	r_2386	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-18:0), ER membrane		
+r_2368	16:1;18:1;18:0	r_2387	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-18:0), ER membrane		
+r_2368	18:0;16:1;18:0	r_2388	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-18:0), ER membrane		
+r_2368	18:0;18:1;18:0	r_2389	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-18:0), ER membrane		
+r_2368	18:1;16:1;18:0	r_2390	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-18:0), ER membrane		
+r_2368	18:1;18:1;18:0	r_2391	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-18:0), ER membrane		
+r_2368	16:0;16:1;18:1	r_2392	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-18:1), ER membrane		
+r_2368	16:0;18:1;18:1	r_2393	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-18:1), ER membrane		
+r_2368	16:1;16:1;18:1	r_2394	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-18:1), ER membrane		
+r_2368	16:1;18:1;18:1	r_2395	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-18:1), ER membrane		
+r_2368	18:0;16:1;18:1	r_2396	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-18:1), ER membrane		
+r_2368	18:0;18:1;18:1	r_2397	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-18:1), ER membrane		
+r_2368	18:1;16:1;18:1	r_2398	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-18:1), ER membrane		
+r_2368	18:1;18:1;18:1	r_2399	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-18:1), ER membrane		
+r_2400	16:0;16:1;16:0	r_2400	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-16:0), lipid particle		
+r_2400	16:0;18:1;16:0	r_2401	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-16:0), lipid particle		
+r_2400	16:1;16:1;16:0	r_2402	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-16:0), lipid particle		
+r_2400	16:1;18:1;16:0	r_2403	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-16:0), lipid particle		
+r_2400	18:0;16:1;16:0	r_2404	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-16:0), lipid particle		
+r_2400	18:0;18:1;16:0	r_2405	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-16:0), lipid particle		
+r_2400	18:1;16:1;16:0	r_2406	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-16:0), lipid particle		
+r_2400	18:1;18:1;16:0	r_2407	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-16:0), lipid particle		
+r_2400	16:0;16:1;16:1	r_2408	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-16:1), lipid particle		
+r_2400	16:0;18:1;16:1	r_2409	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-16:1), lipid particle		
+r_2400	16:1;16:1;16:1	r_2410	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-16:1), lipid particle		
+r_2400	16:1;18:1;16:1	r_2411	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-16:1), lipid particle		
+r_2400	18:0;16:1;16:1	r_2412	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-16:1), lipid particle		
+r_2400	18:0;18:1;16:1	r_2413	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-16:1), lipid particle		
+r_2400	18:1;16:1;16:1	r_2414	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-16:1), lipid particle		
+r_2400	18:1;18:1;16:1	r_2415	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-16:1), lipid particle		
+r_2400	16:0;16:1;18:0	r_2416	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-18:0), lipid particle		
+r_2400	16:0;18:1;18:0	r_2417	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-18:0), lipid particle		
+r_2400	16:1;16:1;18:0	r_2418	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-18:0), lipid particle		
+r_2400	16:1;18:1;18:0	r_2419	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-18:0), lipid particle		
+r_2400	18:0;16:1;18:0	r_2420	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-18:0), lipid particle		
+r_2400	18:0;18:1;18:0	r_2421	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-18:0), lipid particle		
+r_2400	18:1;16:1;18:0	r_2422	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-18:0), lipid particle		
+r_2400	18:1;18:1;18:0	r_2423	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-18:0), lipid particle		
+r_2400	16:0;16:1;18:1	r_2424	diacylglycerol acyltransferase (1-16:0, 2-16:1, 3-18:1), lipid particle		
+r_2400	16:0;18:1;18:1	r_2425	diacylglycerol acyltransferase (1-16:0, 2-18:1, 3-18:1), lipid particle		
+r_2400	16:1;16:1;18:1	r_2426	diacylglycerol acyltransferase (1-16:1, 2-16:1, 3-18:1), lipid particle		
+r_2400	16:1;18:1;18:1	r_2427	diacylglycerol acyltransferase (1-16:1, 2-18:1, 3-18:1), lipid particle		
+r_2400	18:0;16:1;18:1	r_2428	diacylglycerol acyltransferase (1-18:0, 2-16:1, 3-18:1), lipid particle		
+r_2400	18:0;18:1;18:1	r_2429	diacylglycerol acyltransferase (1-18:0, 2-18:1, 3-18:1), lipid particle		
+r_2400	18:1;16:1;18:1	r_2430	diacylglycerol acyltransferase (1-18:1, 2-16:1, 3-18:1), lipid particle		
+r_2400	18:1;18:1;18:1	r_2431	diacylglycerol acyltransferase (1-18:1, 2-18:1, 3-18:1), lipid particle		
+r_2432	16:0;16:1	r_2432	CDP-diacylglycerol synthase (1-16:0, 2-16:1), ER membrane		
+r_2432	16:1;16:1	r_2433	CDP-diacylglycerol synthase (1-16:1, 2-16:1), ER membrane		
+r_2432	18:0;16:1	r_2434	CDP-diacylglycerol synthase (1-18:0, 2-16:1), ER membrane		
+r_2432	18:1;16:1	r_2435	CDP-diacylglycerol synthase (1-18:1, 2-16:1), ER membrane		
+r_2432	16:0;18:1	r_2436	CDP-diacylglycerol synthase (1-16:0, 2-18:1), ER membrane		
+r_2432	16:1;18:1	r_2437	CDP-diacylglycerol synthase (1-16:1, 2-18:1), ER membrane		
+r_2432	18:0;18:1	r_2438	CDP-diacylglycerol synthase (1-18:0, 2-18:1), ER membrane		
+r_2432	18:1;18:1	r_2439	CDP-diacylglycerol synthase (1-18:1, 2-18:1), ER membrane		
+r_2440	16:0;16:1	r_2440	CDP-diacylglycerol synthase (1-16:0, 2-16:1), mitochondrial membrane	YBR029C	
+r_2440	16:1;16:1	r_2441	CDP-diacylglycerol synthase (1-16:1, 2-16:1), mitochondrial membrane	YGR046W	
+r_2440	18:0;16:1	r_2442	CDP-diacylglycerol synthase (1-18:0, 2-16:1), mitochondrial membrane	YGR046W	
+r_2440	18:1;16:1	r_2443	CDP-diacylglycerol synthase (1-18:1, 2-16:1), mitochondrial membrane	YGR046W	
+r_2440	16:0;18:1	r_2444	CDP-diacylglycerol synthase (1-16:0, 2-18:1), mitochondrial membrane	YGR046W	
+r_2440	16:1;18:1	r_2445	CDP-diacylglycerol synthase (1-16:1, 2-18:1), mitochondrial membrane	YGR046W	
+r_2446	16:0;16:1	r_2446	PS synthase (1-16:0, 2-16:1), ER membrane		
+r_2446	16:1;16:1	r_2447	PS synthase (1-16:1, 2-16:1), ER membrane		model.S(1281,1139) curated (PR #222)
+r_2446	18:0;16:1	r_2448	PS synthase (1-18:0, 2-16:1), ER membrane		model.S(1281,1140) curated (PR #222)
+r_2446	18:1;16:1	r_2449	PS synthase (1-18:1, 2-16:1), ER membrane		model.S(1281,1141) curated (PR #222)
+r_2446	16:0;18:1	r_2450	PS synthase (1-16:0, 2-18:1), ER membrane		model.S(1281,1142) curated (PR #222)
+r_2446	16:1;18:1	r_2451	PS synthase (1-16:1, 2-18:1), ER membrane		model.S(1281,1143) curated (PR #222)
+r_2446	18:0;18:1	r_2452	PS synthase (1-18:0, 2-18:1), ER membrane		model.S(1281,1144) curated (PR #222)
+r_2446	18:1;18:1	r_2453	PS synthase (1-18:1, 2-18:1), ER membrane		model.S(1281,1145) curated (PR #222)
+r_2454	16:0;16:1	r_2454	PI synthase (1-16:0, 2-16:1), ER membrane		
+r_2454	16:1;16:1	r_2455	PI synthase (1-16:1, 2-16:1), ER membrane		model.S(1281,1147) curated (PR #222)
+r_2454	18:0;16:1	r_2456	PI synthase (1-18:0, 2-16:1), ER membrane		model.S(1281,1148) curated (PR #222)
+r_2454	18:1;16:1	r_2457	PI synthase (1-18:1, 2-16:1), ER membrane		model.S(1281,1149) curated (PR #222)
+r_2454	16:0;18:1	r_2458	PI synthase (1-16:0, 2-18:1), ER membrane		model.S(1281,1150) curated (PR #222)
+r_2454	16:1;18:1	r_2459	PI synthase (1-16:1, 2-18:1), ER membrane		model.S(1281,1151) curated (PR #222)
+r_2454	18:0;18:1	r_2460	PI synthase (1-18:0, 2-18:1), ER membrane		model.S(1281,1152) curated (PR #222)
+r_2454	18:1;18:1	r_2461	PI synthase (1-18:1, 2-18:1), ER membrane		model.S(1281,1153) curated (PR #222)
+r_2462	18:0;16:1	r_2462	lysoPI acyltransferase (1-18:0, 2-16:1), ER membrane		
+r_2462	18:0;18:1	r_2463	lysoPI acyltransferase (1-18:0, 2-18:1), ER membrane		
+r_2464	16:0;16:1	r_2464	PS decarboxylase (1-16:0, 2-16:1), mitochondrial membrane		
+r_2464	16:1;16:1	r_2465	PS decarboxylase (1-16:1, 2-16:1), mitochondrial membrane		model.S(1588,1157) curated (PR #222)
+r_2464	18:0;16:1	r_2466	PS decarboxylase (1-18:0, 2-16:1), mitochondrial membrane		model.S(1588,1158) curated (PR #222)
+r_2464	18:1;16:1	r_2467	PS decarboxylase (1-18:1, 2-16:1), mitochondrial membrane		model.S(1588,1159) curated (PR #222)
+r_2464	16:0;18:1	r_2468	PS decarboxylase (1-16:0, 2-18:1), mitochondrial membrane		model.S(1588,1160) curated (PR #222)
+r_2464	16:1;18:1	r_2469	PS decarboxylase (1-16:1, 2-18:1), mitochondrial membrane		model.S(1588,1161) curated (PR #222)
+r_2464	18:0;18:1	r_2470	PS decarboxylase (1-18:0, 2-18:1), mitochondrial membrane		model.S(1588,1162) curated (PR #222)
+r_2464	18:1;18:1	r_2471	PS decarboxylase (1-18:1, 2-18:1), mitochondrial membrane		model.S(1588,1163) curated (PR #222)
+r_2472	16:0;16:1	r_2472	PS decarboxylase (1-16:0, 2-16:1), Golgi membrane		
+r_2472	16:1;16:1	r_2473	PS decarboxylase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1165) curated (PR #222)
+r_2472	18:0;16:1	r_2474	PS decarboxylase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1166) curated (PR #222)
+r_2472	18:1;16:1	r_2475	PS decarboxylase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1167) curated (PR #222)
+r_2472	16:0;18:1	r_2476	PS decarboxylase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1168) curated (PR #222)
+r_2472	16:1;18:1	r_2477	PS decarboxylase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1169) curated (PR #222)
+r_2472	18:0;18:1	r_2478	PS decarboxylase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1170) curated (PR #222)
+r_2472	18:1;18:1	r_2479	PS decarboxylase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1171) curated (PR #222)
+r_2480	16:0;16:1	r_2480	PS decarboxylase (1-16:0, 2-16:1), vacuolar membrane		
+r_2480	16:1;16:1	r_2481	PS decarboxylase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1173) curated (PR #222)
+r_2480	18:0;16:1	r_2482	PS decarboxylase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1174) curated (PR #222)
+r_2480	18:1;16:1	r_2483	PS decarboxylase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1175) curated (PR #222)
+r_2480	16:0;18:1	r_2484	PS decarboxylase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1176) curated (PR #222)
+r_2480	16:1;18:1	r_2485	PS decarboxylase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1177) curated (PR #222)
+r_2480	18:0;18:1	r_2486	PS decarboxylase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1178) curated (PR #222)
+r_2480	18:1;18:1	r_2487	PS decarboxylase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1179) curated (PR #222)
+r_2488	16:0;16:1	r_2488	PE methyltransferase (1-16:0, 2-16:1), ER membrane		
+r_2488	16:1;16:1	r_2489	PE methyltransferase (1-16:1, 2-16:1), ER membrane		
+r_2488	18:0;16:1	r_2490	PE methyltransferase (1-18:0, 2-16:1), ER membrane		
+r_2488	18:1;16:1	r_2491	PE methyltransferase (1-18:1, 2-16:1), ER membrane		
+r_2488	16:0;18:1	r_2492	PE methyltransferase (1-16:0, 2-18:1), ER membrane		
+r_2488	16:1;18:1	r_2493	PE methyltransferase (1-16:1, 2-18:1), ER membrane		
+r_2488	18:0;18:1	r_2494	PE methyltransferase (1-18:0, 2-18:1), ER membrane		
+r_2488	18:1;18:1	r_2495	PE methyltransferase (1-18:1, 2-18:1), ER membrane		
+r_2496	16:0;16:1	r_2496	phosphatidyl-N-methylethanolamine methyltransferase (1-16:0, 2-16:1), ER membrane		
+r_2496	16:1;16:1	r_2497	phosphatidyl-N-methylethanolamine methyltransferase (1-16:1, 2-16:1), ER membrane		
+r_2496	18:0;16:1	r_2498	phosphatidyl-N-methylethanolamine methyltransferase (1-18:0, 2-16:1), ER membrane		
+r_2496	18:1;16:1	r_2499	phosphatidyl-N-methylethanolamine methyltransferase (1-18:1, 2-16:1), ER membrane		
+r_2496	16:0;18:1	r_2500	phosphatidyl-N-methylethanolamine methyltransferase (1-16:0, 2-18:1), ER membrane		
+r_2496	16:1;18:1	r_2501	phosphatidyl-N-methylethanolamine methyltransferase (1-16:1, 2-18:1), ER membrane		
+r_2496	18:0;18:1	r_2502	phosphatidyl-N-methylethanolamine methyltransferase (1-18:0, 2-18:1), ER membrane		
+r_2496	18:1;18:1	r_2503	phosphatidyl-N-methylethanolamine methyltransferase (1-18:1, 2-18:1), ER membrane		
+r_2504	16:0;16:1	r_2504	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-16:0, 2-16:1), ER membrane		
+r_2504	16:1;16:1	r_2505	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-16:1, 2-16:1), ER membrane		
+r_2504	18:0;16:1	r_2506	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-18:0, 2-16:1), ER membrane		
+r_2504	18:1;16:1	r_2507	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-18:1, 2-16:1), ER membrane		
+r_2504	16:0;18:1	r_2508	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-16:0, 2-18:1), ER membrane		
+r_2504	16:1;18:1	r_2509	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-16:1, 2-18:1), ER membrane		
+r_2504	18:0;18:1	r_2510	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-18:0, 2-18:1), ER membrane		
+r_2504	18:1;18:1	r_2511	phosphatidyl-N,N-dimethylethanolamine methyltransferase (1-18:1, 2-18:1), ER membrane		
+r_2512	16:0;16:1	r_2512	DAG kinase (1-16:0, 2-16:1), ER membrane		
+r_2512	16:1;16:1	r_2513	DAG kinase (1-16:1, 2-16:1), ER membrane		model.S(1281,1205) curated (PR #222)
+r_2512	18:0;16:1	r_2514	DAG kinase (1-18:0, 2-16:1), ER membrane		model.S(1281,1206) curated (PR #222)
+r_2512	18:1;16:1	r_2515	DAG kinase (1-18:1, 2-16:1), ER membrane		model.S(1281,1207) curated (PR #222)
+r_2512	16:0;18:1	r_2516	DAG kinase (1-16:0, 2-18:1), ER membrane		model.S(1281,1208) curated (PR #222)
+r_2512	16:1;18:1	r_2517	DAG kinase (1-16:1, 2-18:1), ER membrane		model.S(1281,1209) curated (PR #222)
+r_2512	18:0;18:1	r_2518	DAG kinase (1-18:0, 2-18:1), ER membrane		model.S(1281,1210) curated (PR #222)
+r_2512	18:1;18:1	r_2519	DAG kinase (1-18:1, 2-18:1), ER membrane		model.S(1281,1211) curated (PR #222)
+r_2520	16:0;16:1	r_2520	ethanolaminephosphotransferase (1-16:0, 2-16:1), ER membrane		
+r_2520	16:1;16:1	r_2521	ethanolaminephosphotransferase (1-16:1, 2-16:1), ER membrane		
+r_2520	18:0;16:1	r_2522	ethanolaminephosphotransferase (1-18:0, 2-16:1), ER membrane		
+r_2520	18:1;16:1	r_2523	ethanolaminephosphotransferase (1-18:1, 2-16:1), ER membrane		
+r_2520	16:0;18:1	r_2524	ethanolaminephosphotransferase (1-16:0, 2-18:1), ER membrane		
+r_2520	16:1;18:1	r_2525	ethanolaminephosphotransferase (1-16:1, 2-18:1), ER membrane		
+r_2520	18:0;18:1	r_2526	ethanolaminephosphotransferase (1-18:0, 2-18:1), ER membrane		
+r_2520	18:1;18:1	r_2527	ethanolaminephosphotransferase (1-18:1, 2-18:1), ER membrane		
+r_2528	16:0;16:1	r_2528	cholinephosphotransferase (1-16:0, 2-16:1), ER membrane		
+r_2528	16:1;16:1	r_2529	cholinephosphotransferase (1-16:1, 2-16:1), ER membrane		
+r_2528	18:0;16:1	r_2530	cholinephosphotransferase (1-18:0, 2-16:1), ER membrane		
+r_2528	18:1;16:1	r_2531	cholinephosphotransferase (1-18:1, 2-16:1), ER membrane		
+r_2528	16:0;18:1	r_2532	cholinephosphotransferase (1-16:0, 2-18:1), ER membrane		
+r_2528	16:1;18:1	r_2533	cholinephosphotransferase (1-16:1, 2-18:1), ER membrane		
+r_2528	18:0;18:1	r_2534	cholinephosphotransferase (1-18:0, 2-18:1), ER membrane		
+r_2528	18:1;18:1	r_2535	cholinephosphotransferase (1-18:1, 2-18:1), ER membrane		
+r_2536	16:0;16:1	r_2536	phosphatidylglycerolphosphate synthase (1-16:0, 2-16:1), mitochondrial membrane		
+r_2536	16:1;16:1	r_2537	phosphatidylglycerolphosphate synthase (1-16:1, 2-16:1), mitochondrial membrane		model.S(1588,1229) curated (PR #222)
+r_2536	18:0;16:1	r_2538	phosphatidylglycerolphosphate synthase (1-18:0, 2-16:1), mitochondrial membrane		model.S(1588,1230) curated (PR #222)
+r_2536	18:1;16:1	r_2539	phosphatidylglycerolphosphate synthase (1-18:1, 2-16:1), mitochondrial membrane		model.S(1588,1231) curated (PR #222)
+r_2536	16:0;18:1	r_2540	phosphatidylglycerolphosphate synthase (1-16:0, 2-18:1), mitochondrial membrane		model.S(1588,1232) curated (PR #222)
+r_2536	16:1;18:1	r_2541	phosphatidylglycerolphosphate synthase (1-16:1, 2-18:1), mitochondrial membrane		model.S(1588,1233) curated (PR #222)
+r_2542	16:0;16:1	r_2542	PGP phosphatase (1-16:0, 2-16:1), mitochondrial membrane		
+r_2542	16:1;16:1	r_2543	PGP phosphatase (1-16:1, 2-16:1), mitochondrial membrane		model.S(1588,1235) curated (PR #222)
+r_2542	18:0;16:1	r_2544	PGP phosphatase (1-18:0, 2-16:1), mitochondrial membrane		model.S(1588,1236) curated (PR #222)
+r_2542	18:1;16:1	r_2545	PGP phosphatase (1-18:1, 2-16:1), mitochondrial membrane		model.S(1588,1237) curated (PR #222)
+r_2542	16:0;18:1	r_2546	PGP phosphatase (1-16:0, 2-18:1), mitochondrial membrane		model.S(1588,1238) curated (PR #222)
+r_2542	16:1;18:1	r_2547	PGP phosphatase (1-16:1, 2-18:1), mitochondrial membrane		model.S(1588,1239) curated (PR #222)
+r_2548	16:0;16:1;16:0;16:1	r_2548	CL synthase (1-16:0, 2-16:1, 3-16:0, 4-16:1), mitochondrial membrane		
+r_2548	16:0;16:1;16:1;16:1	r_2549	CL synthase (1-16:0, 2-16:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1241) curated (PR #222)
+r_2548	16:0;16:1;18:0;16:1	r_2550	CL synthase (1-16:0, 2-16:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1242) curated (PR #222)
+r_2548	16:0;16:1;18:1;16:1	r_2551	CL synthase (1-16:0, 2-16:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1243) curated (PR #222)
+r_2548	16:0;16:1;16:0;18:1	r_2552	CL synthase (1-16:0, 2-16:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1244) curated (PR #222)
+r_2548	16:0;16:1;16:1;18:1	r_2553	CL synthase (1-16:0, 2-16:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1245) curated (PR #222)
+r_2548	16:1;16:1;16:0;16:1	r_2554	CL synthase (1-16:1, 2-16:1, 3-16:0, 4-16:1), mitochondrial membrane		model.S(1588,1246) curated (PR #222)
+r_2548	16:1;16:1;16:1;16:1	r_2555	CL synthase (1-16:1, 2-16:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1247) curated (PR #222)
+r_2548	16:1;16:1;18:0;16:1	r_2556	CL synthase (1-16:1, 2-16:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1248) curated (PR #222)
+r_2548	16:1;16:1;18:1;16:1	r_2557	CL synthase (1-16:1, 2-16:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1249) curated (PR #222)
+r_2548	16:1;16:1;16:0;18:1	r_2558	CL synthase (1-16:1, 2-16:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1250) curated (PR #222)
+r_2548	16:1;16:1;16:1;18:1	r_2559	CL synthase (1-16:1, 2-16:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1251) curated (PR #222)
+r_2548	18:0;16:1;16:0;16:1	r_2560	CL synthase (1-18:0, 2-16:1, 3-16:0, 4-16:1), mitochondrial membrane		model.S(1588,1252) curated (PR #222)
+r_2548	18:0;16:1;16:1;16:1	r_2561	CL synthase (1-18:0, 2-16:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1253) curated (PR #222)
+r_2548	18:0;16:1;18:0;16:1	r_2562	CL synthase (1-18:0, 2-16:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1254) curated (PR #222)
+r_2548	18:0;16:1;18:1;16:1	r_2563	CL synthase (1-18:0, 2-16:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1255) curated (PR #222)
+r_2548	18:0;16:1;16:0;18:1	r_2564	CL synthase (1-18:0, 2-16:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1256) curated (PR #222)
+r_2548	18:0;16:1;16:1;18:1	r_2565	CL synthase (1-18:0, 2-16:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1257) curated (PR #222)
+r_2548	18:1;16:1;16:0;16:1	r_2566	CL synthase (1-18:1, 2-16:1, 3-16:0, 4-16:1), mitochondrial membrane		model.S(1588,1258) curated (PR #222)
+r_2548	18:1;16:1;16:1;16:1	r_2567	CL synthase (1-18:1, 2-16:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1259) curated (PR #222)
+r_2548	18:1;16:1;18:0;16:1	r_2568	CL synthase (1-18:1, 2-16:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1260) curated (PR #222)
+r_2548	18:1;16:1;18:1;16:1	r_2569	CL synthase (1-18:1, 2-16:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1261) curated (PR #222)
+r_2548	18:1;16:1;16:0;18:1	r_2570	CL synthase (1-18:1, 2-16:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1262) curated (PR #222)
+r_2548	18:1;16:1;16:1;18:1	r_2571	CL synthase (1-18:1, 2-16:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1263) curated (PR #222)
+r_2548	16:0;18:1;16:0;16:1	r_2572	CL synthase (1-16:0, 2-18:1, 3-16:0, 4-16:1), mitochondrial membrane		model.S(1588,1264) curated (PR #222)
+r_2548	16:0;18:1;16:1;16:1	r_2573	CL synthase (1-16:0, 2-18:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1265) curated (PR #222)
+r_2548	16:0;18:1;18:0;16:1	r_2574	CL synthase (1-16:0, 2-18:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1266) curated (PR #222)
+r_2548	16:0;18:1;18:1;16:1	r_2575	CL synthase (1-16:0, 2-18:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1267) curated (PR #222)
+r_2548	16:0;18:1;16:0;18:1	r_2576	CL synthase (1-16:0, 2-18:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1268) curated (PR #222)
+r_2548	16:0;18:1;16:1;18:1	r_2577	CL synthase (1-16:0, 2-18:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1269) curated (PR #222)
+r_2548	16:1;18:1;16:0;16:1	r_2578	CL synthase (1-16:1, 2-18:1, 3-16:0, 4-16:1), mitochondrial membrane		model.S(1588,1270) curated (PR #222)
+r_2548	16:1;18:1;16:1;16:1	r_2579	CL synthase (1-16:1, 2-18:1, 3-16:1, 4-16:1), mitochondrial membrane		model.S(1588,1271) curated (PR #222)
+r_2548	16:1;18:1;18:0;16:1	r_2580	CL synthase (1-16:1, 2-18:1, 3-18:0, 4-16:1), mitochondrial membrane		model.S(1588,1272) curated (PR #222)
+r_2548	16:1;18:1;18:1;16:1	r_2581	CL synthase (1-16:1, 2-18:1, 3-18:1, 4-16:1), mitochondrial membrane		model.S(1588,1273) curated (PR #222)
+r_2548	16:1;18:1;16:0;18:1	r_2582	CL synthase (1-16:1, 2-18:1, 3-16:0, 4-18:1), mitochondrial membrane		model.S(1588,1274) curated (PR #222)
+r_2548	16:1;18:1;16:1;18:1	r_2583	CL synthase (1-16:1, 2-18:1, 3-16:1, 4-18:1), mitochondrial membrane		model.S(1588,1275) curated (PR #222)
+r_2584	16:0;16:1;16:0;16:1	r_2584	CL (1-16:0, 2-16:1, 3-16:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;16:1;16:1	r_2585	CL (1-16:0, 2-16:1, 3-16:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;18:0;16:1	r_2586	CL (1-16:0, 2-16:1, 3-18:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;18:1;16:1	r_2587	CL (1-16:0, 2-16:1, 3-18:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;16:0;18:1	r_2588	CL (1-16:0, 2-16:1, 3-16:0, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;16:1;18:1	r_2589	CL (1-16:0, 2-16:1, 3-16:1, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:0;16:1	r_2590	CL (1-18:0, 2-16:1, 3-16:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:1;16:1	r_2591	CL (1-18:0, 2-16:1, 3-16:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;18:0;16:1	r_2592	CL (1-18:0, 2-16:1, 3-18:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;18:1;16:1	r_2593	CL (1-18:0, 2-16:1, 3-18:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:0;18:1	r_2594	CL (1-18:0, 2-16:1, 3-16:0, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:1;18:1	r_2595	CL (1-18:0, 2-16:1, 3-16:1, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:0;16:1	r_2596	CL (1-16:0, 2-18:1, 3-16:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:1;16:1	r_2597	CL (1-16:0, 2-18:1, 3-16:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;18:0;16:1	r_2598	CL (1-16:0, 2-18:1, 3-18:0, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;18:1;16:1	r_2599	CL (1-16:0, 2-18:1, 3-18:1, 4-16:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:0;18:1	r_2600	CL (1-16:0, 2-18:1, 3-16:0, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:1;18:1	r_2601	CL (1-16:0, 2-18:1, 3-16:1, 4-18:1) phospholipase (1-position), mitochondrial membrane		
+r_2584	16:0;16:1;16:0;16:1	r_2602	CL (1-16:0, 2-16:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:0;16:1;18:0;16:1	r_2603	CL (1-16:0, 2-16:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:0;16:1;16:0;18:1	r_2604	CL (1-16:0, 2-16:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;16:1;16:0;16:1	r_2605	CL (1-16:1, 2-16:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;16:1;18:0;16:1	r_2606	CL (1-16:1, 2-16:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;16:1;16:0;18:1	r_2607	CL (1-16:1, 2-16:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:0;16:1	r_2608	CL (1-18:0, 2-16:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:0;16:1;18:0;16:1	r_2609	CL (1-18:0, 2-16:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:0;16:1;16:0;18:1	r_2610	CL (1-18:0, 2-16:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:1;16:1;16:0;16:1	r_2611	CL (1-18:1, 2-16:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:1;16:1;18:0;16:1	r_2612	CL (1-18:1, 2-16:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	18:1;16:1;16:0;18:1	r_2613	CL (1-18:1, 2-16:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:0;16:1	r_2614	CL (1-16:0, 2-18:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:0;18:1;18:0;16:1	r_2615	CL (1-16:0, 2-18:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:0;18:1;16:0;18:1	r_2616	CL (1-16:0, 2-18:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;18:1;16:0;16:1	r_2617	CL (1-16:1, 2-18:1, 3-16:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;18:1;18:0;16:1	r_2618	CL (1-16:1, 2-18:1, 3-18:0, 4-16:1) phospholipase (3-position), mitochondrial membrane		
+r_2584	16:1;18:1;16:0;18:1	r_2619	CL (1-16:1, 2-18:1, 3-16:0, 4-18:1) phospholipase (3-position), mitochondrial membrane		
+r_2620	16:1;16:1;16:0;16:1	r_2620	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;16:1	r_2621	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;16:1	r_2622	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;16:1	r_2623	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;16:1	r_2624	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;16:1	r_2625	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;16:1	r_2626	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;16:1	r_2627	MLCL (2-16:1, 3-16:0, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2628	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2629	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2630	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2631	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2632	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2633	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2634	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2635	MLCL (2-16:1, 3-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:0;16:1	r_2636	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:0;16:1	r_2637	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:0;16:1	r_2638	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:0;16:1	r_2639	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:0;16:1	r_2640	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:0;16:1	r_2641	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:0;16:1	r_2642	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:0;16:1	r_2643	MLCL (2-16:1, 3-18:0, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2644	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2645	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2646	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2647	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2648	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2649	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2650	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2651	MLCL (2-16:1, 3-18:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;18:1	r_2652	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;18:1	r_2653	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;18:1	r_2654	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:0;18:1	r_2655	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;18:1	r_2656	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;18:1	r_2657	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;18:1	r_2658	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:0;18:1	r_2659	MLCL (2-16:1, 3-16:0, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2660	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2661	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2662	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2663	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2664	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2665	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2666	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2667	MLCL (2-16:1, 3-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;16:1	r_2668	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;16:1	r_2669	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;16:1	r_2670	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;16:1	r_2671	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;16:1	r_2672	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;16:1	r_2673	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;16:1	r_2674	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;16:1	r_2675	MLCL (2-18:1, 3-16:0, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2676	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2677	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2678	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2679	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;16:1	r_2680	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;16:1	r_2681	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;16:1	r_2682	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;16:1	r_2683	MLCL (2-18:1, 3-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:0;16:1	r_2684	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:0;16:1	r_2685	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:0;16:1	r_2686	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:0;16:1	r_2687	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:0;16:1	r_2688	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:0;16:1	r_2689	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:0;16:1	r_2690	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:0;16:1	r_2691	MLCL (2-18:1, 3-18:0, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2692	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2693	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2694	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2695	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:1;16:1	r_2696	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:1;16:1	r_2697	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:1;16:1	r_2698	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;18:1;16:1	r_2699	MLCL (2-18:1, 3-18:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;18:1	r_2700	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;18:1	r_2701	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;18:1	r_2702	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:0;18:1	r_2703	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;18:1	r_2704	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;18:1	r_2705	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;18:1	r_2706	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:0;18:1	r_2707	MLCL (2-18:1, 3-16:0, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2708	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2709	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2710	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2711	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;18:1	r_2712	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;18:1	r_2713	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;18:1	r_2714	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;18:1;16:1;18:1	r_2715	MLCL (2-18:1, 3-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;16:1	r_2716	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;16:1	r_2717	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;16:1	r_2718	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;16:1	r_2719	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;16:1	r_2720	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;16:1	r_2721	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;16:1	r_2722	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;16:1	r_2723	MLCL (1-16:0, 2-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;18:1	r_2724	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;18:1	r_2725	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;18:1	r_2726	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;16:1;18:1	r_2727	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;18:1	r_2728	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;18:1	r_2729	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;18:1	r_2730	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;16:1;18:1;18:1	r_2731	MLCL (1-16:0, 2-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2732	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2733	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2734	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;16:1	r_2735	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2736	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2737	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2738	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;16:1	r_2739	MLCL (1-16:1, 2-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2740	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2741	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2742	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;16:1;18:1	r_2743	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;18:1	r_2744	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;18:1	r_2745	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;18:1	r_2746	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;16:1;18:1;18:1	r_2747	MLCL (1-16:1, 2-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;16:1	r_2748	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;16:1	r_2749	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;16:1	r_2750	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;16:1	r_2751	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;16:1	r_2752	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;16:1	r_2753	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;16:1	r_2754	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;16:1	r_2755	MLCL (1-18:0, 2-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;18:1	r_2756	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;18:1	r_2757	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;18:1	r_2758	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;16:1;18:1	r_2759	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;18:1	r_2760	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;18:1	r_2761	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;18:1	r_2762	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:0;16:1;18:1;18:1	r_2763	MLCL (1-18:0, 2-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2764	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2765	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2766	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;16:1	r_2767	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2768	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2769	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2770	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;16:1	r_2771	MLCL (1-18:1, 2-16:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2772	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2773	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2774	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;16:1;18:1	r_2775	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;18:1	r_2776	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;18:1	r_2777	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;18:1	r_2778	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	18:1;16:1;18:1;18:1	r_2779	MLCL (1-18:1, 2-16:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;16:1	r_2780	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;16:1	r_2781	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;16:1	r_2782	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;16:1	r_2783	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;16:1	r_2784	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;16:1	r_2785	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;16:1	r_2786	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;16:1	r_2787	MLCL (1-16:0, 2-18:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;18:1	r_2788	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;18:1	r_2789	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;18:1	r_2790	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;16:1;18:1	r_2791	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;18:1	r_2792	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;18:1	r_2793	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;18:1	r_2794	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:0;18:1;18:1;18:1	r_2795	MLCL (1-16:0, 2-18:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2796	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2797	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2798	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;16:1	r_2799	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2800	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2801	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2802	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;16:1	r_2803	MLCL (1-16:1, 2-18:1, 4-16:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2804	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-16:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2805	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-16:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2806	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-18:0, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;16:1;18:1	r_2807	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-18:1, 2-16:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;18:1	r_2808	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-16:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;18:1	r_2809	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-16:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;18:1	r_2810	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-18:0, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2620	16:1;18:1;18:1;18:1	r_2811	MLCL (1-16:1, 2-18:1, 4-18:1):PC (1-18:1, 2-18:1) acyltransferase, mitochondrial membrane		
+r_2812	16:0;16:1	r_2812	lysoPC acyltransferase (1-16:0, 2-16:1), mitochondrial membrane		
+r_2812	16:0;18:1	r_2813	lysoPC acyltransferase (1-16:0, 2-18:1), mitochondrial membrane		
+r_2812	16:1;16:1	r_2814	lysoPC acyltransferase (1-16:1, 2-16:1), mitochondrial membrane		
+r_2812	16:1;18:1	r_2815	lysoPC acyltransferase (1-16:1, 2-18:1), mitochondrial membrane		
+r_2812	18:0;16:1	r_2816	lysoPC acyltransferase (1-18:0, 2-16:1), mitochondrial membrane		
+r_2812	18:0;18:1	r_2817	lysoPC acyltransferase (1-18:0, 2-18:1), mitochondrial membrane		
+r_2812	18:1;16:1	r_2818	lysoPC acyltransferase (1-18:1, 2-16:1), mitochondrial membrane		
+r_2812	18:1;18:1	r_2819	lysoPC acyltransferase (1-18:1, 2-18:1), mitochondrial membrane		
+r_2820	16:0;16:1	r_2820	phosphatidylinositol 4-kinase (1-16:0, 2-16:1), cell envelope		
+r_2820	16:1;16:1	r_2821	phosphatidylinositol 4-kinase (1-16:1, 2-16:1), cell envelope		model.S(600,1505) curated (PR #222)
+r_2820	18:0;16:1	r_2822	phosphatidylinositol 4-kinase (1-18:0, 2-16:1), cell envelope		model.S(600,1506) curated (PR #222)
+r_2820	18:1;16:1	r_2823	phosphatidylinositol 4-kinase (1-18:1, 2-16:1), cell envelope		model.S(600,1507) curated (PR #222)
+r_2820	16:0;18:1	r_2824	phosphatidylinositol 4-kinase (1-16:0, 2-18:1), cell envelope		model.S(600,1508) curated (PR #222)
+r_2820	16:1;18:1	r_2825	phosphatidylinositol 4-kinase (1-16:1, 2-18:1), cell envelope		model.S(600,1509) curated (PR #222)
+r_2820	18:0;18:1	r_2826	phosphatidylinositol 4-kinase (1-18:0, 2-18:1), cell envelope		model.S(600,1510) curated (PR #222)
+r_2820	18:1;18:1	r_2827	phosphatidylinositol 4-kinase (1-18:1, 2-18:1), cell envelope		model.S(600,1511) curated (PR #222)
+r_2828	16:0;16:1	r_2828	phosphatidylinositol 4-kinase (1-16:0, 2-16:1), vacuolar membrane		
+r_2828	16:1;16:1	r_2829	phosphatidylinositol 4-kinase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1513) curated (PR #222)
+r_2828	18:0;16:1	r_2830	phosphatidylinositol 4-kinase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1514) curated (PR #222)
+r_2828	18:1;16:1	r_2831	phosphatidylinositol 4-kinase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1515) curated (PR #222)
+r_2828	16:0;18:1	r_2832	phosphatidylinositol 4-kinase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1516) curated (PR #222)
+r_2828	16:1;18:1	r_2833	phosphatidylinositol 4-kinase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1517) curated (PR #222)
+r_2828	18:0;18:1	r_2834	phosphatidylinositol 4-kinase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1518) curated (PR #222)
+r_2828	18:1;18:1	r_2835	phosphatidylinositol 4-kinase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1519) curated (PR #222)
+r_2836	16:0;16:1	r_2836	phosphatidylinositol 4-kinase (1-16:0, 2-16:1), Golgi membrane		
+r_2836	16:1;16:1	r_2837	phosphatidylinositol 4-kinase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1521) curated (PR #222)
+r_2836	18:0;16:1	r_2838	phosphatidylinositol 4-kinase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1522) curated (PR #222)
+r_2836	18:1;16:1	r_2839	phosphatidylinositol 4-kinase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1523) curated (PR #222)
+r_2836	16:0;18:1	r_2840	phosphatidylinositol 4-kinase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1524) curated (PR #222)
+r_2836	16:1;18:1	r_2841	phosphatidylinositol 4-kinase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1525) curated (PR #222)
+r_2836	18:0;18:1	r_2842	phosphatidylinositol 4-kinase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1526) curated (PR #222)
+r_2836	18:1;18:1	r_2843	phosphatidylinositol 4-kinase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1527) curated (PR #222)
+r_2844	16:0;16:1	r_2844	phosphatidylinositol 4-kinase (1-16:0, 2-16:1), nucleus		
+r_2844	16:1;16:1	r_2845	phosphatidylinositol 4-kinase (1-16:1, 2-16:1), nucleus		model.S(607,1529) curated (PR #222)
+r_2844	18:0;16:1	r_2846	phosphatidylinositol 4-kinase (1-18:0, 2-16:1), nucleus		model.S(607,1530) curated (PR #222)
+r_2844	18:1;16:1	r_2847	phosphatidylinositol 4-kinase (1-18:1, 2-16:1), nucleus		model.S(607,1531) curated (PR #222)
+r_2844	16:0;18:1	r_2848	phosphatidylinositol 4-kinase (1-16:0, 2-18:1), nucleus		model.S(607,1532) curated (PR #222)
+r_2844	16:1;18:1	r_2849	phosphatidylinositol 4-kinase (1-16:1, 2-18:1), nucleus		model.S(607,1533) curated (PR #222)
+r_2844	18:0;18:1	r_2850	phosphatidylinositol 4-kinase (1-18:0, 2-18:1), nucleus		model.S(607,1534) curated (PR #222)
+r_2844	18:1;18:1	r_2851	phosphatidylinositol 4-kinase (1-18:1, 2-18:1), nucleus		model.S(607,1535) curated (PR #222)
+r_2852	16:0;16:1	r_2852	phosphatidylinositol 3-kinase (1-16:0, 2-16:1), vacuolar membrane		
+r_2852	16:1;16:1	r_2853	phosphatidylinositol 3-kinase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1537) curated (PR #222)
+r_2852	18:0;16:1	r_2854	phosphatidylinositol 3-kinase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1538) curated (PR #222)
+r_2852	18:1;16:1	r_2855	phosphatidylinositol 3-kinase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1539) curated (PR #222)
+r_2852	16:0;18:1	r_2856	phosphatidylinositol 3-kinase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1540) curated (PR #222)
+r_2852	16:1;18:1	r_2857	phosphatidylinositol 3-kinase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1541) curated (PR #222)
+r_2852	18:0;18:1	r_2858	phosphatidylinositol 3-kinase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1542) curated (PR #222)
+r_2852	18:1;18:1	r_2859	phosphatidylinositol 3-kinase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1543) curated (PR #222)
+r_2860	16:0;16:1	r_2860	PI 4-P 5-kinase (1-16:0, 2-16:1), nucleus		
+r_2860	16:1;16:1	r_2861	PI 4-P 5-kinase (1-16:1, 2-16:1), nucleus		model.S(607,1545) curated (PR #222)
+r_2860	18:0;16:1	r_2862	PI 4-P 5-kinase (1-18:0, 2-16:1), nucleus		model.S(607,1546) curated (PR #222)
+r_2860	18:1;16:1	r_2863	PI 4-P 5-kinase (1-18:1, 2-16:1), nucleus		model.S(607,1547) curated (PR #222)
+r_2860	16:0;18:1	r_2864	PI 4-P 5-kinase (1-16:0, 2-18:1), nucleus		model.S(607,1548) curated (PR #222)
+r_2860	16:1;18:1	r_2865	PI 4-P 5-kinase (1-16:1, 2-18:1), nucleus		model.S(607,1549) curated (PR #222)
+r_2860	18:0;18:1	r_2866	PI 4-P 5-kinase (1-18:0, 2-18:1), nucleus		model.S(607,1550) curated (PR #222)
+r_2860	18:1;18:1	r_2867	PI 4-P 5-kinase (1-18:1, 2-18:1), nucleus		model.S(607,1551) curated (PR #222)
+r_2868	16:0;16:1	r_2868	PI 4-P 5-kinase (1-16:0, 2-16:1), cell envelope		
+r_2868	16:1;16:1	r_2869	PI 4-P 5-kinase (1-16:1, 2-16:1), cell envelope		model.S(600,1553) curated (PR #222)
+r_2868	18:0;16:1	r_2870	PI 4-P 5-kinase (1-18:0, 2-16:1), cell envelope		model.S(600,1554) curated (PR #222)
+r_2868	18:1;16:1	r_2871	PI 4-P 5-kinase (1-18:1, 2-16:1), cell envelope		model.S(600,1555) curated (PR #222)
+r_2868	16:0;18:1	r_2872	PI 4-P 5-kinase (1-16:0, 2-18:1), cell envelope		model.S(600,1556) curated (PR #222)
+r_2868	16:1;18:1	r_2873	PI 4-P 5-kinase (1-16:1, 2-18:1), cell envelope		model.S(600,1557) curated (PR #222)
+r_2868	18:0;18:1	r_2874	PI 4-P 5-kinase (1-18:0, 2-18:1), cell envelope		model.S(600,1558) curated (PR #222)
+r_2868	18:1;18:1	r_2875	PI 4-P 5-kinase (1-18:1, 2-18:1), cell envelope		model.S(600,1559) curated (PR #222)
+r_2876	16:0;16:1	r_2876	PI 3-P 5-kinase (1-16:0, 2-16:1), vacuolar membrane		
+r_2876	16:1;16:1	r_2877	PI 3-P 5-kinase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1561) curated (PR #222)
+r_2876	18:0;16:1	r_2878	PI 3-P 5-kinase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1562) curated (PR #222)
+r_2876	18:1;16:1	r_2879	PI 3-P 5-kinase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1563) curated (PR #222)
+r_2876	16:0;18:1	r_2880	PI 3-P 5-kinase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1564) curated (PR #222)
+r_2876	16:1;18:1	r_2881	PI 3-P 5-kinase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1565) curated (PR #222)
+r_2876	18:0;18:1	r_2882	PI 3-P 5-kinase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1566) curated (PR #222)
+r_2876	18:1;18:1	r_2883	PI 3-P 5-kinase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1567) curated (PR #222)
+r_2884	16:0;16:1;16:1	r_2884	PE (1-16:0, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;16:1	r_2885	PE (1-16:1, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;16:1	r_2886	PE (1-18:0, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;16:1	r_2887	PE (1-18:1, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;18:1	r_2888	PE (1-16:0, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;18:1	r_2889	PE (1-16:1, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;18:1	r_2890	PE (1-18:0, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;16:1;18:1	r_2891	PE (1-18:1, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;16:1	r_2892	PE (1-16:0, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;16:1	r_2893	PE (1-16:1, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;16:1	r_2894	PE (1-18:0, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;16:1	r_2895	PE (1-18:1, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;18:1	r_2896	PE (1-16:0, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;18:1	r_2897	PE (1-16:1, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;18:1	r_2898	PE (1-18:0, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:1;16:1;18:1	r_2899	PE (1-18:1, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;16:1	r_2900	PE (1-16:0, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;16:1	r_2901	PE (1-16:1, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;16:1	r_2902	PE (1-18:0, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;16:1	r_2903	PE (1-18:1, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;18:1	r_2904	PE (1-16:0, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;18:1	r_2905	PE (1-16:1, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;18:1	r_2906	PE (1-18:0, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:0;16:1;18:1	r_2907	PE (1-18:1, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;16:1	r_2908	PE (1-16:0, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;16:1	r_2909	PE (1-16:1, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;16:1	r_2910	PE (1-18:0, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;16:1	r_2911	PE (1-18:1, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;18:1	r_2912	PE (1-16:0, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;18:1	r_2913	PE (1-16:1, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;18:1	r_2914	PE (1-18:0, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	18:1;16:1;18:1	r_2915	PE (1-18:1, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;16:1	r_2916	PE (1-16:0, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;16:1	r_2917	PE (1-16:1, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;16:1	r_2918	PE (1-18:0, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;16:1	r_2919	PE (1-18:1, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;18:1	r_2920	PE (1-16:0, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;18:1	r_2921	PE (1-16:1, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;18:1	r_2922	PE (1-18:0, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:0;18:1;18:1	r_2923	PE (1-18:1, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;16:1	r_2924	PE (1-16:0, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;16:1	r_2925	PE (1-16:1, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;16:1	r_2926	PE (1-18:0, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;16:1	r_2927	PE (1-18:1, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;18:1	r_2928	PE (1-16:0, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;18:1	r_2929	PE (1-16:1, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;18:1	r_2930	PE (1-18:0, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	16:1;18:1;18:1	r_2931	PE (1-18:1, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;16:1	r_2932	PE (1-16:0, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;16:1	r_2933	PE (1-16:1, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;16:1	r_2934	PE (1-18:0, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;16:1	r_2935	PE (1-18:1, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;18:1	r_2936	PE (1-16:0, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;18:1	r_2937	PE (1-16:1, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;18:1	r_2938	PE (1-18:0, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:0;18:1;18:1	r_2939	PE (1-18:1, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;16:1	r_2940	PE (1-16:0, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;16:1	r_2941	PE (1-16:1, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;16:1	r_2942	PE (1-18:0, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;16:1	r_2943	PE (1-18:1, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;18:1	r_2944	PE (1-16:0, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;18:1	r_2945	PE (1-16:1, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;18:1	r_2946	PE (1-18:0, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2884	18:1;18:1;18:1	r_2947	PE (1-18:1, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;16:1	r_2948	PC (1-16:0, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;16:1	r_2949	PC (1-16:1, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;16:1	r_2950	PC (1-18:0, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;16:1	r_2951	PC (1-18:1, 2-16:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;18:1	r_2952	PC (1-16:0, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;18:1	r_2953	PC (1-16:1, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;18:1	r_2954	PC (1-18:0, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;16:1;18:1	r_2955	PC (1-18:1, 2-18:1) diacylglycerol (1-16:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;16:1	r_2956	PC (1-16:0, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;16:1	r_2957	PC (1-16:1, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;16:1	r_2958	PC (1-18:0, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;16:1	r_2959	PC (1-18:1, 2-16:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;18:1	r_2960	PC (1-16:0, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;18:1	r_2961	PC (1-16:1, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;18:1	r_2962	PC (1-18:0, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:1;16:1;18:1	r_2963	PC (1-18:1, 2-18:1) diacylglycerol (1-16:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;16:1	r_2964	PC (1-16:0, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;16:1	r_2965	PC (1-16:1, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;16:1	r_2966	PC (1-18:0, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;16:1	r_2967	PC (1-18:1, 2-16:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;18:1	r_2968	PC (1-16:0, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;18:1	r_2969	PC (1-16:1, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;18:1	r_2970	PC (1-18:0, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:0;16:1;18:1	r_2971	PC (1-18:1, 2-18:1) diacylglycerol (1-18:0, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;16:1	r_2972	PC (1-16:0, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;16:1	r_2973	PC (1-16:1, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;16:1	r_2974	PC (1-18:0, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;16:1	r_2975	PC (1-18:1, 2-16:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;18:1	r_2976	PC (1-16:0, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;18:1	r_2977	PC (1-16:1, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;18:1	r_2978	PC (1-18:0, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	18:1;16:1;18:1	r_2979	PC (1-18:1, 2-18:1) diacylglycerol (1-18:1, 2-16:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;16:1	r_2980	PC (1-16:0, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;16:1	r_2981	PC (1-16:1, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;16:1	r_2982	PC (1-18:0, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;16:1	r_2983	PC (1-18:1, 2-16:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;18:1	r_2984	PC (1-16:0, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;18:1	r_2985	PC (1-16:1, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;18:1	r_2986	PC (1-18:0, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:0;18:1;18:1	r_2987	PC (1-18:1, 2-18:1) diacylglycerol (1-16:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;16:1	r_2988	PC (1-16:0, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;16:1	r_2989	PC (1-16:1, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;16:1	r_2990	PC (1-18:0, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;16:1	r_2991	PC (1-18:1, 2-16:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;18:1	r_2992	PC (1-16:0, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;18:1	r_2993	PC (1-16:1, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;18:1	r_2994	PC (1-18:0, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	16:1;18:1;18:1	r_2995	PC (1-18:1, 2-18:1) diacylglycerol (1-16:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;16:1	r_2996	PC (1-16:0, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;16:1	r_2997	PC (1-16:1, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;16:1	r_2998	PC (1-18:0, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;16:1	r_2999	PC (1-18:1, 2-16:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;18:1	r_3000	PC (1-16:0, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;18:1	r_3001	PC (1-16:1, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;18:1	r_3002	PC (1-18:0, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:0;18:1;18:1	r_3003	PC (1-18:1, 2-18:1) diacylglycerol (1-18:0, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;16:1	r_3004	PC (1-16:0, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;16:1	r_3005	PC (1-16:1, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;16:1	r_3006	PC (1-18:0, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;16:1	r_3007	PC (1-18:1, 2-16:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;18:1	r_3008	PC (1-16:0, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;18:1	r_3009	PC (1-16:1, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;18:1	r_3010	PC (1-18:0, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_2948	18:1;18:1;18:1	r_3011	PC (1-18:1, 2-18:1) diacylglycerol (1-18:1, 2-18:1) acyltransferase, ER membrane		
+r_3022	16:0;16:1	r_3022	PC phospholipase B (1-16:0, 2-16:1), ER membrane		
+r_3022	16:1;16:1	r_3023	PC phospholipase B (1-16:1, 2-16:1), ER membrane		
+r_3022	18:0;16:1	r_3024	PC phospholipase B (1-18:0, 2-16:1), ER membrane		
+r_3022	18:1;16:1	r_3025	PC phospholipase B (1-18:1, 2-16:1), ER membrane		
+r_3022	16:0;18:1	r_3026	PC phospholipase B (1-16:0, 2-18:1), ER membrane		
+r_3022	16:1;18:1	r_3027	PC phospholipase B (1-16:1, 2-18:1), ER membrane		
+r_3022	18:0;18:1	r_3028	PC phospholipase B (1-18:0, 2-18:1), ER membrane		
+r_3022	18:1;18:1	r_3029	PC phospholipase B (1-18:1, 2-18:1), ER membrane		
+r_3030	16:0	r_3030	LPC phospholipase B (16:0), ER membrane		
+r_3030	16:1	r_3031	LPC phospholipase B (16:1), ER membrane		
+r_3030	18:0	r_3032	LPC phospholipase B (18:0), ER membrane		
+r_3030	18:1	r_3033	LPC phospholipase B (18:1), ER membrane		
+r_3034	16:0;16:1	r_3034	PC phospholipase B (1-16:0, 2-16:1), cell envelope		
+r_3034	16:1;16:1	r_3035	PC phospholipase B (1-16:1, 2-16:1), cell envelope		
+r_3034	18:0;16:1	r_3036	PC phospholipase B (1-18:0, 2-16:1), cell envelope		
+r_3034	18:1;16:1	r_3037	PC phospholipase B (1-18:1, 2-16:1), cell envelope		
+r_3034	16:0;18:1	r_3038	PC phospholipase B (1-16:0, 2-18:1), cell envelope		
+r_3034	16:1;18:1	r_3039	PC phospholipase B (1-16:1, 2-18:1), cell envelope		
+r_3034	18:0;18:1	r_3040	PC phospholipase B (1-18:0, 2-18:1), cell envelope		
+r_3034	18:1;18:1	r_3041	PC phospholipase B (1-18:1, 2-18:1), cell envelope		
+r_3042	16:0	r_3042	LPC phospholipase B (16:0), cell envelope		
+r_3042	16:1	r_3043	LPC phospholipase B (16:1), cell envelope		
+r_3042	18:0	r_3044	LPC phospholipase B (18:0), cell envelope		
+r_3042	18:1	r_3045	LPC phospholipase B (18:1), cell envelope		
+r_3046	16:0;16:1	r_3046	PE phospholipase B (1-16:0, 2-16:1), cell envelope		
+r_3046	16:1;16:1	r_3047	PE phospholipase B (1-16:1, 2-16:1), cell envelope		
+r_3046	18:0;16:1	r_3048	PE phospholipase B (1-18:0, 2-16:1), cell envelope		
+r_3046	18:1;16:1	r_3049	PE phospholipase B (1-18:1, 2-16:1), cell envelope		
+r_3046	16:0;18:1	r_3050	PE phospholipase B (1-16:0, 2-18:1), cell envelope		
+r_3046	16:1;18:1	r_3051	PE phospholipase B (1-16:1, 2-18:1), cell envelope		
+r_3046	18:0;18:1	r_3052	PE phospholipase B (1-18:0, 2-18:1), cell envelope		
+r_3046	18:1;18:1	r_3053	PE phospholipase B (1-18:1, 2-18:1), cell envelope		
+r_3054	16:0	r_3054	LPE phospholipase B (16:0), cell envelope		
+r_3054	16:1	r_3055	LPE phospholipase B (16:1), cell envelope		
+r_3054	18:0	r_3056	LPE phospholipase B (18:0), cell envelope		
+r_3054	18:1	r_3057	LPE phospholipase B (18:1), cell envelope		
+r_3058	16:0;16:1	r_3058	PS phospholipase B (1-16:0, 2-16:1), cell envelope		
+r_3058	16:1;16:1	r_3059	PS phospholipase B (1-16:1, 2-16:1), cell envelope		
+r_3058	18:0;16:1	r_3060	PS phospholipase B (1-18:0, 2-16:1), cell envelope		
+r_3058	18:1;16:1	r_3061	PS phospholipase B (1-18:1, 2-16:1), cell envelope		
+r_3058	16:0;18:1	r_3062	PS phospholipase B (1-16:0, 2-18:1), cell envelope		
+r_3058	16:1;18:1	r_3063	PS phospholipase B (1-16:1, 2-18:1), cell envelope		
+r_3058	18:0;18:1	r_3064	PS phospholipase B (1-18:0, 2-18:1), cell envelope		
+r_3058	18:1;18:1	r_3065	PS phospholipase B (1-18:1, 2-18:1), cell envelope		
+r_3066	16:0	r_3066	LPS phospholipase B (16:0), cell envelope		
+r_3066	16:1	r_3067	LPS phospholipase B (16:1), cell envelope		
+r_3066	18:0	r_3068	LPS phospholipase B (18:0), cell envelope		
+r_3066	18:1	r_3069	LPS phospholipase B (18:1), cell envelope		
+r_3070	16:0;16:1	r_3070	PI phospholipase B (1-16:0, 2-16:1), cell envelope		
+r_3070	16:1;16:1	r_3071	PI phospholipase B (1-16:1, 2-16:1), cell envelope		
+r_3070	18:0;16:1	r_3072	PI phospholipase B (1-18:0, 2-16:1), cell envelope		
+r_3070	18:1;16:1	r_3073	PI phospholipase B (1-18:1, 2-16:1), cell envelope		
+r_3070	16:0;18:1	r_3074	PI phospholipase B (1-16:0, 2-18:1), cell envelope		
+r_3070	16:1;18:1	r_3075	PI phospholipase B (1-16:1, 2-18:1), cell envelope		
+r_3070	18:0;18:1	r_3076	PI phospholipase B (1-18:0, 2-18:1), cell envelope		
+r_3070	18:1;18:1	r_3077	PI phospholipase B (1-18:1, 2-18:1), cell envelope		
+r_3078	16:0	r_3078	LPI phospholipase B (16:0), cell envelope		
+r_3078	16:1	r_3079	LPI phospholipase B (16:1), cell envelope		model.S(600,1753) curated (PR #222)
+r_3078	18:0	r_3080	LPI phospholipase B (18:0), cell envelope		model.S(600,1754) curated (PR #222)
+r_3078	18:1	r_3081	LPI phospholipase B (18:1), cell envelope		model.S(600,1755) curated (PR #222)
+r_3082	16:0;16:1	r_3082	PI 4,5-P2 phospholipase C (1-16:0, 2-16:1), cytoplasm		
+r_3082	16:1;16:1	r_3083	PI 4,5-P2 phospholipase C (1-16:1, 2-16:1), cytoplasm		model.S(601,1757) curated (PR #222)
+r_3082	18:0;16:1	r_3084	PI 4,5-P2 phospholipase C (1-18:0, 2-16:1), cytoplasm		model.S(601,1758) curated (PR #222)
+r_3082	18:1;16:1	r_3085	PI 4,5-P2 phospholipase C (1-18:1, 2-16:1), cytoplasm		model.S(601,1759) curated (PR #222)
+r_3082	16:0;18:1	r_3086	PI 4,5-P2 phospholipase C (1-16:0, 2-18:1), cytoplasm		model.S(601,1760) curated (PR #222)
+r_3082	16:1;18:1	r_3087	PI 4,5-P2 phospholipase C (1-16:1, 2-18:1), cytoplasm		model.S(601,1761) curated (PR #222)
+r_3082	18:0;18:1	r_3088	PI 4,5-P2 phospholipase C (1-18:0, 2-18:1), cytoplasm		model.S(601,1762) curated (PR #222)
+r_3082	18:1;18:1	r_3089	PI 4,5-P2 phospholipase C (1-18:1, 2-18:1), cytoplasm		model.S(601,1763) curated (PR #222)
+r_3090	16:0;16:1	r_3090	PI 4,5-P2 phospholipase C (1-16:0, 2-16:1), nucleus		
+r_3090	16:1;16:1	r_3091	PI 4,5-P2 phospholipase C (1-16:1, 2-16:1), nucleus		model.S(607,1765) curated (PR #222)
+r_3090	18:0;16:1	r_3092	PI 4,5-P2 phospholipase C (1-18:0, 2-16:1), nucleus		model.S(607,1766) curated (PR #222)
+r_3090	18:1;16:1	r_3093	PI 4,5-P2 phospholipase C (1-18:1, 2-16:1), nucleus		model.S(607,1767) curated (PR #222)
+r_3090	16:0;18:1	r_3094	PI 4,5-P2 phospholipase C (1-16:0, 2-18:1), nucleus		model.S(607,1768) curated (PR #222)
+r_3090	16:1;18:1	r_3095	PI 4,5-P2 phospholipase C (1-16:1, 2-18:1), nucleus		model.S(607,1769) curated (PR #222)
+r_3090	18:0;18:1	r_3096	PI 4,5-P2 phospholipase C (1-18:0, 2-18:1), nucleus		model.S(607,1770) curated (PR #222)
+r_3090	18:1;18:1	r_3097	PI 4,5-P2 phospholipase C (1-18:1, 2-18:1), nucleus		model.S(607,1771) curated (PR #222)
+r_3098	16:0;16:1	r_3098	PG phospholipase C (1-16:0, 2-16:1), mitochondrial membrane		
+r_3098	16:1;16:1	r_3099	PG phospholipase C (1-16:1, 2-16:1), mitochondrial membrane		model.S(1588,1773) curated (PR #222)
+r_3098	18:0;16:1	r_3100	PG phospholipase C (1-18:0, 2-16:1), mitochondrial membrane		model.S(1588,1774) curated (PR #222)
+r_3098	18:1;16:1	r_3101	PG phospholipase C (1-18:1, 2-16:1), mitochondrial membrane		model.S(1588,1775) curated (PR #222)
+r_3098	16:0;18:1	r_3102	PG phospholipase C (1-16:0, 2-18:1), mitochondrial membrane		model.S(1588,1776) curated (PR #222)
+r_3098	16:1;18:1	r_3103	PG phospholipase C (1-16:1, 2-18:1), mitochondrial membrane		model.S(1588,1777) curated (PR #222)
+r_3104	16:0;16:1	r_3104	PC phospholipase D (1-16:0, 2-16:1), cell envelope		
+r_3104	16:1;16:1	r_3105	PC phospholipase D (1-16:1, 2-16:1), cell envelope		model.S(600,1779) curated (PR #222)
+r_3104	18:0;16:1	r_3106	PC phospholipase D (1-18:0, 2-16:1), cell envelope		model.S(600,1780) curated (PR #222)
+r_3104	18:1;16:1	r_3107	PC phospholipase D (1-18:1, 2-16:1), cell envelope		model.S(600,1781) curated (PR #222)
+r_3104	16:0;18:1	r_3108	PC phospholipase D (1-16:0, 2-18:1), cell envelope		model.S(600,1782) curated (PR #222)
+r_3104	16:1;18:1	r_3109	PC phospholipase D (1-16:1, 2-18:1), cell envelope		model.S(600,1783) curated (PR #222)
+r_3104	18:0;18:1	r_3110	PC phospholipase D (1-18:0, 2-18:1), cell envelope		model.S(600,1784) curated (PR #222)
+r_3104	18:1;18:1	r_3111	PC phospholipase D (1-18:1, 2-18:1), cell envelope		model.S(600,1785) curated (PR #222)
+r_3112	16:0;16:1	r_3112	PI 3-P phosphatase (1-16:0, 2-16:1), cell envelope		
+r_3112	16:1;16:1	r_3113	PI 3-P phosphatase (1-16:1, 2-16:1), cell envelope		model.S(600,1787) curated (PR #222)
+r_3112	18:0;16:1	r_3114	PI 3-P phosphatase (1-18:0, 2-16:1), cell envelope		model.S(600,1788) curated (PR #222)
+r_3112	18:1;16:1	r_3115	PI 3-P phosphatase (1-18:1, 2-16:1), cell envelope		model.S(600,1789) curated (PR #222)
+r_3112	16:0;18:1	r_3116	PI 3-P phosphatase (1-16:0, 2-18:1), cell envelope		model.S(600,1790) curated (PR #222)
+r_3112	16:1;18:1	r_3117	PI 3-P phosphatase (1-16:1, 2-18:1), cell envelope		model.S(600,1791) curated (PR #222)
+r_3112	18:0;18:1	r_3118	PI 3-P phosphatase (1-18:0, 2-18:1), cell envelope		model.S(600,1792) curated (PR #222)
+r_3112	18:1;18:1	r_3119	PI 3-P phosphatase (1-18:1, 2-18:1), cell envelope		model.S(600,1793) curated (PR #222)
+r_3120	16:0;16:1	r_3120	PI 3-P phosphatase (1-16:0, 2-16:1), cytoplasm		
+r_3120	16:1;16:1	r_3121	PI 3-P phosphatase (1-16:1, 2-16:1), cytoplasm		model.S(601,1795) curated (PR #222)
+r_3120	18:0;16:1	r_3122	PI 3-P phosphatase (1-18:0, 2-16:1), cytoplasm		model.S(601,1796) curated (PR #222)
+r_3120	18:1;16:1	r_3123	PI 3-P phosphatase (1-18:1, 2-16:1), cytoplasm		model.S(601,1797) curated (PR #222)
+r_3120	16:0;18:1	r_3124	PI 3-P phosphatase (1-16:0, 2-18:1), cytoplasm		model.S(601,1798) curated (PR #222)
+r_3120	16:1;18:1	r_3125	PI 3-P phosphatase (1-16:1, 2-18:1), cytoplasm		model.S(601,1799) curated (PR #222)
+r_3120	18:0;18:1	r_3126	PI 3-P phosphatase (1-18:0, 2-18:1), cytoplasm		model.S(601,1800) curated (PR #222)
+r_3120	18:1;18:1	r_3127	PI 3-P phosphatase (1-18:1, 2-18:1), cytoplasm		model.S(601,1801) curated (PR #222)
+r_3128	16:0;16:1	r_3128	PI 3-P phosphatase (1-16:0, 2-16:1), ER membrane		
+r_3128	16:1;16:1	r_3129	PI 3-P phosphatase (1-16:1, 2-16:1), ER membrane		model.S(1281,1803) curated (PR #222)
+r_3128	18:0;16:1	r_3130	PI 3-P phosphatase (1-18:0, 2-16:1), ER membrane		model.S(1281,1804) curated (PR #222)
+r_3128	18:1;16:1	r_3131	PI 3-P phosphatase (1-18:1, 2-16:1), ER membrane		model.S(1281,1805) curated (PR #222)
+r_3128	16:0;18:1	r_3132	PI 3-P phosphatase (1-16:0, 2-18:1), ER membrane		model.S(1281,1806) curated (PR #222)
+r_3128	16:1;18:1	r_3133	PI 3-P phosphatase (1-16:1, 2-18:1), ER membrane		model.S(1281,1807) curated (PR #222)
+r_3128	18:0;18:1	r_3134	PI 3-P phosphatase (1-18:0, 2-18:1), ER membrane		model.S(1281,1808) curated (PR #222)
+r_3128	18:1;18:1	r_3135	PI 3-P phosphatase (1-18:1, 2-18:1), ER membrane		model.S(1281,1809) curated (PR #222)
+r_3136	16:0;16:1	r_3136	PI 3-P phosphatase (1-16:0, 2-16:1), Golgi membrane		
+r_3136	16:1;16:1	r_3137	PI 3-P phosphatase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1811) curated (PR #222)
+r_3136	18:0;16:1	r_3138	PI 3-P phosphatase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1812) curated (PR #222)
+r_3136	18:1;16:1	r_3139	PI 3-P phosphatase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1813) curated (PR #222)
+r_3136	16:0;18:1	r_3140	PI 3-P phosphatase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1814) curated (PR #222)
+r_3136	16:1;18:1	r_3141	PI 3-P phosphatase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1815) curated (PR #222)
+r_3136	18:0;18:1	r_3142	PI 3-P phosphatase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1816) curated (PR #222)
+r_3136	18:1;18:1	r_3143	PI 3-P phosphatase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1817) curated (PR #222)
+r_3144	16:0;16:1	r_3144	PI 4-P phosphatase (1-16:0, 2-16:1), cell envelope		
+r_3144	16:1;16:1	r_3145	PI 4-P phosphatase (1-16:1, 2-16:1), cell envelope		model.S(600,1819) curated (PR #222)
+r_3144	18:0;16:1	r_3146	PI 4-P phosphatase (1-18:0, 2-16:1), cell envelope		model.S(600,1820) curated (PR #222)
+r_3144	18:1;16:1	r_3147	PI 4-P phosphatase (1-18:1, 2-16:1), cell envelope		model.S(600,1821) curated (PR #222)
+r_3144	16:0;18:1	r_3148	PI 4-P phosphatase (1-16:0, 2-18:1), cell envelope		model.S(600,1822) curated (PR #222)
+r_3144	16:1;18:1	r_3149	PI 4-P phosphatase (1-16:1, 2-18:1), cell envelope		model.S(600,1823) curated (PR #222)
+r_3144	18:0;18:1	r_3150	PI 4-P phosphatase (1-18:0, 2-18:1), cell envelope		model.S(600,1824) curated (PR #222)
+r_3144	18:1;18:1	r_3151	PI 4-P phosphatase (1-18:1, 2-18:1), cell envelope		model.S(600,1825) curated (PR #222)
+r_3152	16:0;16:1	r_3152	PI 4-P phosphatase (1-16:0, 2-16:1), cytoplasm		
+r_3152	16:1;16:1	r_3153	PI 4-P phosphatase (1-16:1, 2-16:1), cytoplasm		model.S(601,1827) curated (PR #222)
+r_3152	18:0;16:1	r_3154	PI 4-P phosphatase (1-18:0, 2-16:1), cytoplasm		model.S(601,1828) curated (PR #222)
+r_3152	18:1;16:1	r_3155	PI 4-P phosphatase (1-18:1, 2-16:1), cytoplasm		model.S(601,1829) curated (PR #222)
+r_3152	16:0;18:1	r_3156	PI 4-P phosphatase (1-16:0, 2-18:1), cytoplasm		model.S(601,1830) curated (PR #222)
+r_3152	16:1;18:1	r_3157	PI 4-P phosphatase (1-16:1, 2-18:1), cytoplasm		model.S(601,1831) curated (PR #222)
+r_3152	18:0;18:1	r_3158	PI 4-P phosphatase (1-18:0, 2-18:1), cytoplasm		model.S(601,1832) curated (PR #222)
+r_3152	18:1;18:1	r_3159	PI 4-P phosphatase (1-18:1, 2-18:1), cytoplasm		model.S(601,1833) curated (PR #222)
+r_3160	16:0;16:1	r_3160	PI 4-P phosphatase (1-16:0, 2-16:1), ER membrane		
+r_3160	16:1;16:1	r_3161	PI 4-P phosphatase (1-16:1, 2-16:1), ER membrane		model.S(1281,1835) curated (PR #222)
+r_3160	18:0;16:1	r_3162	PI 4-P phosphatase (1-18:0, 2-16:1), ER membrane		model.S(1281,1836) curated (PR #222)
+r_3160	18:1;16:1	r_3163	PI 4-P phosphatase (1-18:1, 2-16:1), ER membrane		model.S(1281,1837) curated (PR #222)
+r_3160	16:0;18:1	r_3164	PI 4-P phosphatase (1-16:0, 2-18:1), ER membrane		model.S(1281,1838) curated (PR #222)
+r_3160	16:1;18:1	r_3165	PI 4-P phosphatase (1-16:1, 2-18:1), ER membrane		model.S(1281,1839) curated (PR #222)
+r_3160	18:0;18:1	r_3166	PI 4-P phosphatase (1-18:0, 2-18:1), ER membrane		model.S(1281,1840) curated (PR #222)
+r_3160	18:1;18:1	r_3167	PI 4-P phosphatase (1-18:1, 2-18:1), ER membrane		model.S(1281,1841) curated (PR #222)
+r_3168	16:0;16:1	r_3168	PI 4-P phosphatase (1-16:0, 2-16:1), Golgi membrane		
+r_3168	16:1;16:1	r_3169	PI 4-P phosphatase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1843) curated (PR #222)
+r_3168	18:0;16:1	r_3170	PI 4-P phosphatase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1844) curated (PR #222)
+r_3168	18:1;16:1	r_3171	PI 4-P phosphatase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1845) curated (PR #222)
+r_3168	16:0;18:1	r_3172	PI 4-P phosphatase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1846) curated (PR #222)
+r_3168	16:1;18:1	r_3173	PI 4-P phosphatase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1847) curated (PR #222)
+r_3168	18:0;18:1	r_3174	PI 4-P phosphatase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1848) curated (PR #222)
+r_3168	18:1;18:1	r_3175	PI 4-P phosphatase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1849) curated (PR #222)
+r_3176	16:0;16:1	r_3176	PI 3,5-P2 phosphatase (1-16:0, 2-16:1), cell envelope		
+r_3176	16:1;16:1	r_3177	PI 3,5-P2 phosphatase (1-16:1, 2-16:1), cell envelope		model.S(600,1851) curated (PR #222)
+r_3176	18:0;16:1	r_3178	PI 3,5-P2 phosphatase (1-18:0, 2-16:1), cell envelope		model.S(600,1852) curated (PR #222)
+r_3176	18:1;16:1	r_3179	PI 3,5-P2 phosphatase (1-18:1, 2-16:1), cell envelope		model.S(600,1853) curated (PR #222)
+r_3176	16:0;18:1	r_3180	PI 3,5-P2 phosphatase (1-16:0, 2-18:1), cell envelope		model.S(600,1854) curated (PR #222)
+r_3176	16:1;18:1	r_3181	PI 3,5-P2 phosphatase (1-16:1, 2-18:1), cell envelope		model.S(600,1855) curated (PR #222)
+r_3176	18:0;18:1	r_3182	PI 3,5-P2 phosphatase (1-18:0, 2-18:1), cell envelope		model.S(600,1856) curated (PR #222)
+r_3176	18:1;18:1	r_3183	PI 3,5-P2 phosphatase (1-18:1, 2-18:1), cell envelope		model.S(600,1857) curated (PR #222)
+r_3184	16:0;16:1	r_3184	PI 3,5-P2 phosphatase (1-16:0, 2-16:1), cytoplasm		
+r_3184	16:1;16:1	r_3185	PI 3,5-P2 phosphatase (1-16:1, 2-16:1), cytoplasm		model.S(601,1859) curated (PR #222)
+r_3184	18:0;16:1	r_3186	PI 3,5-P2 phosphatase (1-18:0, 2-16:1), cytoplasm		model.S(601,1860) curated (PR #222)
+r_3184	18:1;16:1	r_3187	PI 3,5-P2 phosphatase (1-18:1, 2-16:1), cytoplasm		model.S(601,1861) curated (PR #222)
+r_3184	16:0;18:1	r_3188	PI 3,5-P2 phosphatase (1-16:0, 2-18:1), cytoplasm		model.S(601,1862) curated (PR #222)
+r_3184	16:1;18:1	r_3189	PI 3,5-P2 phosphatase (1-16:1, 2-18:1), cytoplasm		model.S(601,1863) curated (PR #222)
+r_3184	18:0;18:1	r_3190	PI 3,5-P2 phosphatase (1-18:0, 2-18:1), cytoplasm		model.S(601,1864) curated (PR #222)
+r_3184	18:1;18:1	r_3191	PI 3,5-P2 phosphatase (1-18:1, 2-18:1), cytoplasm		model.S(601,1865) curated (PR #222)
+r_3192	16:0;16:1	r_3192	PI 4,5-P2 phosphatase (1-16:0, 2-16:1), cell envelope		
+r_3192	16:1;16:1	r_3193	PI 4,5-P2 phosphatase (1-16:1, 2-16:1), cell envelope		model.S(600,1867) curated (PR #222)
+r_3192	18:0;16:1	r_3194	PI 4,5-P2 phosphatase (1-18:0, 2-16:1), cell envelope		model.S(600,1868) curated (PR #222)
+r_3192	18:1;16:1	r_3195	PI 4,5-P2 phosphatase (1-18:1, 2-16:1), cell envelope		model.S(600,1869) curated (PR #222)
+r_3192	16:0;18:1	r_3196	PI 4,5-P2 phosphatase (1-16:0, 2-18:1), cell envelope		model.S(600,1870) curated (PR #222)
+r_3192	16:1;18:1	r_3197	PI 4,5-P2 phosphatase (1-16:1, 2-18:1), cell envelope		model.S(600,1871) curated (PR #222)
+r_3192	18:0;18:1	r_3198	PI 4,5-P2 phosphatase (1-18:0, 2-18:1), cell envelope		model.S(600,1872) curated (PR #222)
+r_3192	18:1;18:1	r_3199	PI 4,5-P2 phosphatase (1-18:1, 2-18:1), cell envelope		model.S(600,1873) curated (PR #222)
+r_3200	16:0;16:1	r_3200	PI 4,5-P2 phosphatase (1-16:0, 2-16:1), cytoplasm		
+r_3200	16:1;16:1	r_3201	PI 4,5-P2 phosphatase (1-16:1, 2-16:1), cytoplasm		model.S(601,1875) curated (PR #222)
+r_3200	18:0;16:1	r_3202	PI 4,5-P2 phosphatase (1-18:0, 2-16:1), cytoplasm		model.S(601,1876) curated (PR #222)
+r_3200	18:1;16:1	r_3203	PI 4,5-P2 phosphatase (1-18:1, 2-16:1), cytoplasm		model.S(601,1877) curated (PR #222)
+r_3200	16:0;18:1	r_3204	PI 4,5-P2 phosphatase (1-16:0, 2-18:1), cytoplasm		model.S(601,1878) curated (PR #222)
+r_3200	16:1;18:1	r_3205	PI 4,5-P2 phosphatase (1-16:1, 2-18:1), cytoplasm		model.S(601,1879) curated (PR #222)
+r_3200	18:0;18:1	r_3206	PI 4,5-P2 phosphatase (1-18:0, 2-18:1), cytoplasm		model.S(601,1880) curated (PR #222)
+r_3200	18:1;18:1	r_3207	PI 4,5-P2 phosphatase (1-18:1, 2-18:1), cytoplasm		model.S(601,1881) curated (PR #222)
+r_3208	16:0;16:1	r_3208	PI 4,5-P2 phosphatase (1-16:0, 2-16:1), ER membrane		
+r_3208	16:1;16:1	r_3209	PI 4,5-P2 phosphatase (1-16:1, 2-16:1), ER membrane		model.S(1281,1883) curated (PR #222)
+r_3208	18:0;16:1	r_3210	PI 4,5-P2 phosphatase (1-18:0, 2-16:1), ER membrane		model.S(1281,1884) curated (PR #222)
+r_3208	18:1;16:1	r_3211	PI 4,5-P2 phosphatase (1-18:1, 2-16:1), ER membrane		model.S(1281,1885) curated (PR #222)
+r_3208	16:0;18:1	r_3212	PI 4,5-P2 phosphatase (1-16:0, 2-18:1), ER membrane		model.S(1281,1886) curated (PR #222)
+r_3208	16:1;18:1	r_3213	PI 4,5-P2 phosphatase (1-16:1, 2-18:1), ER membrane		model.S(1281,1887) curated (PR #222)
+r_3208	18:0;18:1	r_3214	PI 4,5-P2 phosphatase (1-18:0, 2-18:1), ER membrane		model.S(1281,1888) curated (PR #222)
+r_3208	18:1;18:1	r_3215	PI 4,5-P2 phosphatase (1-18:1, 2-18:1), ER membrane		model.S(1281,1889) curated (PR #222)
+r_3216	16:0;16:1	r_3216	PI 3,5-P2 phosphatase (1-16:0, 2-16:1), vacuolar membrane		
+r_3216	16:1;16:1	r_3217	PI 3,5-P2 phosphatase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1891) curated (PR #222)
+r_3216	18:0;16:1	r_3218	PI 3,5-P2 phosphatase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1892) curated (PR #222)
+r_3216	18:1;16:1	r_3219	PI 3,5-P2 phosphatase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1893) curated (PR #222)
+r_3216	16:0;18:1	r_3220	PI 3,5-P2 phosphatase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1894) curated (PR #222)
+r_3216	16:1;18:1	r_3221	PI 3,5-P2 phosphatase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1895) curated (PR #222)
+r_3216	18:0;18:1	r_3222	PI 3,5-P2 phosphatase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1896) curated (PR #222)
+r_3216	18:1;18:1	r_3223	PI 3,5-P2 phosphatase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1897) curated (PR #222)
+r_3224	16:0;16:1	r_3224	DGPP phosphatase (1-16:0, 2-16:1), vacuolar membrane		
+r_3224	16:1;16:1	r_3225	DGPP phosphatase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,1899) curated (PR #222)
+r_3224	18:0;16:1	r_3226	DGPP phosphatase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,1900) curated (PR #222)
+r_3224	18:1;16:1	r_3227	DGPP phosphatase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,1901) curated (PR #222)
+r_3224	16:0;18:1	r_3228	DGPP phosphatase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,1902) curated (PR #222)
+r_3224	16:1;18:1	r_3229	DGPP phosphatase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,1903) curated (PR #222)
+r_3224	18:0;18:1	r_3230	DGPP phosphatase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,1904) curated (PR #222)
+r_3224	18:1;18:1	r_3231	DGPP phosphatase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,1905) curated (PR #222)
+r_3232	16:0;16:1	r_3232	DGPP phosphatase (1-16:0, 2-16:1), Golgi membrane		
+r_3232	16:1;16:1	r_3233	DGPP phosphatase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,1907) curated (PR #222)
+r_3232	18:0;16:1	r_3234	DGPP phosphatase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,1908) curated (PR #222)
+r_3232	18:1;16:1	r_3235	DGPP phosphatase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,1909) curated (PR #222)
+r_3232	16:0;18:1	r_3236	DGPP phosphatase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,1910) curated (PR #222)
+r_3232	16:1;18:1	r_3237	DGPP phosphatase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,1911) curated (PR #222)
+r_3232	18:0;18:1	r_3238	DGPP phosphatase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,1912) curated (PR #222)
+r_3232	18:1;18:1	r_3239	DGPP phosphatase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,1913) curated (PR #222)
+r_3240	16:0	r_3240	lysoPA phosphatase (16:0), cytoplasm		
+r_3240	16:1	r_3241	lysoPA phosphatase (16:1), cytoplasm		model.S(601,1915) curated (PR #222)
+r_3240	18:0	r_3242	lysoPA phosphatase (18:0), cytoplasm		model.S(601,1916) curated (PR #222)
+r_3240	18:1	r_3243	lysoPA phosphatase (18:1), cytoplasm		model.S(601,1917) curated (PR #222)
+r_3244	16:0	r_3244	lysoPA phosphatase (16:0), vacuolar membrane		
+r_3244	16:1	r_3245	lysoPA phosphatase (16:1), vacuolar membrane		model.S(1658,1919) curated (PR #222)
+r_3244	18:0	r_3246	lysoPA phosphatase (18:0), vacuolar membrane		model.S(1658,1920) curated (PR #222)
+r_3244	18:1	r_3247	lysoPA phosphatase (18:1), vacuolar membrane		model.S(1658,1921) curated (PR #222)
+r_3248	16:0	r_3248	lysoPA phosphatase (16:0), Golgi membrane		
+r_3248	16:1	r_3249	lysoPA phosphatase (16:1), Golgi membrane		model.S(1640,1923) curated (PR #222)
+r_3248	18:0	r_3250	lysoPA phosphatase (18:0), Golgi membrane		model.S(1640,1924) curated (PR #222)
+r_3248	18:1	r_3251	lysoPA phosphatase (18:1), Golgi membrane		model.S(1640,1925) curated (PR #222)
+r_3252	16:1	r_3252	ergosteryl ester hydrolase (16:1), lipid particle		
+r_3252	18:1	r_3253	ergosteryl ester hydrolase (18:1), lipid particle		
+r_3264	16:0;16:1;16:0	r_3264	TAG lipase (1-16:0, 2-16:1, 3-16:0), lipid particle		
+r_3264	16:0;16:1;16:1	r_3265	TAG lipase (1-16:0, 2-16:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;16:1;18:0	r_3266	TAG lipase (1-16:0, 2-16:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;16:1;18:1	r_3267	TAG lipase (1-16:0, 2-16:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;16:1;16:0	r_3268	TAG lipase (1-16:1, 2-16:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;16:1;16:1	r_3269	TAG lipase (1-16:1, 2-16:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;16:1;18:0	r_3270	TAG lipase (1-16:1, 2-16:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;16:1;18:1	r_3271	TAG lipase (1-16:1, 2-16:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;16:1;16:0	r_3272	TAG lipase (1-18:0, 2-16:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;16:1;16:1	r_3273	TAG lipase (1-18:0, 2-16:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;16:1;18:0	r_3274	TAG lipase (1-18:0, 2-16:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;16:1;18:1	r_3275	TAG lipase (1-18:0, 2-16:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;16:1;16:0	r_3276	TAG lipase (1-18:1, 2-16:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;16:1;16:1	r_3277	TAG lipase (1-18:1, 2-16:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;16:1;18:0	r_3278	TAG lipase (1-18:1, 2-16:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;16:1;18:1	r_3279	TAG lipase (1-18:1, 2-16:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;18:1;16:0	r_3280	TAG lipase (1-16:0, 2-18:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;18:1;16:1	r_3281	TAG lipase (1-16:0, 2-18:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;18:1;18:0	r_3282	TAG lipase (1-16:0, 2-18:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:0;18:1;18:1	r_3283	TAG lipase (1-16:0, 2-18:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;18:1;16:0	r_3284	TAG lipase (1-16:1, 2-18:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;18:1;16:1	r_3285	TAG lipase (1-16:1, 2-18:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;18:1;18:0	r_3286	TAG lipase (1-16:1, 2-18:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	16:1;18:1;18:1	r_3287	TAG lipase (1-16:1, 2-18:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;18:1;16:0	r_3288	TAG lipase (1-18:0, 2-18:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;18:1;16:1	r_3289	TAG lipase (1-18:0, 2-18:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;18:1;18:0	r_3290	TAG lipase (1-18:0, 2-18:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:0;18:1;18:1	r_3291	TAG lipase (1-18:0, 2-18:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;18:1;16:0	r_3292	TAG lipase (1-18:1, 2-18:1, 3-16:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;18:1;16:1	r_3293	TAG lipase (1-18:1, 2-18:1, 3-16:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;18:1;18:0	r_3294	TAG lipase (1-18:1, 2-18:1, 3-18:0), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3264	18:1;18:1;18:1	r_3295	TAG lipase (1-18:1, 2-18:1, 3-18:1), lipid particle	YBR204C or YKR089C or YMR313C or YOR081C	
+r_3296	16:0;16:1	r_3296	DAG lipase (1-16:0, 2-16:1), lipid particle	YMR313C	
+r_3296	16:1;16:1	r_3297	DAG lipase (1-16:1, 2-16:1), lipid particle	YCR068W or YMR313C	
+r_3296	18:0;16:1	r_3298	DAG lipase (1-18:0, 2-16:1), lipid particle	YMR313C	
+r_3296	18:1;16:1	r_3299	DAG lipase (1-18:1, 2-16:1), lipid particle	YMR313C	
+r_3296	16:0;18:1	r_3300	DAG lipase (1-16:0, 2-18:1), lipid particle	YMR313C	
+r_3296	16:1;18:1	r_3301	DAG lipase (1-16:1, 2-18:1), lipid particle	YMR313C	
+r_3296	18:0;18:1	r_3302	DAG lipase (1-18:0, 2-18:1), lipid particle	YMR313C	
+r_3296	18:1;18:1	r_3303	DAG lipase (1-18:1, 2-18:1), lipid particle	YMR313C	
+r_3304	16:0;18:1	r_3304	DAG lipase (1-16:0, 2-18:1), mitochondrion		
+r_3304	16:1;18:1	r_3305	DAG lipase (1-16:1, 2-18:1), mitochondrion		
+r_3304	18:0;18:1	r_3306	DAG lipase (1-18:0, 2-18:1), mitochondrion		
+r_3304	18:1;18:1	r_3307	DAG lipase (1-18:1, 2-18:1), mitochondrion		
+r_3308	16:0	r_3308	MAG lipase (1-16:0), lipid particle		
+r_3308	16:1	r_3309	MAG lipase (1-16:1), lipid particle		
+r_3308	18:0	r_3310	MAG lipase (1-18:0), lipid particle		
+r_3308	18:1	r_3311	MAG lipase (1-18:1), lipid particle		
+r_3312	16:0;18:1	r_3312	lysoPE (1-16:0) oleoyl-CoA acyltransferase, lipid particle		
+r_3312	16:1;18:1	r_3313	lysoPE (1-16:1) oleoyl-CoA acyltransferase, lipid particle		
+r_3312	18:0;18:1	r_3314	lysoPE (1-18:0) oleoyl-CoA acyltransferase, lipid particle		
+r_3312	18:1;18:1	r_3315	lysoPE (1-18:1) oleoyl-CoA acyltransferase, lipid particle		
+r_3316	16:0;16:1	r_3316	PC phospholipase A2 (1-16:0, 2-16:1), lipid particle		
+r_3316	16:1;16:1	r_3317	PC phospholipase A2 (1-16:1, 2-16:1), lipid particle		
+r_3316	18:0;16:1	r_3318	PC phospholipase A2 (1-18:0, 2-16:1), lipid particle		
+r_3316	18:1;16:1	r_3319	PC phospholipase A2 (1-18:1, 2-16:1), lipid particle		
+r_3316	16:0;18:1	r_3320	PC phospholipase A2 (1-16:0, 2-18:1), lipid particle		
+r_3316	16:1;18:1	r_3321	PC phospholipase A2 (1-16:1, 2-18:1), lipid particle		
+r_3316	18:0;18:1	r_3322	PC phospholipase A2 (1-18:0, 2-18:1), lipid particle		
+r_3316	18:1;18:1	r_3323	PC phospholipase A2 (1-18:1, 2-18:1), lipid particle		
+r_3324	16:0;16:1	r_3324	PE phospholipase A2 (1-16:0, 2-16:1), lipid particle		
+r_3324	16:1;16:1	r_3325	PE phospholipase A2 (1-16:1, 2-16:1), lipid particle		
+r_3324	18:0;16:1	r_3326	PE phospholipase A2 (1-18:0, 2-16:1), lipid particle		
+r_3324	18:1;16:1	r_3327	PE phospholipase A2 (1-18:1, 2-16:1), lipid particle		
+r_3324	16:0;18:1	r_3328	PE phospholipase A2 (1-16:0, 2-18:1), lipid particle		
+r_3324	16:1;18:1	r_3329	PE phospholipase A2 (1-16:1, 2-18:1), lipid particle		
+r_3324	18:0;18:1	r_3330	PE phospholipase A2 (1-18:0, 2-18:1), lipid particle		
+r_3324	18:1;18:1	r_3331	PE phospholipase A2 (1-18:1, 2-18:1), lipid particle		
+r_3332	16:0;16:1	r_3332	PA kinase (1-16:0, 2-16:1), Golgi membrane		
+r_3332	16:1;16:1	r_3333	PA kinase (1-16:1, 2-16:1), Golgi membrane		model.S(1640,2935) curated (PR #222)
+r_3332	18:0;16:1	r_3334	PA kinase (1-18:0, 2-16:1), Golgi membrane		model.S(1640,2936) curated (PR #222)
+r_3332	18:1;16:1	r_3335	PA kinase (1-18:1, 2-16:1), Golgi membrane		model.S(1640,2937) curated (PR #222)
+r_3332	16:0;18:1	r_3336	PA kinase (1-16:0, 2-18:1), Golgi membrane		model.S(1640,2938) curated (PR #222)
+r_3332	16:1;18:1	r_3337	PA kinase (1-16:1, 2-18:1), Golgi membrane		model.S(1640,2939) curated (PR #222)
+r_3332	18:0;18:1	r_3338	PA kinase (1-18:0, 2-18:1), Golgi membrane		model.S(1640,2940) curated (PR #222)
+r_3332	18:1;18:1	r_3339	PA kinase (1-18:1, 2-18:1), Golgi membrane		model.S(1640,2941) curated (PR #222)
+r_3340	16:0;16:1	r_3340	PA kinase (1-16:0, 2-16:1), vacuolar membrane		
+r_3340	16:1;16:1	r_3341	PA kinase (1-16:1, 2-16:1), vacuolar membrane		model.S(1658,2943) curated (PR #222)
+r_3340	18:0;16:1	r_3342	PA kinase (1-18:0, 2-16:1), vacuolar membrane		model.S(1658,2944) curated (PR #222)
+r_3340	18:1;16:1	r_3343	PA kinase (1-18:1, 2-16:1), vacuolar membrane		model.S(1658,2945) curated (PR #222)
+r_3340	16:0;18:1	r_3344	PA kinase (1-16:0, 2-18:1), vacuolar membrane		model.S(1658,2946) curated (PR #222)
+r_3340	16:1;18:1	r_3345	PA kinase (1-16:1, 2-18:1), vacuolar membrane		model.S(1658,2947) curated (PR #222)
+r_3340	18:0;18:1	r_3346	PA kinase (1-18:0, 2-18:1), vacuolar membrane		model.S(1658,2948) curated (PR #222)
+r_3340	18:1;18:1	r_3347	PA kinase (1-18:1, 2-18:1), vacuolar membrane		model.S(1658,2949) curated (PR #222)
+r_3348	16:0;16:1	r_3348	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-A (C24))		
+r_3348	16:1;16:1	r_3349	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-A (C24))		
+r_3348	18:0;16:1	r_3350	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-A (C24))		
+r_3348	18:1;16:1	r_3351	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-A (C24))		
+r_3348	16:0;18:1	r_3352	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-A (C24))		
+r_3348	16:1;18:1	r_3353	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-A (C24))		
+r_3348	18:0;18:1	r_3354	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-A (C24))		
+r_3348	18:1;18:1	r_3355	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-A (C24))		
+r_3356	16:0;16:1	r_3356	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-A (C26))		
+r_3356	16:1;16:1	r_3357	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-A (C26))		
+r_3356	18:0;16:1	r_3358	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-A (C26))		
+r_3356	18:1;16:1	r_3359	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-A (C26))		
+r_3356	16:0;18:1	r_3360	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-A (C26))		
+r_3356	16:1;18:1	r_3361	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-A (C26))		
+r_3356	18:0;18:1	r_3362	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-A (C26))		
+r_3356	18:1;18:1	r_3363	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-A (C26))		
+r_3364	16:0;16:1	r_3364	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-B' (C24))		
+r_3364	16:1;16:1	r_3365	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-B' (C24))		
+r_3364	18:0;16:1	r_3366	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-B' (C24))		
+r_3364	18:1;16:1	r_3367	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-B' (C24))		
+r_3364	16:0;18:1	r_3368	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-B' (C24))		
+r_3364	16:1;18:1	r_3369	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-B' (C24))		
+r_3364	18:0;18:1	r_3370	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-B' (C24))		
+r_3364	18:1;18:1	r_3371	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-B' (C24))		
+r_3372	16:0;16:1	r_3372	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-B' (C26))		
+r_3372	16:1;16:1	r_3373	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-B' (C26))		
+r_3372	18:0;16:1	r_3374	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-B' (C26))		
+r_3372	18:1;16:1	r_3375	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-B' (C26))		
+r_3372	16:0;18:1	r_3376	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-B' (C26))		
+r_3372	16:1;18:1	r_3377	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-B' (C26))		
+r_3372	18:0;18:1	r_3378	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-B' (C26))		
+r_3372	18:1;18:1	r_3379	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-B' (C26))		
+r_3380	16:0;16:1	r_3380	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-B (C24))		
+r_3380	16:1;16:1	r_3381	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-B (C24))		
+r_3380	18:0;16:1	r_3382	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-B (C24))		
+r_3380	18:1;16:1	r_3383	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-B (C24))		
+r_3380	16:0;18:1	r_3384	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-B (C24))		
+r_3380	16:1;18:1	r_3385	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-B (C24))		
+r_3380	18:0;18:1	r_3386	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-B (C24))		
+r_3380	18:1;18:1	r_3387	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-B (C24))		
+r_3388	16:0;16:1	r_3388	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-B (C26))		
+r_3388	16:1;16:1	r_3389	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-B (C26))		
+r_3388	18:0;16:1	r_3390	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-B (C26))		
+r_3388	18:1;16:1	r_3391	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-B (C26))		
+r_3388	16:0;18:1	r_3392	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-B (C26))		
+r_3388	16:1;18:1	r_3393	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-B (C26))		
+r_3388	18:0;18:1	r_3394	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-B (C26))		
+r_3388	18:1;18:1	r_3395	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-B (C26))		
+r_3396	16:0;16:1	r_3396	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-C (C24))		
+r_3396	16:1;16:1	r_3397	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-C (C24))		
+r_3396	18:0;16:1	r_3398	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-C (C24))		
+r_3396	18:1;16:1	r_3399	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-C (C24))		
+r_3396	16:0;18:1	r_3400	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-C (C24))		
+r_3396	16:1;18:1	r_3401	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-C (C24))		
+r_3396	18:0;18:1	r_3402	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-C (C24))		
+r_3396	18:1;18:1	r_3403	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-C (C24))		
+r_3404	16:0;16:1	r_3404	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-C (C26))		
+r_3404	16:1;16:1	r_3405	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-C (C26))		
+r_3404	18:0;16:1	r_3406	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-C (C26))		
+r_3404	18:1;16:1	r_3407	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-C (C26))		
+r_3404	16:0;18:1	r_3408	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-C (C26))		
+r_3404	16:1;18:1	r_3409	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-C (C26))		
+r_3404	18:0;18:1	r_3410	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-C (C26))		
+r_3404	18:1;18:1	r_3411	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-C (C26))		
+r_3412	16:0;16:1	r_3412	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-D (C24))		
+r_3412	16:1;16:1	r_3413	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-D (C24))		
+r_3412	18:0;16:1	r_3414	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-D (C24))		
+r_3412	18:1;16:1	r_3415	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-D (C24))		
+r_3412	16:0;18:1	r_3416	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-D (C24))		
+r_3412	16:1;18:1	r_3417	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-D (C24))		
+r_3412	18:0;18:1	r_3418	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-D (C24))		
+r_3412	18:1;18:1	r_3419	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-D (C24))		
+r_3420	16:0;16:1	r_3420	inositolphosphotransferase (PI (1-16:0, 2-16:1) MIPC-D (C26))		
+r_3420	16:1;16:1	r_3421	inositolphosphotransferase (PI (1-16:1, 2-16:1) MIPC-D (C26))		
+r_3420	18:0;16:1	r_3422	inositolphosphotransferase (PI (1-18:0, 2-16:1) MIPC-D (C26))		
+r_3420	18:1;16:1	r_3423	inositolphosphotransferase (PI (1-18:1, 2-16:1) MIPC-D (C26))		
+r_3420	16:0;18:1	r_3424	inositolphosphotransferase (PI (1-16:0, 2-18:1) MIPC-D (C26))		
+r_3420	16:1;18:1	r_3425	inositolphosphotransferase (PI (1-16:1, 2-18:1) MIPC-D (C26))		
+r_3420	18:0;18:1	r_3426	inositolphosphotransferase (PI (1-18:0, 2-18:1) MIPC-D (C26))		
+r_3420	18:1;18:1	r_3427	inositolphosphotransferase (PI (1-18:1, 2-18:1) MIPC-D (C26))		
+r_3428	16:0;16:1	r_3428	IPC synthase (PI (1-16:0, 2-16:1) ceramide-1 (C24))		
+r_3428	16:1;16:1	r_3429	IPC synthase (PI (1-16:1, 2-16:1) ceramide-1 (C24))		
+r_3428	18:0;16:1	r_3430	IPC synthase (PI (1-18:0, 2-16:1) ceramide-1 (C24))		
+r_3428	18:1;16:1	r_3431	IPC synthase (PI (1-18:1, 2-16:1) ceramide-1 (C24))		
+r_3428	16:0;18:1	r_3432	IPC synthase (PI (1-16:0, 2-18:1) ceramide-1 (C24))		
+r_3428	16:1;18:1	r_3433	IPC synthase (PI (1-16:1, 2-18:1) ceramide-1 (C24))		
+r_3428	18:0;18:1	r_3434	IPC synthase (PI (1-18:0, 2-18:1) ceramide-1 (C24))		
+r_3428	18:1;18:1	r_3435	IPC synthase (PI (1-18:1, 2-18:1) ceramide-1 (C24))		
+r_3436	16:0;16:1	r_3436	IPC synthase (PI (1-16:0, 2-16:1) ceramide-1 (C26))		
+r_3436	16:1;16:1	r_3437	IPC synthase (PI (1-16:1, 2-16:1) ceramide-1 (C26))		
+r_3436	18:0;16:1	r_3438	IPC synthase (PI (1-18:0, 2-16:1) ceramide-1 (C26))		
+r_3436	18:1;16:1	r_3439	IPC synthase (PI (1-18:1, 2-16:1) ceramide-1 (C26))		
+r_3436	16:0;18:1	r_3440	IPC synthase (PI (1-16:0, 2-18:1) ceramide-1 (C26))		
+r_3436	16:1;18:1	r_3441	IPC synthase (PI (1-16:1, 2-18:1) ceramide-1 (C26))		
+r_3436	18:0;18:1	r_3442	IPC synthase (PI (1-18:0, 2-18:1) ceramide-1 (C26))		
+r_3436	18:1;18:1	r_3443	IPC synthase (PI (1-18:1, 2-18:1) ceramide-1 (C26))		
+r_3444	16:0;16:1	r_3444	IPC synthase (PI (1-16:0, 2-16:1) ceramide-2' (C24))		
+r_3444	16:1;16:1	r_3445	IPC synthase (PI (1-16:1, 2-16:1) ceramide-2' (C24))		
+r_3444	18:0;16:1	r_3446	IPC synthase (PI (1-18:0, 2-16:1) ceramide-2' (C24))		
+r_3444	18:1;16:1	r_3447	IPC synthase (PI (1-18:1, 2-16:1) ceramide-2' (C24))		
+r_3444	16:0;18:1	r_3448	IPC synthase (PI (1-16:0, 2-18:1) ceramide-2' (C24))		
+r_3444	16:1;18:1	r_3449	IPC synthase (PI (1-16:1, 2-18:1) ceramide-2' (C24))		
+r_3444	18:0;18:1	r_3450	IPC synthase (PI (1-18:0, 2-18:1) ceramide-2' (C24))		
+r_3444	18:1;18:1	r_3451	IPC synthase (PI (1-18:1, 2-18:1) ceramide-2' (C24))		
+r_3452	16:0;16:1	r_3452	IPC synthase (PI (1-16:0, 2-16:1) ceramide-2' (C26))		
+r_3452	16:1;16:1	r_3453	IPC synthase (PI (1-16:1, 2-16:1) ceramide-2' (C26))		
+r_3452	18:0;16:1	r_3454	IPC synthase (PI (1-18:0, 2-16:1) ceramide-2' (C26))		
+r_3452	18:1;16:1	r_3455	IPC synthase (PI (1-18:1, 2-16:1) ceramide-2' (C26))		
+r_3452	16:0;18:1	r_3456	IPC synthase (PI (1-16:0, 2-18:1) ceramide-2' (C26))		
+r_3452	16:1;18:1	r_3457	IPC synthase (PI (1-16:1, 2-18:1) ceramide-2' (C26))		
+r_3452	18:0;18:1	r_3458	IPC synthase (PI (1-18:0, 2-18:1) ceramide-2' (C26))		
+r_3452	18:1;18:1	r_3459	IPC synthase (PI (1-18:1, 2-18:1) ceramide-2' (C26))		
+r_3460	16:0;16:1	r_3460	IPC synthase (PI (1-16:0, 2-16:1) ceramide-2 (C24))		
+r_3460	16:1;16:1	r_3461	IPC synthase (PI (1-16:1, 2-16:1) ceramide-2 (C24))		
+r_3460	18:0;16:1	r_3462	IPC synthase (PI (1-18:0, 2-16:1) ceramide-2 (C24))		
+r_3460	18:1;16:1	r_3463	IPC synthase (PI (1-18:1, 2-16:1) ceramide-2 (C24))		
+r_3460	16:0;18:1	r_3464	IPC synthase (PI (1-16:0, 2-18:1) ceramide-2 (C24))		
+r_3460	16:1;18:1	r_3465	IPC synthase (PI (1-16:1, 2-18:1) ceramide-2 (C24))		
+r_3460	18:0;18:1	r_3466	IPC synthase (PI (1-18:0, 2-18:1) ceramide-2 (C24))		
+r_3460	18:1;18:1	r_3467	IPC synthase (PI (1-18:1, 2-18:1) ceramide-2 (C24))		
+r_3468	16:0;16:1	r_3468	IPC synthase (PI (1-16:0, 2-16:1) ceramide-2 (C26))		
+r_3468	16:1;16:1	r_3469	IPC synthase (PI (1-16:1, 2-16:1) ceramide-2 (C26))		
+r_3468	18:0;16:1	r_3470	IPC synthase (PI (1-18:0, 2-16:1) ceramide-2 (C26))		
+r_3468	18:1;16:1	r_3471	IPC synthase (PI (1-18:1, 2-16:1) ceramide-2 (C26))		
+r_3468	16:0;18:1	r_3472	IPC synthase (PI (1-16:0, 2-18:1) ceramide-2 (C26))		
+r_3468	16:1;18:1	r_3473	IPC synthase (PI (1-16:1, 2-18:1) ceramide-2 (C26))		
+r_3468	18:0;18:1	r_3474	IPC synthase (PI (1-18:0, 2-18:1) ceramide-2 (C26))		
+r_3468	18:1;18:1	r_3475	IPC synthase (PI (1-18:1, 2-18:1) ceramide-2 (C26))		
+r_3476	16:0;16:1	r_3476	IPC synthase (PI (1-16:0, 2-16:1) ceramide-3 (C24))		
+r_3476	16:1;16:1	r_3477	IPC synthase (PI (1-16:1, 2-16:1) ceramide-3 (C24))		
+r_3476	18:0;16:1	r_3478	IPC synthase (PI (1-18:0, 2-16:1) ceramide-3 (C24))		
+r_3476	18:1;16:1	r_3479	IPC synthase (PI (1-18:1, 2-16:1) ceramide-3 (C24))		
+r_3476	16:0;18:1	r_3480	IPC synthase (PI (1-16:0, 2-18:1) ceramide-3 (C24))		
+r_3476	16:1;18:1	r_3481	IPC synthase (PI (1-16:1, 2-18:1) ceramide-3 (C24))		
+r_3476	18:0;18:1	r_3482	IPC synthase (PI (1-18:0, 2-18:1) ceramide-3 (C24))		
+r_3476	18:1;18:1	r_3483	IPC synthase (PI (1-18:1, 2-18:1) ceramide-3 (C24))		
+r_3484	16:0;16:1	r_3484	IPC synthase (PI (1-16:0, 2-16:1) ceramide-3 (C26))		
+r_3484	16:1;16:1	r_3485	IPC synthase (PI (1-16:1, 2-16:1) ceramide-3 (C26))		
+r_3484	18:0;16:1	r_3486	IPC synthase (PI (1-18:0, 2-16:1) ceramide-3 (C26))		
+r_3484	18:1;16:1	r_3487	IPC synthase (PI (1-18:1, 2-16:1) ceramide-3 (C26))		
+r_3484	16:0;18:1	r_3488	IPC synthase (PI (1-16:0, 2-18:1) ceramide-3 (C26))		
+r_3484	16:1;18:1	r_3489	IPC synthase (PI (1-16:1, 2-18:1) ceramide-3 (C26))		
+r_3484	18:0;18:1	r_3490	IPC synthase (PI (1-18:0, 2-18:1) ceramide-3 (C26))		
+r_3484	18:1;18:1	r_3491	IPC synthase (PI (1-18:1, 2-18:1) ceramide-3 (C26))		
+r_3492	16:0;16:1	r_3492	IPC synthase (PI (1-16:0, 2-16:1) ceramide-4 (C24))		
+r_3492	16:1;16:1	r_3493	IPC synthase (PI (1-16:1, 2-16:1) ceramide-4 (C24))		
+r_3492	18:0;16:1	r_3494	IPC synthase (PI (1-18:0, 2-16:1) ceramide-4 (C24))		
+r_3492	18:1;16:1	r_3495	IPC synthase (PI (1-18:1, 2-16:1) ceramide-4 (C24))		
+r_3492	16:0;18:1	r_3496	IPC synthase (PI (1-16:0, 2-18:1) ceramide-4 (C24))		
+r_3492	16:1;18:1	r_3497	IPC synthase (PI (1-16:1, 2-18:1) ceramide-4 (C24))		
+r_3492	18:0;18:1	r_3498	IPC synthase (PI (1-18:0, 2-18:1) ceramide-4 (C24))		
+r_3492	18:1;18:1	r_3499	IPC synthase (PI (1-18:1, 2-18:1) ceramide-4 (C24))		
+r_3500	16:0;16:1	r_3500	IPC synthase (PI (1-16:0, 2-16:1) ceramide-4 (C26))		
+r_3500	16:1;16:1	r_3501	IPC synthase (PI (1-16:1, 2-16:1) ceramide-4 (C26))		
+r_3500	18:0;16:1	r_3502	IPC synthase (PI (1-18:0, 2-16:1) ceramide-4 (C26))		
+r_3500	18:1;16:1	r_3503	IPC synthase (PI (1-18:1, 2-16:1) ceramide-4 (C26))		
+r_3500	16:0;18:1	r_3504	IPC synthase (PI (1-16:0, 2-18:1) ceramide-4 (C26))		
+r_3500	16:1;18:1	r_3505	IPC synthase (PI (1-16:1, 2-18:1) ceramide-4 (C26))		
+r_3500	18:0;18:1	r_3506	IPC synthase (PI (1-18:0, 2-18:1) ceramide-4 (C26))		
+r_3500	18:1;18:1	r_3507	IPC synthase (PI (1-18:1, 2-18:1) ceramide-4 (C26))		
+r_3554	16:0;16:1	r_3554	diglyceride (1-16:0, 2-16:1) transport, cytoplasm-ER membrane		
+r_3554	16:1;16:1	r_3555	diglyceride (1-16:1, 2-16:1) transport, cytoplasm-ER membrane		
+r_3554	18:0;16:1	r_3556	diglyceride (1-18:0, 2-16:1) transport, cytoplasm-ER membrane		
+r_3554	18:1;16:1	r_3557	diglyceride (1-18:1, 2-16:1) transport, cytoplasm-ER membrane		
+r_3554	16:0;18:1	r_3558	diglyceride (1-16:0, 2-18:1) transport, cytoplasm-ER membrane		
+r_3554	16:1;18:1	r_3559	diglyceride (1-16:1, 2-18:1) transport, cytoplasm-ER membrane		
+r_3554	18:0;18:1	r_3560	diglyceride (1-18:0, 2-18:1) transport, cytoplasm-ER membrane		
+r_3554	18:1;18:1	r_3561	diglyceride (1-18:1, 2-18:1) transport, cytoplasm-ER membrane		
+r_3562	16:0;16:1	r_3562	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1) transport, cytoplasm-ER membrane		
+r_3562	16:1;16:1	r_3563	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1) transport, cytoplasm-ER membrane		
+r_3562	18:0;16:1	r_3564	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1) transport, cytoplasm-ER membrane		
+r_3562	18:1;16:1	r_3565	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1) transport, cytoplasm-ER membrane		
+r_3562	16:0;18:1	r_3566	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1) transport, cytoplasm-ER membrane		
+r_3562	16:1;18:1	r_3567	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1) transport, cytoplasm-ER membrane		
+r_3562	18:0;18:1	r_3568	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1) transport, cytoplasm-ER membrane		
+r_3562	18:1;18:1	r_3569	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1) transport, cytoplasm-ER membrane		
+r_3588	16:0;16:1	r_3588	diglyceride (1-16:0, 2-16:1) transport, cytoplasm-lipid particle		
+r_3588	16:1;16:1	r_3589	diglyceride (1-16:1, 2-16:1) transport, cytoplasm-lipid particle		
+r_3588	18:0;16:1	r_3590	diglyceride (1-18:0, 2-16:1) transport, cytoplasm-lipid particle		
+r_3588	18:1;16:1	r_3591	diglyceride (1-18:1, 2-16:1) transport, cytoplasm-lipid particle		
+r_3588	16:0;18:1	r_3592	diglyceride (1-16:0, 2-18:1) transport, cytoplasm-lipid particle		
+r_3588	16:1;18:1	r_3593	diglyceride (1-16:1, 2-18:1) transport, cytoplasm-lipid particle		
+r_3588	18:0;18:1	r_3594	diglyceride (1-18:0, 2-18:1) transport, cytoplasm-lipid particle		
+r_3588	18:1;18:1	r_3595	diglyceride (1-18:1, 2-18:1) transport, cytoplasm-lipid particle		
+r_3616	16:0;16:1	r_3616	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-16:1) transport, cell envelope-cytoplasm		
+r_3616	16:1;16:1	r_3617	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-16:1) transport, cell envelope-cytoplasm		
+r_3616	18:0;16:1	r_3618	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-16:1) transport, cell envelope-cytoplasm		
+r_3616	18:1;16:1	r_3619	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-16:1) transport, cell envelope-cytoplasm		
+r_3616	16:0;18:1	r_3620	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-18:1) transport, cell envelope-cytoplasm		
+r_3616	16:1;18:1	r_3621	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-18:1) transport, cell envelope-cytoplasm		
+r_3616	18:0;18:1	r_3622	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-18:1) transport, cell envelope-cytoplasm		
+r_3616	18:1;18:1	r_3623	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-18:1) transport, cell envelope-cytoplasm		
+r_3624	16:0;16:1	r_3624	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:0, 2-16:1) transport, cell envelope-cytoplasm		
+r_3624	16:1;16:1	r_3625	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:1, 2-16:1) transport, cell envelope-cytoplasm		
+r_3624	18:0;16:1	r_3626	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:0, 2-16:1) transport, cell envelope-cytoplasm		
+r_3624	18:1;16:1	r_3627	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:1, 2-16:1) transport, cell envelope-cytoplasm		
+r_3624	16:0;18:1	r_3628	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:0, 2-18:1) transport, cell envelope-cytoplasm		
+r_3624	16:1;18:1	r_3629	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:1, 2-18:1) transport, cell envelope-cytoplasm		
+r_3624	18:0;18:1	r_3630	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:0, 2-18:1) transport, cell envelope-cytoplasm		
+r_3624	18:1;18:1	r_3631	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:1, 2-18:1) transport, cell envelope-cytoplasm		
+r_3632	16:0;16:1	r_3632	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-16:1) transport, nucleus-cytoplasm		
+r_3632	16:1;16:1	r_3633	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-16:1) transport, nucleus-cytoplasm		
+r_3632	18:0;16:1	r_3634	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-16:1) transport, nucleus-cytoplasm		
+r_3632	18:1;16:1	r_3635	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-16:1) transport, nucleus-cytoplasm		
+r_3632	16:0;18:1	r_3636	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-18:1) transport, nucleus-cytoplasm		
+r_3632	16:1;18:1	r_3637	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-18:1) transport, nucleus-cytoplasm		
+r_3632	18:0;18:1	r_3638	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-18:1) transport, nucleus-cytoplasm		
+r_3632	18:1;18:1	r_3639	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-18:1) transport, nucleus-cytoplasm		
+r_3640	16:0;16:1	r_3640	diglyceride (1-16:0, 2-16:1) transport, nucleus-cytoplasm		
+r_3640	16:1;16:1	r_3641	diglyceride (1-16:1, 2-16:1) transport, nucleus-cytoplasm		
+r_3640	18:0;16:1	r_3642	diglyceride (1-18:0, 2-16:1) transport, nucleus-cytoplasm		
+r_3640	18:1;16:1	r_3643	diglyceride (1-18:1, 2-16:1) transport, nucleus-cytoplasm		
+r_3640	16:0;18:1	r_3644	diglyceride (1-16:0, 2-18:1) transport, nucleus-cytoplasm		
+r_3640	16:1;18:1	r_3645	diglyceride (1-16:1, 2-18:1) transport, nucleus-cytoplasm		
+r_3640	18:0;18:1	r_3646	diglyceride (1-18:0, 2-18:1) transport, nucleus-cytoplasm		
+r_3640	18:1;18:1	r_3647	diglyceride (1-18:1, 2-18:1) transport, nucleus-cytoplasm		
+r_3654	16:0;16:1	r_3654	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:0, 2-16:1) transport, vacuolar membrane-cytoplasm		
+r_3654	16:1;16:1	r_3655	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:1, 2-16:1) transport, vacuolar membrane-cytoplasm		
+r_3654	18:0;16:1	r_3656	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:0, 2-16:1) transport, vacuolar membrane-cytoplasm		
+r_3654	18:1;16:1	r_3657	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:1, 2-16:1) transport, vacuolar membrane-cytoplasm		
+r_3654	16:0;18:1	r_3658	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:0, 2-18:1) transport, vacuolar membrane-cytoplasm		
+r_3654	16:1;18:1	r_3659	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:1, 2-18:1) transport, vacuolar membrane-cytoplasm		
+r_3654	18:0;18:1	r_3660	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:0, 2-18:1) transport, vacuolar membrane-cytoplasm		
+r_3654	18:1;18:1	r_3661	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:1, 2-18:1) transport, vacuolar membrane-cytoplasm		
+r_3672	16:0;16:1	r_3672	diglyceride (1-16:0, 2-16:1) transport, mitochondrial membrane-cytoplasm		
+r_3672	16:1;16:1	r_3673	diglyceride (1-16:1, 2-16:1) transport, mitochondrial membrane-cytoplasm		
+r_3672	18:0;16:1	r_3674	diglyceride (1-18:0, 2-16:1) transport, mitochondrial membrane-cytoplasm		
+r_3672	18:1;16:1	r_3675	diglyceride (1-18:1, 2-16:1) transport, mitochondrial membrane-cytoplasm		
+r_3672	16:0;18:1	r_3676	diglyceride (1-16:0, 2-18:1) transport, mitochondrial membrane-cytoplasm		
+r_3672	16:1;18:1	r_3677	diglyceride (1-16:1, 2-18:1) transport, mitochondrial membrane-cytoplasm		
+r_3685	16:0;16:1;16:0	r_3685	TAG (1-16:0, 2-16:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	16:0;16:1;16:1	r_3686	TAG (1-16:0, 2-16:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	16:0;16:1;18:0	r_3687	TAG (1-16:0, 2-16:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	16:0;16:1;18:1	r_3688	TAG (1-16:0, 2-16:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	16:1;16:1;16:0	r_3689	TAG (1-16:1, 2-16:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	16:1;16:1;16:1	r_3690	TAG (1-16:1, 2-16:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	16:1;16:1;18:0	r_3691	TAG (1-16:1, 2-16:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	16:1;16:1;18:1	r_3692	TAG (1-16:1, 2-16:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	18:0;16:1;16:0	r_3693	TAG (1-18:0, 2-16:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	18:0;16:1;16:1	r_3694	TAG (1-18:0, 2-16:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	18:0;16:1;18:0	r_3695	TAG (1-18:0, 2-16:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	18:0;16:1;18:1	r_3696	TAG (1-18:0, 2-16:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	18:1;16:1;16:0	r_3697	TAG (1-18:1, 2-16:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	18:1;16:1;16:1	r_3698	TAG (1-18:1, 2-16:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	18:1;16:1;18:0	r_3699	TAG (1-18:1, 2-16:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	18:1;16:1;18:1	r_3700	TAG (1-18:1, 2-16:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	16:0;18:1;16:0	r_3701	TAG (1-16:0, 2-18:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	16:0;18:1;16:1	r_3702	TAG (1-16:0, 2-18:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	16:0;18:1;18:0	r_3703	TAG (1-16:0, 2-18:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	16:0;18:1;18:1	r_3704	TAG (1-16:0, 2-18:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	16:1;18:1;16:0	r_3705	TAG (1-16:1, 2-18:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	16:1;18:1;16:1	r_3706	TAG (1-16:1, 2-18:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	16:1;18:1;18:0	r_3707	TAG (1-16:1, 2-18:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	16:1;18:1;18:1	r_3708	TAG (1-16:1, 2-18:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	18:0;18:1;16:0	r_3709	TAG (1-18:0, 2-18:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	18:0;18:1;16:1	r_3710	TAG (1-18:0, 2-18:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	18:0;18:1;18:0	r_3711	TAG (1-18:0, 2-18:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	18:0;18:1;18:1	r_3712	TAG (1-18:0, 2-18:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3685	18:1;18:1;16:0	r_3713	TAG (1-18:1, 2-18:1, 3-16:0) transport, ER membrane-lipid particle		
+r_3685	18:1;18:1;16:1	r_3714	TAG (1-18:1, 2-18:1, 3-16:1) transport, ER membrane-lipid particle		
+r_3685	18:1;18:1;18:0	r_3715	TAG (1-18:1, 2-18:1, 3-18:0) transport, ER membrane-lipid particle		
+r_3685	18:1;18:1;18:1	r_3716	TAG (1-18:1, 2-18:1, 3-18:1) transport, ER membrane-lipid particle		
+r_3721	16:1	r_3721	ergosteryl palmitoleate transport, ER membrane-lipid particle		
+r_3721	18:1	r_3722	ergosteryl oleate transport, ER membrane-lipid particle		
+r_3731	16:0;16:1	r_3731	phosphatidylcholine (1-16:0, 2-16:1) transport, ER membrane-lipid particle		
+r_3731	16:1;16:1	r_3732	phosphatidylcholine (1-16:1, 2-16:1) transport, ER membrane-lipid particle		
+r_3731	18:0;16:1	r_3733	phosphatidylcholine (1-18:0, 2-16:1) transport, ER membrane-lipid particle		
+r_3731	18:1;16:1	r_3734	phosphatidylcholine (1-18:1, 2-16:1) transport, ER membrane-lipid particle		
+r_3731	16:0;18:1	r_3735	phosphatidylcholine (1-16:0, 2-18:1) transport, ER membrane-lipid particle		
+r_3731	16:1;18:1	r_3736	phosphatidylcholine (1-16:1, 2-18:1) transport, ER membrane-lipid particle		
+r_3731	18:0;18:1	r_3737	phosphatidylcholine (1-18:0, 2-18:1) transport, ER membrane-lipid particle		
+r_3731	18:1;18:1	r_3738	phosphatidylcholine (1-18:1, 2-18:1) transport, ER membrane-lipid particle		
+r_3739	16:0;16:1	r_3739	phosphatidylethanolamine (1-16:0, 2-16:1) transport, ER membrane-lipid particle		
+r_3739	16:1;16:1	r_3740	phosphatidylethanolamine (1-16:1, 2-16:1) transport, ER membrane-lipid particle		
+r_3739	18:0;16:1	r_3741	phosphatidylethanolamine (1-18:0, 2-16:1) transport, ER membrane-lipid particle		
+r_3739	18:1;16:1	r_3742	phosphatidylethanolamine (1-18:1, 2-16:1) transport, ER membrane-lipid particle		
+r_3739	16:0;18:1	r_3743	phosphatidylethanolamine (1-16:0, 2-18:1) transport, ER membrane-lipid particle		
+r_3739	16:1;18:1	r_3744	phosphatidylethanolamine (1-16:1, 2-18:1) transport, ER membrane-lipid particle		
+r_3739	18:0;18:1	r_3745	phosphatidylethanolamine (1-18:0, 2-18:1) transport, ER membrane-lipid particle		
+r_3739	18:1;18:1	r_3746	phosphatidylethanolamine (1-18:1, 2-18:1) transport, ER membrane-lipid particle		
+r_3747	16:0	r_3747	1-acylglycerophosphocholine (16:0) transport, ER membrane-lipid particle		
+r_3747	16:1	r_3748	1-acylglycerophosphocholine (16:1) transport, ER membrane-lipid particle		
+r_3747	18:0	r_3749	1-acylglycerophosphocholine (18:0) transport, ER membrane-lipid particle		
+r_3747	18:1	r_3750	1-acylglycerophosphocholine (18:1) transport, ER membrane-lipid particle		
+r_3751	16:0	r_3751	1-acylglycerophosphoethanolamine (16:0) transport, ER membrane-lipid particle		
+r_3751	16:1	r_3752	1-acylglycerophosphoethanolamine (16:1) transport, ER membrane-lipid particle		
+r_3751	18:0	r_3753	1-acylglycerophosphoethanolamine (18:0) transport, ER membrane-lipid particle		
+r_3751	18:1	r_3754	1-acylglycerophosphoethanolamine (18:1) transport, ER membrane-lipid particle		
+r_3755	16:0;18:1	r_3755	phosphatidate (1-16:0, 2-18:1) transport, lipid particle-ER membrane		
+r_3755	16:1;18:1	r_3756	phosphatidate (1-16:1, 2-18:1) transport, lipid particle-ER membrane		
+r_3755	18:0;18:1	r_3757	phosphatidate (1-18:0, 2-18:1) transport, lipid particle-ER membrane		
+r_3755	18:1;18:1	r_3758	phosphatidate (1-18:1, 2-18:1) transport, lipid particle-ER membrane		
+r_3759	16:0;16:1	r_3759	phosphatidate (1-16:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3759	16:1;16:1	r_3760	phosphatidate (1-16:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3759	18:0;16:1	r_3761	phosphatidate (1-18:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3759	18:1;16:1	r_3762	phosphatidate (1-18:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3759	16:0;18:1	r_3763	phosphatidate (1-16:0, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3759	16:1;18:1	r_3764	phosphatidate (1-16:1, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3765	16:0;16:1	r_3765	phosphatidyl-L-serine (1-16:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3765	16:1;16:1	r_3766	phosphatidyl-L-serine (1-16:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3765	18:0;16:1	r_3767	phosphatidyl-L-serine (1-18:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3765	18:1;16:1	r_3768	phosphatidyl-L-serine (1-18:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3765	16:0;18:1	r_3769	phosphatidyl-L-serine (1-16:0, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3765	16:1;18:1	r_3770	phosphatidyl-L-serine (1-16:1, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3765	18:0;18:1	r_3771	phosphatidyl-L-serine (1-18:0, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3765	18:1;18:1	r_3772	phosphatidyl-L-serine (1-18:1, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3773	16:0;16:1	r_3773	phosphatidylethanolamine (1-16:0, 2-16:1) transport, mitochondrial membrane-ER membrane		
+r_3773	16:1;16:1	r_3774	phosphatidylethanolamine (1-16:1, 2-16:1) transport, mitochondrial membrane-ER membrane		
+r_3773	18:0;16:1	r_3775	phosphatidylethanolamine (1-18:0, 2-16:1) transport, mitochondrial membrane-ER membrane		
+r_3773	18:1;16:1	r_3776	phosphatidylethanolamine (1-18:1, 2-16:1) transport, mitochondrial membrane-ER membrane		
+r_3773	16:0;18:1	r_3777	phosphatidylethanolamine (1-16:0, 2-18:1) transport, mitochondrial membrane-ER membrane		
+r_3773	16:1;18:1	r_3778	phosphatidylethanolamine (1-16:1, 2-18:1) transport, mitochondrial membrane-ER membrane		
+r_3773	18:0;18:1	r_3779	phosphatidylethanolamine (1-18:0, 2-18:1) transport, mitochondrial membrane-ER membrane		
+r_3773	18:1;18:1	r_3780	phosphatidylethanolamine (1-18:1, 2-18:1) transport, mitochondrial membrane-ER membrane		
+r_3781	16:0;16:1	r_3781	phosphatidylcholine (1-16:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3781	16:1;16:1	r_3782	phosphatidylcholine (1-16:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3781	18:0;16:1	r_3783	phosphatidylcholine (1-18:0, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3781	18:1;16:1	r_3784	phosphatidylcholine (1-18:1, 2-16:1) transport, ER membrane-mitochondrial membrane		
+r_3781	16:0;18:1	r_3785	phosphatidylcholine (1-16:0, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3781	16:1;18:1	r_3786	phosphatidylcholine (1-16:1, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3781	18:0;18:1	r_3787	phosphatidylcholine (1-18:0, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3781	18:1;18:1	r_3788	phosphatidylcholine (1-18:1, 2-18:1) transport, ER membrane-mitochondrial membrane		
+r_3789	16:0;16:1	r_3789	diglyceride (1-16:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3789	16:1;16:1	r_3790	diglyceride (1-16:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3789	18:0;16:1	r_3791	diglyceride (1-18:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3789	18:1;16:1	r_3792	diglyceride (1-18:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3789	16:0;18:1	r_3793	diglyceride (1-16:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3789	16:1;18:1	r_3794	diglyceride (1-16:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3789	18:0;18:1	r_3795	diglyceride (1-18:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3789	18:1;18:1	r_3796	diglyceride (1-18:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3797	16:0;16:1	r_3797	phosphatidate (1-16:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3797	16:1;16:1	r_3798	phosphatidate (1-16:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3797	18:0;16:1	r_3799	phosphatidate (1-18:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3797	18:1;16:1	r_3800	phosphatidate (1-18:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3797	16:0;18:1	r_3801	phosphatidate (1-16:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3797	16:1;18:1	r_3802	phosphatidate (1-16:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3797	18:0;18:1	r_3803	phosphatidate (1-18:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3797	18:1;18:1	r_3804	phosphatidate (1-18:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3805	16:0;16:1	r_3805	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3805	16:1;16:1	r_3806	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3805	18:0;16:1	r_3807	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3805	18:1;16:1	r_3808	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3805	16:0;18:1	r_3809	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3805	16:1;18:1	r_3810	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3805	18:0;18:1	r_3811	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3805	18:1;18:1	r_3812	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3813	16:0;16:1	r_3813	phosphatidyl-L-serine (1-16:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3813	16:1;16:1	r_3814	phosphatidyl-L-serine (1-16:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3813	18:0;16:1	r_3815	phosphatidyl-L-serine (1-18:0, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3813	18:1;16:1	r_3816	phosphatidyl-L-serine (1-18:1, 2-16:1) transport, ER membrane-Golgi membrane		
+r_3813	16:0;18:1	r_3817	phosphatidyl-L-serine (1-16:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3813	16:1;18:1	r_3818	phosphatidyl-L-serine (1-16:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3813	18:0;18:1	r_3819	phosphatidyl-L-serine (1-18:0, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3813	18:1;18:1	r_3820	phosphatidyl-L-serine (1-18:1, 2-18:1) transport, ER membrane-Golgi membrane		
+r_3821	16:0;16:1	r_3821	phosphatidylethanolamine (1-16:0, 2-16:1) transport, Golgi membrane-ER membrane		
+r_3821	16:1;16:1	r_3822	phosphatidylethanolamine (1-16:1, 2-16:1) transport, Golgi membrane-ER membrane		
+r_3821	18:0;16:1	r_3823	phosphatidylethanolamine (1-18:0, 2-16:1) transport, Golgi membrane-ER membrane		
+r_3821	18:1;16:1	r_3824	phosphatidylethanolamine (1-18:1, 2-16:1) transport, Golgi membrane-ER membrane		
+r_3821	16:0;18:1	r_3825	phosphatidylethanolamine (1-16:0, 2-18:1) transport, Golgi membrane-ER membrane		
+r_3821	16:1;18:1	r_3826	phosphatidylethanolamine (1-16:1, 2-18:1) transport, Golgi membrane-ER membrane		
+r_3821	18:0;18:1	r_3827	phosphatidylethanolamine (1-18:0, 2-18:1) transport, Golgi membrane-ER membrane		
+r_3821	18:1;18:1	r_3828	phosphatidylethanolamine (1-18:1, 2-18:1) transport, Golgi membrane-ER membrane		
+r_3829	16:0;16:1	r_3829	phosphatidate (1-16:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3829	16:1;16:1	r_3830	phosphatidate (1-16:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3829	18:0;16:1	r_3831	phosphatidate (1-18:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3829	18:1;16:1	r_3832	phosphatidate (1-18:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3829	16:0;18:1	r_3833	phosphatidate (1-16:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3829	16:1;18:1	r_3834	phosphatidate (1-16:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3829	18:0;18:1	r_3835	phosphatidate (1-18:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3829	18:1;18:1	r_3836	phosphatidate (1-18:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3837	16:0;16:1	r_3837	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3837	16:1;16:1	r_3838	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3837	18:0;16:1	r_3839	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3837	18:1;16:1	r_3840	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3837	16:0;18:1	r_3841	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3837	16:1;18:1	r_3842	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3837	18:0;18:1	r_3843	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3837	18:1;18:1	r_3844	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3845	16:0;16:1	r_3845	phosphatidyl-L-serine (1-16:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3845	16:1;16:1	r_3846	phosphatidyl-L-serine (1-16:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3845	18:0;16:1	r_3847	phosphatidyl-L-serine (1-18:0, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3845	18:1;16:1	r_3848	phosphatidyl-L-serine (1-18:1, 2-16:1) transport, ER membrane-vacuolar membrane		
+r_3845	16:0;18:1	r_3849	phosphatidyl-L-serine (1-16:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3845	16:1;18:1	r_3850	phosphatidyl-L-serine (1-16:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3845	18:0;18:1	r_3851	phosphatidyl-L-serine (1-18:0, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3845	18:1;18:1	r_3852	phosphatidyl-L-serine (1-18:1, 2-18:1) transport, ER membrane-vacuolar membrane		
+r_3853	16:0;16:1	r_3853	phosphatidylethanolamine (1-16:0, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3853	16:1;16:1	r_3854	phosphatidylethanolamine (1-16:1, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3853	18:0;16:1	r_3855	phosphatidylethanolamine (1-18:0, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3853	18:1;16:1	r_3856	phosphatidylethanolamine (1-18:1, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3853	16:0;18:1	r_3857	phosphatidylethanolamine (1-16:0, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3853	16:1;18:1	r_3858	phosphatidylethanolamine (1-16:1, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3853	18:0;18:1	r_3859	phosphatidylethanolamine (1-18:0, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3853	18:1;18:1	r_3860	phosphatidylethanolamine (1-18:1, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3861	16:0;16:1	r_3861	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:0, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3861	16:1;16:1	r_3862	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:1, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3861	18:0;16:1	r_3863	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:0, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3861	18:1;16:1	r_3864	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:1, 2-16:1) transport, vacuolar membrane-ER membrane		
+r_3861	16:0;18:1	r_3865	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:0, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3861	16:1;18:1	r_3866	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:1, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3861	18:0;18:1	r_3867	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:0, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3861	18:1;18:1	r_3868	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:1, 2-18:1) transport, vacuolar membrane-ER membrane		
+r_3869	16:0;16:1	r_3869	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3869	16:1;16:1	r_3870	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3869	18:0;16:1	r_3871	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3869	18:1;16:1	r_3872	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3869	16:0;18:1	r_3873	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3869	16:1;18:1	r_3874	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3869	18:0;18:1	r_3875	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3869	18:1;18:1	r_3876	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3877	16:0;16:1	r_3877	phosphatidylcholine (1-16:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3877	16:1;16:1	r_3878	phosphatidylcholine (1-16:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3877	18:0;16:1	r_3879	phosphatidylcholine (1-18:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3877	18:1;16:1	r_3880	phosphatidylcholine (1-18:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3877	16:0;18:1	r_3881	phosphatidylcholine (1-16:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3877	16:1;18:1	r_3882	phosphatidylcholine (1-16:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3877	18:0;18:1	r_3883	phosphatidylcholine (1-18:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3877	18:1;18:1	r_3884	phosphatidylcholine (1-18:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3885	16:0;16:1	r_3885	phosphatidylethanolamine (1-16:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3885	16:1;16:1	r_3886	phosphatidylethanolamine (1-16:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3885	18:0;16:1	r_3887	phosphatidylethanolamine (1-18:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3885	18:1;16:1	r_3888	phosphatidylethanolamine (1-18:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3885	16:0;18:1	r_3889	phosphatidylethanolamine (1-16:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3885	16:1;18:1	r_3890	phosphatidylethanolamine (1-16:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3885	18:0;18:1	r_3891	phosphatidylethanolamine (1-18:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3885	18:1;18:1	r_3892	phosphatidylethanolamine (1-18:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3893	16:0;16:1	r_3893	phosphatidyl-L-serine (1-16:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3893	16:1;16:1	r_3894	phosphatidyl-L-serine (1-16:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3893	18:0;16:1	r_3895	phosphatidyl-L-serine (1-18:0, 2-16:1) transport, ER membrane-cell envelope		
+r_3893	18:1;16:1	r_3896	phosphatidyl-L-serine (1-18:1, 2-16:1) transport, ER membrane-cell envelope		
+r_3893	16:0;18:1	r_3897	phosphatidyl-L-serine (1-16:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3893	16:1;18:1	r_3898	phosphatidyl-L-serine (1-16:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3893	18:0;18:1	r_3899	phosphatidyl-L-serine (1-18:0, 2-18:1) transport, ER membrane-cell envelope		
+r_3893	18:1;18:1	r_3900	phosphatidyl-L-serine (1-18:1, 2-18:1) transport, ER membrane-cell envelope		
+r_3903	16:0;16:1	r_3903	phosphatidate (1-16:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3903	16:1;16:1	r_3904	phosphatidate (1-16:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3903	18:0;16:1	r_3905	phosphatidate (1-18:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3903	18:1;16:1	r_3906	phosphatidate (1-18:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3903	16:0;18:1	r_3907	phosphatidate (1-16:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3903	16:1;18:1	r_3908	phosphatidate (1-16:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3903	18:0;18:1	r_3909	phosphatidate (1-18:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3903	18:1;18:1	r_3910	phosphatidate (1-18:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3911	16:0;16:1	r_3911	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3911	16:1;16:1	r_3912	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3911	18:0;16:1	r_3913	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3911	18:1;16:1	r_3914	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3911	16:0;18:1	r_3915	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3911	16:1;18:1	r_3916	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-16:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3911	18:0;18:1	r_3917	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3911	18:1;18:1	r_3918	1-phosphatidyl-1D-myo-inositol 4-phosphate (1-18:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3919	16:0;16:1	r_3919	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3919	16:1;16:1	r_3920	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3919	18:0;16:1	r_3921	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-16:1) transport, cell envelope-ER membrane		
+r_3919	18:1;16:1	r_3922	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-16:1) transport, cell envelope-ER membrane		
+r_3919	16:0;18:1	r_3923	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3919	16:1;18:1	r_3924	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-16:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3919	18:0;18:1	r_3925	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:0, 2-18:1) transport, cell envelope-ER membrane		
+r_3919	18:1;18:1	r_3926	1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate (1-18:1, 2-18:1) transport, cell envelope-ER membrane		
+r_3929	16:0;16:1	r_3929	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-16:1) transport, ER membrane-nucleus		
+r_3929	16:1;16:1	r_3930	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-16:1) transport, ER membrane-nucleus		
+r_3929	18:0;16:1	r_3931	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-16:1) transport, ER membrane-nucleus		
+r_3929	18:1;16:1	r_3932	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-16:1) transport, ER membrane-nucleus		
+r_3929	16:0;18:1	r_3933	1-phosphatidyl-1D-myo-inositol (1-16:0, 2-18:1) transport, ER membrane-nucleus		
+r_3929	16:1;18:1	r_3934	1-phosphatidyl-1D-myo-inositol (1-16:1, 2-18:1) transport, ER membrane-nucleus		
+r_3929	18:0;18:1	r_3935	1-phosphatidyl-1D-myo-inositol (1-18:0, 2-18:1) transport, ER membrane-nucleus		
+r_3929	18:1;18:1	r_3936	1-phosphatidyl-1D-myo-inositol (1-18:1, 2-18:1) transport, ER membrane-nucleus		
+r_3941	16:0;16:1	r_3941	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:0, 2-16:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	16:1;16:1	r_3942	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:1, 2-16:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	18:0;16:1	r_3943	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:0, 2-16:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	18:1;16:1	r_3944	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:1, 2-16:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	16:0;18:1	r_3945	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:0, 2-18:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	16:1;18:1	r_3946	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-16:1, 2-18:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	18:0;18:1	r_3947	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:0, 2-18:1) transport, vacuolar membrane-Golgi membrane		
+r_3941	18:1;18:1	r_3948	1-phosphatidyl-1D-myo-inositol 3-phosphate (1-18:1, 2-18:1) transport, vacuolar membrane-Golgi membrane		
+r_3949	16:0;16:1	r_3949	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:0, 2-16:1) transport, vacuolar membrane-cell envelope		
+r_3949	16:1;16:1	r_3950	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:1, 2-16:1) transport, vacuolar membrane-cell envelope		
+r_3949	18:0;16:1	r_3951	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:0, 2-16:1) transport, vacuolar membrane-cell envelope		
+r_3949	18:1;16:1	r_3952	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:1, 2-16:1) transport, vacuolar membrane-cell envelope		
+r_3949	16:0;18:1	r_3953	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:0, 2-18:1) transport, vacuolar membrane-cell envelope		
+r_3949	16:1;18:1	r_3954	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-16:1, 2-18:1) transport, vacuolar membrane-cell envelope		
+r_3949	18:0;18:1	r_3955	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:0, 2-18:1) transport, vacuolar membrane-cell envelope		
+r_3949	18:1;18:1	r_3956	1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate (1-18:1, 2-18:1) transport, vacuolar membrane-cell envelope		

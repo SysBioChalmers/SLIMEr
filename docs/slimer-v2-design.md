@@ -18,8 +18,8 @@ Most work, including curation, uses the pooled model. Where the pooled and the S
 pull in different directions, the pooled model's usability decides. In practice:
 
 - **No chain-specific lipid metabolites**, in any compartment and in any class (lyso classes
-  included). Special cases are decided one at a time; the current one is the sphingolipids,
-  see "Excluded classes".
+  included). Special cases are decided one at a time; the current ones are the sphingolipids
+  and the esters of sterols other than ergosterol, see "Excluded classes".
 - **No SLIME artefacts:** no backbone or chain pseudo-metabolites, no SLIME split reactions,
   no `slm_`, `slr_` or `sls_` ids.
 - **The pooled model is complete on its own.** It simulates without the config; the config is
@@ -78,6 +78,9 @@ layout in "Pooled model biomass layout", so its lipid component is `r_2108` inst
 | 11 | Lipid biomass layout of the pooled model | A lipid pseudoreaction in mmol, as in yeast-GEM 8.0.2, see "Pooled model biomass layout". |
 | 12 | Where the config lives | A `lipids:` section in yeast-GEM's `data/yeastgem/config.yml`, plus TSV files it references. |
 | 13 | Ergosterol coefficient in `r_4063` | Migrated unchanged, then corrected in a separate curation. |
+| 14 | Free fatty acids released by lipases | A reversible fatty acid pool per compartment, like the acyl-CoA pools. |
+| 15 | Esters of sterols other than ergosterol | Excluded: kept chain-specific. |
+| 16 | SLIME layer of classes not in biomass | Not rebuilt; expected differences. |
 
 ## Roles of the two tools
 
@@ -136,9 +139,16 @@ adding a row never changes the id of another object.
   the last id in text order and restarts at `0001` when that id is not a number.
 - Ids carry the marker; names do not.
 
-**Ids `unslimer` adds to the pooled model** (class metabolites in new compartments, pooled
-acyl-CoA metabolites, pooling and drain reactions) are the next free numeric `s_` and `r_`
-ids, assigned in a fixed order so that a rerun gives the same ids.
+**Ids of class metabolites in the pooled model.** A backbone metabolite of 9.1.x that lies
+on the biomass path, or that a reaction outside the SLIME layer uses, keeps its id as the class
+metabolite of its compartment. These are the 14 ids that were class metabolites in yeast-GEM
+8.0.2, with the same class, compartment and R-group formula: `s_0089`, `s_0672`, `s_0694`,
+`s_1337`, `s_1346`, `s_1351` and `s_1524` in [c], `s_3709` to `s_3713` in [erm], and `s_0620`
+and `s_1352` in [er].
+
+**Other ids `unslimer` adds to the pooled model** (the remaining 83 class metabolites, the
+pooled acyl-CoA and fatty acid metabolites, and the pooling reactions) are the next free
+numeric `s_` and `r_` ids, assigned in a fixed order so that a rerun gives the same ids.
 
 **Reserved ids.** The config distinguishes two kinds of id columns:
 
@@ -208,15 +218,15 @@ r_4041  biomass pseudoreaction:  ... + 1 lipid[c] + ...  ->  biomass
   `r_2108` and `s_1096`. It is also the pattern of every other biomass component in yeast-GEM
   (protein, carbohydrate, RNA, DNA, cofactor, ion: real metabolites in mmol, one component
   metabolite, consumed once by `r_4041`) and of `xLIPID` in iYali.
-- Class metabolites carry R-group formulas, as in 8.0.2 (PC `C10H19NO8PR2`, TAG `C6H5O6R3`,
-  fatty acid `CHO2R`). The pooled acyl-CoA carries R as well, so acylation reactions are
-  element-balanced.
-- The name-lookup classes (fatty acid, ergosterol ester, long-chain base, long-chain base
-  phosphate) follow the same rule: their pooled drain reactions produce the class metabolite
-  in mmol.
-- Coefficients are the measured class abundances (g/gDW) divided by the mean species MW of the
-  class. The mean species MW is computed from the backbone formula and the chain ratio in the
-  config; it is never stored. `slimer` writes the same abundances into `r_4063` in g/gDW.
+- Class metabolites carry R-group formulas, as in 8.0.2 (PC `C10H18NO8PR2`, TAG `C6H5O6R3`,
+  fatty acid `CO2R`). The pooled acyl-CoA and fatty acid carry R as well, so acylation and
+  lipase reactions are element-balanced; only the pooling reactions convert R into atoms.
+- The fatty acid term is the pooled fatty acid in [c] (`s_0694`), made from the free fatty
+  acids by the [c] fatty acid pool.
+- Coefficients are the class abundances (g/gDW) divided by the mean species MW of the class.
+  The mean species MW is the class formula without R, plus one mean R per acyl position, where
+  the mean R is weighted by the molar chain ratio of `chain_abundance.tsv`; it is never stored.
+  `slimer` writes the same abundances into `r_4063` in g/gDW.
 - R-group formulas give no MW, so `sum_biomass` cannot count lipid mass from formulas.
   `yeastgem.config` and `yeastConfig.m` compute the mean species MW from the `lipids:` section
   and pass it to the biomass functions. This requires `raven_toolbox.biomass` and RAVEN's
@@ -231,7 +241,8 @@ r_4041  biomass pseudoreaction:  ... + 1 lipid[c] + ...  ->  biomass
 
 The config is part of yeast-GEM: a `lipids:` section in `data/yeastgem/config.yml`, plus TSV
 files under `data/yeastgem/lipids/` that the section references. Until the config moves to
-yeast-GEM, this repository uses the same folder layout.
+yeast-GEM, this repository uses the same folder layout. `python -m slimer.unslimer` writes all
+of it from a SLIME model.
 
 Structure and measured data are in separate files: structure is curated once per organism;
 abundances change per strain, condition and dataset.
@@ -253,67 +264,86 @@ lipids:
     chain_met: s_3747
     lipid_met: s_1096
   chains:
-    - {label: "16:0", formula: C16H32O2, chain_met: s_3740, acyl_coa: [s_2789], fatty_acid: [s_1286]}
-    - {label: "16:1", formula: C16H30O2, chain_met: s_3741, acyl_coa: [s_2819], fatty_acid: [s_1293]}
-    - {label: "18:0", formula: C18H36O2, chain_met: s_3742, acyl_coa: [s_2791], fatty_acid: [s_1449]}
-    - {label: "18:1", formula: C18H34O2, chain_met: s_3743, acyl_coa: [s_2821], fatty_acid: [s_1260]}
-  excluded_classes: [ceramide, inositol-P-ceramide, mannosylinositol phosphorylceramide,
-                     inositol phosphomannosylinositol phosphoceramide,
-                     long-chain base, long-chain base phosphate]
+    - label: "16:0"
+      formula: C16H32O2
+      chain_met: s_3740
+      acyl_coa: [s_1302, s_1303, s_1305, s_2789, s_2847]
+      fatty_acid: [s_1286, s_1288, s_1291, s_2836, s_2846, s_3271, s_3463]
+    - ...                          # 16:1, 18:0, 18:1
+  excluded_classes:
+    - ceramide
+    - ...                          # 10 classes, see "Excluded classes"
+  pools:                           # referenced: pooled metabolites and pooling reactions
+    acyl_coa:
+      erm: {met: s_4419, rxn: r_4789}
+      ...                          # lp, mm
+    fatty_acid:
+      c: {met: s_0694, rxn: r_4792}
+      ...                          # ce, erm, lp, m, mm
 ```
 
-- `chains[].formula` is the formula of the free fatty acid. Molecular weights are computed
-  from formulas, never configured.
+- `chains[].label` is quoted, because YAML 1.1 readers parse `16:0` as a base-60 integer.
+- `chains[].formula` is the formula of the free fatty acid in its neutral form. Molecular
+  weights are computed from formulas, never configured.
 - `chains[].code` (optional) overrides the chain code used in default ids; without it, `16:0`
   gives `160`.
-- `acyl_coa` and `fatty_acid` are lists because a chain can have more than one metabolite,
-  for example `palmitoleoyl-CoA` and `palmitoleoyl-CoA(4-)`. The example ids above are the
-  [erm] and [c] metabolites; `unslimer` writes the complete lists.
+- `acyl_coa` and `fatty_acid` list the metabolites of the chain in every compartment.
+- `pools` lists, per compartment, the pooled acyl-CoA or fatty acid metabolite and the
+  reversible reaction that converts the chain-specific metabolites into it at the molar chain
+  ratio of `chain_abundance.tsv`. Free fatty acids stay chain-specific in the pooled model,
+  because metabolism outside the lipid classes (exchange, transport, beta-oxidation, activation)
+  uses them; lipases release the pooled fatty acid of their compartment. In [c] the pooled
+  fatty acid is `s_0694`, the fatty acid term of the lipid pseudoreaction.
+- A compartment that lacks a chain-specific metabolite for some chains gets a pool of the
+  remaining chains, at their ratio renormalised to 1. In yeast-GEM this applies to acyl-CoA in
+  [mm] (16:1, 18:1), fatty acid in [mm] (16:0, 18:0) and fatty acid in [m] (18:1).
 
 ### `lipids/classes.tsv`: one row per lipid class
 
 | column | meaning |
 |---|---|
 | `class` | class name, e.g. `phosphatidylcholine` |
-| `positions` | number of acyl positions |
-| `name_style` | how species names are built: `positional` (`(1-16:0, 2-18:1)`), `single` (`(18:1)`), or `lookup` (the species name identifies the chain, e.g. `ergosteryl oleate`) |
-| `backbone_formula` | formula of the class without its acyl chains |
-| `formula_offset` | per-class correction to backbone + chains, e.g. `O` for PC |
+| `positions` | number of acyl positions; 0 for a lipid without chains, e.g. ergosterol |
+| `name_style` | how species names are built: `positional` (`(1-16:0, 2-18:1)`), `single` (`(18:1)`), `lookup` (the name identifies the chain through the fatty acid name, e.g. `ergosteryl oleate`; `species.tsv` gives every name), or `metabolite` (the species are metabolites of the pooled model, e.g. the free fatty acids) |
+| `formula` | R-group formula of the class metabolite, e.g. `C10H18NO8PR2` |
 | `split_comp` | compartment of the SLIME split reactions; empty means none |
-| `biomass_met` | class metabolite consumed by the lipid pseudoreaction; empty if the class is not in biomass |
+| `backbone_met` | *referenced*: the class metabolite in `split_comp`, which `slimer` turns into the backbone pseudo-metabolite |
+| `backbone_formula` | formula of that backbone pseudo-metabolite in the SLIME model |
+| `transport_rxn` | *referenced*: transport from `backbone_met` to `biomass_met`, when they differ |
+| `biomass_met` | *referenced*: class metabolite in the lipid pseudoreaction; empty if the class is not in biomass |
 
-About 30 rows for yeast-GEM: the classes in `r_4063`, the other di- and triacyl classes
-(phosphoinositides, CDP-DAG, PGP, MLCL, PG, PMME, PDME), and the lyso classes (LPA, LPC, LPE,
-LPS, LPI, sn-2-acyl lyso-PI, MAG, acyl-DHAP).
+30 rows for yeast-GEM: 29 classes with chains and ergosterol. Seven classes have a SLIME
+layer: PI, PS, PC, PE, TAG, ergosterol ester and fatty acid.
 
 ### `lipids/species.tsv`: one row per species
 
-One row per class, compartment and chain configuration (about 700 rows for yeast-GEM). This is
-also the list of allowed chain configurations.
+One row per class, compartment and chain configuration (700 rows for yeast-GEM). This is also
+the list of allowed chain configurations.
 
 | column | meaning |
 |---|---|
 | `class` | lipid class, as in `classes.tsv` |
 | `comp` | compartment |
-| `chains` | chain labels in positional order, e.g. `16:0;18:1` |
+| `chains` | chain labels in positional order, e.g. `16:0;18:1`; an empty label marks an unoccupied position, e.g. `16:0;18:1;;16:1` for a monolysocardiolipin |
 | `parent_met` | *referenced*: the class metabolite in the pooled model |
-| `met_id` | *created*: species id; empty means the default id |
+| `met_id` | *created*: species id; empty means the default id. For `name_style` `metabolite` the id is *referenced* |
 | `name` | species name; empty means the name built from class and chains |
-| `formula` | species formula; empty means backbone + chains + offset |
-| `split_rxn_id` | *created*: id of the SLIME split reaction; used only when `comp` is the class's `split_comp`; empty means the default id |
+| `formula` | species formula; empty means the class formula with each R replaced by its chain |
+| `split_rxn_id` | *created*: id of the SLIME split reaction; empty when the class has no SLIME layer |
 
-### `lipids/reactions.tsv`: one row per expanded reaction with a non-default id, name or GPR
+### `lipids/reactions.tsv`: one row per chain-specific reaction
 
-`unslimer` writes a row for every chain-specific reaction of the published model (about 1500
-rows), including the reactions that the merge in the pooled model combines.
+`unslimer` writes a row for every chain-specific reaction of the published model (1504 rows
+for yeast-GEM), including the reaction whose id the merged reaction keeps.
 
 | column | meaning |
 |---|---|
 | `parent_rxn` | *referenced*: the reaction in the pooled model |
-| `chains` | chain configuration that selects this expansion |
-| `rxn_id` | *created*: reaction id |
+| `chains` | chain configuration that selects this expansion: that of its species with the most chains; two configurations are separated by `\|` |
+| `rxn_id` | *created*: reaction id; equal to `parent_rxn` for the expansion that keeps the parent id |
 | `name` | reaction name |
 | `gpr` | gene association, when it differs from the parent |
+| `note` | the `note` field, when it differs from the parent |
 
 ### `lipids/exceptions.tsv`: reactions the expander cannot resolve
 
@@ -324,7 +354,7 @@ rows), including the reactions that the merge in the pooled model combines.
 | `mapping` | for `map`: the chain configuration of each lipid participant |
 
 `unslimer` writes this file by expanding the pooled model and comparing the result with the
-published model.
+published model. Until the expander exists, the file has a header only.
 
 ### Measured data: `lipids/class_abundance.tsv` and `lipids/chain_abundance.tsv`
 
@@ -333,23 +363,46 @@ One row per class or chain, one column per condition, values in g/gDW, in the la
 columns. Both files name classes and chains only, so the same data apply to the pooled and the
 SLIME model.
 
+The ergosterol value is 0.010544 g/gDW: the mass that the `r_4063` coefficient of 9.1.x
+(0.026583 mmol/gDW) makes. With this value both models migrate unchanged. The correction is
+the measured 0.026583 g/gDW in this cell; it changes both models (growth -3.0%).
+
 ### Excluded classes
 
-Classes in `excluded_classes` are not collapsed, pooled or expanded: their species stay as
-they are in the pooled model, and `slimer` adds no split reactions for them. For yeast-GEM
-these are the sphingolipids and the long-chain bases and their phosphates. In 9.1.x their 44
-SLIME reactions carry no flux, their cytoplasmic backbones (`s_3722` to `s_3725`, `s_3727`,
-`s_3729`) have no consuming reaction, and sphingolipids are not in biomass. The sphingolipid
-layer needs curation first; this is recorded in yeast-GEM issue #289. The acceptance test
-reports their split reactions and the C24:0 and C26:0 chain metabolites as expected
-differences.
+Classes in `excluded_classes` are not collapsed, pooled or expanded: their species and
+reactions stay as they are in the pooled model. For yeast-GEM these are:
+
+- the sphingolipids and the long-chain bases and their phosphates. In 9.1.x their 44 SLIME
+  reactions carry no flux, their cytoplasmic backbones (`s_3722` to `s_3725`, `s_3727`,
+  `s_3729`) have no consuming reaction, and sphingolipids are not in biomass. The sphingolipid
+  layer needs curation first; this is recorded in yeast-GEM issue #289.
+- the esters of episterol, fecosterol, lanosterol and zymosterol (18 species, 28 reactions).
+  They are not part of the SLIME layer and not in biomass. Their acyltransferases use the
+  chain-specific acyl-CoA, which the pooled model also contains.
+
+The acceptance test reports these differences as expected:
+
+- the SLIME layer of the excluded classes, and the C24:0 and C26:0 chain metabolites;
+- the SLIME layer of PA, DAG, sn-2-acyl lyso-PI, PG and CL: 72 split reactions, the
+  transports `r_4057` to `r_4061` and 10 backbone metabolites. The [c] backbones have no
+  consuming reaction, so none of it carries flux in 9.1.x. `slimer` builds a SLIME layer only
+  for classes with a `biomass_met`.
 
 ### Formula rule
 
-Species formula is backbone + chains + class offset for 138 of yeast-GEM's 186 SLIME species;
-the remaining non-sphingolipid ones need one constant per class: PC `+O`, fatty acid `-H`,
-sn-2-acyl-lyso-PI `+H6`. A species whose formula follows neither rule carries it in the
-`formula` column of `species.tsv`.
+Every class has one R-group formula: for all 700 species, replacing the alkyl part
+C(n-1)H(2n-1-2d) of each chain n:d by R gives the class formula, in every compartment. The
+`formula` column of `species.tsv` is therefore empty for yeast-GEM.
+
+### Merges the chain annotation does not explain
+
+- CL phospholipase (1-position) and (3-position) become one reaction, `CL phospholipase,
+  mitochondrial membrane`, because both monolysocardiolipin forms collapse into one class
+  metabolite. `reactions.tsv` keeps both names.
+- `r_0127` (oleoyl, irreversible) and `r_0132` (palmitoleoyl, reversible), the
+  acyl-CoA:sterol acyltransferases of ergosterol, have identical stoichiometry in the pooled
+  model and different bounds. `unslimer` leaves them unmerged and reports them, so the pooled
+  model has one duplicate reaction pair that the conversion creates; see "Still open".
 
 ## Functions
 
@@ -360,7 +413,8 @@ slimer(model, config, condition)                -> SLIME model
 
 `unslimer`:
 
-1. Collapses chain-specific species onto their class metabolites and pools the acyl chains.
+1. Collapses chain-specific species onto their class metabolites, and adds the acyl-CoA and
+   fatty acid pools of the compartments where lipid reactions use them.
 2. Merges the reactions that become identical (see "Merge specification").
 3. Replaces the SLIME biomass layer (`r_4063`, `r_4065`, the merge reaction) with the mmol
    lipid pseudoreaction `r_2108` (see "Pooled model biomass layout").
@@ -405,12 +459,12 @@ lista-GEM configs as examples.
 
 ## What shipping v10 as a pooled model costs
 
-Worth stating plainly, since it is the visible consequence for users: relative to 9.1.0, the
-pooled model drops 642 chain-specific metabolites and 186 SLIME reactions (2748 → 2160 mets,
-4102 → 3920 reactions in the current prototype). Scripts that reference a species id such as
-`s_3545`, or a SLIME reaction id, will break. Reaction ids for the rest of metabolism are
-unaffected. Anyone needing the old shape runs `slimer` and gets a SLIME model back with the 9.1.x ids of
-all species and SLIME reactions.
+Relative to yeast-GEM `develop` (4105 reactions, 2749 metabolites), the pooled model has 2557
+reactions and 2114 metabolites. Growth is 0.082834 against 0.082843 in the SLIME model. Scripts
+that reference a species id such as `s_3545`, a SLIME reaction id, or the id of a merged
+reaction, will break. Reaction ids for the rest of metabolism are unaffected. Anyone needing
+the old shape runs `slimer` and gets a SLIME model back with the 9.1.x ids of all species and
+SLIME reactions.
 
 ## Resolved
 
@@ -428,28 +482,23 @@ all species and SLIME reactions.
 
 ### Merge specification
 
-Measured on the pooled model built from 9.1.1: **144 duplicate groups covering 1272 reactions.**
-Merging takes the pooled model from 3923 to **2651 reactions**, a third of the model, far more than the
-16 PC producers first noticed.
+Measured on yeast-GEM `develop`: the 1511 reactions that touch a collapsed species or a pooled
+metabolite merge into 155.
 
 - **Group key:** identical stoichiometry plus identical bounds.
 - **Surviving id:** the lowest-sorted id in the group, so the result does not depend on
   iteration order.
-- **Name:** strip the chain annotation. 142 of the 144 groups have names that agree exactly
-  once stripped, which is the check that the merge is sound.
-- **GPR:** union with `or`. Only 7 groups actually contain distinct GPRs, so this is nearly a
-  no-op, but it has to be done, or gene associations are silently lost.
-- **Do not merge a group whose stripped names still differ**: fail and report it.
-
-Two groups fail that last test, and both are sphingolipid reactions: `inositolphosphotransferase`
-over MIPC-A / MIPC-B / MIPC-B′, and `IPC synthase` over ceramide-1 / ceramide-2 / ceramide-2′.
-They are genuinely different reactions that became identical only because collapsing the
-chain-specific species also erased the distinction between those sphingolipid subtypes. That is
-an over-collapse, not a duplicate, and it belongs in the sphingolipid issue (3).
-
-Separately: **1434 reactions in the current pooled model still carry a chain configuration in their
-name** while their metabolites are generic. Stripping names during the merge fixes this.
+- **Name:** strip the chain annotation, and replace the name of a `lookup` species by its
+  class name. Names that still differ fail the merge, unless `unslimer` lists the merged name
+  for that set of names (for yeast-GEM: the CL phospholipases).
+- **GPR:** union with `or`; 6 groups contain distinct GPRs.
+- **Confidence score:** must agree within a group, or the merge fails.
+- **Notes:** the surviving reaction keeps its own; `reactions.tsv` keeps the others.
 
 ## Still open
 
+- `r_0127` and `r_0132` (acyl-CoA:sterol acyltransferase, ergosterol, ER membrane) are a
+  duplicate pair in the pooled model, because their bounds differ. Of the 10 sterol
+  acyltransferases in 9.1.x, 8 are reversible; `r_0127` and `r_0129` are not. Resolving this
+  is a curation of their reversibility.
 - Does the SLIME model ship as a release artefact built in CI, so no user ever runs a converter?

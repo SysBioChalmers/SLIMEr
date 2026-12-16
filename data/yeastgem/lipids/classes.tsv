@@ -1,0 +1,31 @@
+class	positions	name_style	formula	split_comp	backbone_met	backbone_formula	transport_rxn	biomass_met
+1,2-diacylglycerol 3-diphosphate	2	positional	C5H8O11P2R2					
+1-acyl-sn-glycerol 3-phosphate	1	single	C4H8O7PR					
+1-acylglycerophosphocholine	1	single	C9H19NO7PR					
+1-acylglycerophosphoethanolamine	1	single	C6H13NO7PR					
+1-acylglycerophosphoinositol	1	single	C10H18O12PR					
+1-acylglycerophosphoserine	1	single	C7H13NO9PR					
+1-monoglyceride	1	single	C4H7O4R					
+1-phosphatidyl-1D-myo-inositol	2	positional	C11H17O13PR2	c	s_0089	C9H15O9P		s_0089
+1-phosphatidyl-1D-myo-inositol 3,5-bisphosphate	2	positional	C11H19O19P3R2					
+1-phosphatidyl-1D-myo-inositol 3-phosphate	2	positional	C11H18O16P2R2					
+1-phosphatidyl-1D-myo-inositol 4,5-bisphosphate	2	positional	C11H19O19P3R2					
+1-phosphatidyl-1D-myo-inositol 4-phosphate	2	positional	C11H18O16P2R2					
+3-(3-sn-phosphatidyl)-sn-glycerol 1-phosphate	2	positional	C8H14O13P2R2					
+CDP-diacylglycerol	2	positional	C14H19N3O15P2R2					
+acylglycerone phosphate	1	single	C4H6O7PR					
+cardiolipin	4	positional	C13H18O17P2R4					
+diglyceride	2	positional	C5H6O5R2					
+ergosterol ester	1	lookup	C29H43O2R	erm	s_3709	C28H42	r_3973	s_0672
+fatty acid	1	metabolite	CO2R	c	s_0694			s_0694
+monolysocardiolipin	4	positional	C12H19O16P2R3					
+phosphatidate	2	positional	C5H7O8PR2					
+phosphatidyl-L-serine	2	positional	C8H12NO10PR2	erm	s_3710	C6H10NO6P	r_3987	s_1337
+phosphatidyl-N,N-dimethylethanolamine	2	positional	C9H16NO8PR2					
+phosphatidyl-N-methylethanolamine	2	positional	C8H14NO8PR2					
+phosphatidylcholine	2	positional	C10H18NO8PR2	erm	s_3711	C8H16NO3P	r_3996	s_1346
+phosphatidylethanolamine	2	positional	C7H12NO8PR2	erm	s_3712	C5H10NO4P	r_4005	s_1351
+phosphatidylglycerol	2	positional	C8H13O10PR2					
+sn-2-acyl-1-lysophosphatidylinositol	1	single	C10H18O12PR					
+triglyceride	3	positional	C6H5O6R3	erm	s_3713	C3H2	r_4038	s_1524
+ergosterol	0		C28H44O					s_0666

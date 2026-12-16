@@ -1,0 +1,57 @@
+lipids:
+  tables: lipids/
+  default_condition: REF
+  pooled_biomass_rxn: r_2108
+  slime_layer:
+    backbone_rxn: r_4063
+    chain_rxn: r_4065
+    merge_rxn: r_2108
+    backbone_exchange: r_4062
+    chain_exchange: r_4064
+    backbone_met: s_3746
+    chain_met: s_3747
+    lipid_met: s_1096
+  chains:
+    - label: "16:0"
+      formula: C16H32O2
+      chain_met: s_3740
+      acyl_coa: [s_1302, s_1303, s_1305, s_2789, s_2847]
+      fatty_acid: [s_1286, s_1288, s_1291, s_2836, s_2846, s_3271, s_3463]
+    - label: "16:1"
+      formula: C16H30O2
+      chain_met: s_3741
+      acyl_coa: [s_2819, s_2849, s_2854, s_2877, s_3320]
+      fatty_acid: [s_1293, s_1295, s_1298, s_2837, s_2848, s_3451]
+    - label: "18:0"
+      formula: C18H36O2
+      chain_met: s_3742
+      acyl_coa: [s_1454, s_1457, s_2791, s_2851]
+      fatty_acid: [s_1449, s_1450, s_1451, s_2838, s_2850, s_3277, s_3464]
+    - label: "18:1"
+      formula: C18H34O2
+      chain_met: s_3743
+      acyl_coa: [s_1262, s_1265, s_2821, s_2853, s_3322]
+      fatty_acid: [s_1260, s_2826, s_2839, s_2852, s_2855, s_3459, s_3677]
+  excluded_classes:
+    - ceramide
+    - inositol-P-ceramide
+    - mannosylinositol phosphorylceramide
+    - inositol phosphomannosylinositol phosphoceramide
+    - long-chain base
+    - long-chain base phosphate
+    - episterol ester
+    - fecosterol ester
+    - lanosterol ester
+    - zymosterol ester
+  pools:
+    acyl_coa:
+      erm: {met: s_4419, rxn: r_4789}
+      lp: {met: s_4420, rxn: r_4790}
+      mm: {met: s_4421, rxn: r_4791}
+    fatty_acid:
+      c: {met: s_0694, rxn: r_4792}
+      ce: {met: s_4422, rxn: r_4793}
+      erm: {met: s_4423, rxn: r_4794}
+      lp: {met: s_4424, rxn: r_4795}
+      m: {met: s_4425, rxn: r_4796}
+      mm: {met: s_4426, rxn: r_4797}
