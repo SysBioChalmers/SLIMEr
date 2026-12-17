@@ -27,6 +27,18 @@ class ReactionRow:
 
 
 @dataclass
+class UnexpandedRow:
+    """A class metabolite in a compartment without species of the class.
+
+    Reactions outside the lipid layer use it, so the SLIME model keeps it as the backbone of
+    the class.
+    """
+    lipid_class: str
+    comp: str
+    met: str
+
+
+@dataclass
 class ExceptionRow:
     parent_rxn: str
     action: str
@@ -46,6 +58,7 @@ class LipidConfig:
     species: list[Species] = field(default_factory=list)
     reactions: list[ReactionRow] = field(default_factory=list)
     exceptions: list[ExceptionRow] = field(default_factory=list)
+    unexpanded: list[UnexpandedRow] = field(default_factory=list)
     class_abundance: dict[str, dict[str, float]] = field(default_factory=dict)
     chain_abundance: dict[str, dict[str, float]] = field(default_factory=dict)
 
@@ -59,6 +72,7 @@ _SPECIES_COLUMNS = ["class", "comp", "chains", "parent_met", "met_id", "name", "
                     "split_rxn_id"]
 _REACTION_COLUMNS = [f.name for f in fields(ReactionRow)]
 _EXCEPTION_COLUMNS = [f.name for f in fields(ExceptionRow)]
+_UNEXPANDED_COLUMNS = ["class", "comp", "met"]
 
 
 def _write_tsv(path: Path, columns: list[str], rows: list[list[str]]) -> None:
@@ -152,6 +166,8 @@ def write_config(config: LipidConfig, config_yml: Path) -> None:
                [[getattr(r, c) for c in _REACTION_COLUMNS] for r in config.reactions])
     _write_tsv(tables / "exceptions.tsv", _EXCEPTION_COLUMNS,
                [[getattr(r, c) for c in _EXCEPTION_COLUMNS] for r in config.exceptions])
+    _write_tsv(tables / "unexpanded.tsv", _UNEXPANDED_COLUMNS,
+               [[u.lipid_class, u.comp, u.met] for u in config.unexpanded])
     _write_abundance(tables / "class_abundance.tsv", "class", config.class_abundance)
     _write_abundance(tables / "chain_abundance.tsv", "chain", config.chain_abundance)
 
@@ -191,6 +207,8 @@ def read_config(config_yml: Path) -> LipidConfig:
                         for row in _read_tsv(tables / "reactions.tsv")]
     config.exceptions = [ExceptionRow(**{c: row.get(c, "") for c in _EXCEPTION_COLUMNS})
                          for row in _read_tsv(tables / "exceptions.tsv")]
+    config.unexpanded = [UnexpandedRow(r["class"], r["comp"], r["met"])
+                         for r in _read_tsv(tables / "unexpanded.tsv")]
     config.class_abundance = _read_abundance(tables / "class_abundance.tsv", "class")
     config.chain_abundance = _read_abundance(tables / "chain_abundance.tsv", "chain")
     return config

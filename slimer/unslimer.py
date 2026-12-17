@@ -15,8 +15,9 @@ from pathlib import Path
 import cobra
 
 from . import formula as F
-from .config import LipidConfig, ReactionRow, write_config
-from .lipids import (Chain, LipidClass, Species, build_species_name, chains_to_text,
+from .config import ExceptionRow, LipidConfig, ReactionRow, UnexpandedRow, write_config
+from .lipids import (Chain, LipidClass, Species, build_species_name, chains_from_text,
+                     chains_to_text,
                      parse_species_name, strip_chain_annotation)
 
 # ---------------------------------------------------------------------------
@@ -310,6 +311,16 @@ def unslimer(model: cobra.Model, *, layer=None, excluded=None, chain_names=None,
     charge = defaultdict(Counter)
     for s in inv.species.values():
         charge[s.lipid_class][model.metabolites.get_by_id(s.met_id).charge] += 1
+    species_places = {(s.lipid_class, s.comp) for s in inv.species.values()
+                      if s.lipid_class != FATTY_ACID_CLASS}
+    unexpanded = []
+    for (cls, comp), met_id in sorted(kept_backbones.items()):
+        lipid_class = inv.classes[cls]
+        if (cls, comp) not in species_places and met_id not in (lipid_class.backbone_met,
+                                                                 lipid_class.biomass_met):
+            unexpanded.append(UnexpandedRow(cls, comp, met_id))
+            if not lipid_class.backbone_formula:
+                lipid_class.backbone_formula = model.metabolites.get_by_id(met_id).formula or ""
     for cls, comp in needed:
         lipid_class = inv.classes[cls]
         met_id = kept_backbones.get((cls, comp))
@@ -533,12 +544,61 @@ def unslimer(model: cobra.Model, *, layer=None, excluded=None, chain_names=None,
         classes=sorted(inv.classes.values(), key=lambda c: c.name) + plain_rows,
         species=sorted(inv.species.values(), key=lambda s: (s.lipid_class, s.comp, s.chains)),
         reactions=reaction_rows,
+        unexpanded=unexpanded,
         class_abundance=class_abundance,
         chain_abundance=chain_abundance,
         pools=pools,
     )
+    config.exceptions = _find_exceptions(model, config, original, inv, pool_of, parent_of,
+                                         coa_label, fa_label, pools, log)
     log(f"Output: {len(model.reactions)} reactions, {len(model.metabolites)} metabolites")
     return config
+
+
+def _find_exceptions(model, config, original, inv, pool_of, parent_of, coa_label, fa_label,
+                     pools, log) -> list[ExceptionRow]:
+    """Expand the pooled model with ``slimer`` and list what differs from the input model.
+
+    For every pooled reaction whose expansion differs from the input, one ``map`` row per
+    chain-specific reaction of the input gives the configuration of each participant.
+    """
+    from .slimer import _Builder          # slimer imports this package's config, not unslimer
+    builder = _Builder(model, config, config.default_condition, "first", lambda *a: None)
+    builder.read_pools()
+    _, expansions = builder.expand_all()
+    strict = _Builder(model, config, config.default_condition, "strict", lambda *a: None)
+    strict.read_pools()
+    strict.expand_all()                    # reactions it fails on are ambiguous or unbalanced
+    failed = builder.failed | strict.failed
+    mine: dict[str, Counter] = defaultdict(Counter)
+    for e in expansions:
+        mine[e["parent"].id][e["key"]] += 1
+    published: dict[str, Counter] = defaultdict(Counter)
+    for row in config.reactions:
+        published[row.parent_rxn][frozenset(chains_from_text(t) for t in row.chains.split("|"))] += 1
+    differing = [p for p in sorted(set(mine) | set(published))
+                 if mine.get(p, Counter()) != published.get(p, Counter()) or p in failed]
+
+    species_ids = {m for m, s in inv.species.items() if s.lipid_class != FATTY_ACID_CLASS}
+    rows = []
+    for rxn_id in sorted(original):
+        parent = parent_of[rxn_id]
+        stoich = original[rxn_id][0]
+        if parent not in differing or not species_ids & set(stoich):
+            continue
+        items = []
+        for met_id in stoich:
+            species = inv.species.get(met_id)
+            if species is not None and species.lipid_class != FATTY_ACID_CLASS:
+                items.append(f"{species.parent_met}={chains_to_text(species.chains)}")
+            elif species is not None:
+                items.append(f"{pools['fatty_acid'][species.comp]['met']}={species.chains[0]}")
+            elif met_id in pool_of:
+                items.append(f"{pool_of[met_id]}={coa_label.get(met_id) or fa_label[met_id]}")
+        rows.append(ExceptionRow(parent_rxn=parent, action="map", mapping=",".join(items)))
+    log(f"  {len(differing)} pooled reactions expand differently from the input and get "
+        f"{len(rows)} rows in exceptions.tsv")
+    return rows
 
 
 def _reaction_chains_from(stoich: dict[str, float], species: dict[str, Species]) -> str:

@@ -194,6 +194,15 @@ the match is ambiguous; the builder must **fail loudly and name the reaction** r
 guess. The exceptions file exists to resolve exactly those cases, and it should stay near
 empty.
 
+As implemented in `slimer/slimer.py`, the match runs in three steps. All assignments of
+configurations that balance are listed. For the same substrates, the products are kept that
+keep chain positions best (a lyso lipid keeps the chain of position 1; a diacylglycerol made
+from a triacylglycerol keeps positions 1 and 2). Then one expansion is kept per configuration
+of the participant with the most chains (the `chains` column of `reactions.tsv`), again the
+one with the fewest position changes; as many as `reactions.tsv` has rows for that
+configuration are kept. Anything left over is ambiguous. For yeast-GEM this resolves 139 of the
+148 pooled lipid reactions; the other 9 are in `exceptions.tsv`.
+
 Two conventions the model already follows, which the builder needs to know:
 
 - **Chain configurations are a curated list, not a cartesian product.** Every two-chain class
@@ -345,16 +354,36 @@ for yeast-GEM), including the reaction whose id the merged reaction keeps.
 | `gpr` | gene association, when it differs from the parent |
 | `note` | the `note` field, when it differs from the parent |
 
+### `lipids/unexpanded.tsv`: class metabolites without species
+
+| column | meaning |
+|---|---|
+| `class` | lipid class |
+| `comp` | compartment |
+| `met` | *referenced*: the class metabolite in the pooled model |
+
+A class metabolite in a compartment where the class has no species (yeast-GEM: diglyceride and
+phosphatidylethanolamine in [er]) is used by reactions outside the lipid layer, for example GPI
+anchor assembly. `slimer` does not expand those reactions and turns the metabolite into the
+backbone of its class (name `<class> backbone`, formula `backbone_formula` of the class).
+
 ### `lipids/exceptions.tsv`: reactions the expander cannot resolve
 
 | column | meaning |
 |---|---|
 | `parent_rxn` | *referenced*: the reaction in the pooled model |
 | `action` | `skip` (do not expand) or `map` |
-| `mapping` | for `map`: the chain configuration of each lipid participant |
+| `mapping` | for `map`: `<metabolite id>=<chains>` pairs separated by commas, one per lipid class metabolite and pooled acyl-CoA or fatty acid of the reaction, e.g. `s_1346=16:0;18:1,s_4419=18:1`; participants that are not named follow from chain balance |
 
-`unslimer` writes this file by expanding the pooled model and comparing the result with the
-published model. Until the expander exists, the file has a header only.
+One `map` row is one expanded reaction; a reaction with several rows is expanded into exactly
+those. `unslimer` writes the rows by expanding its pooled model with `slimer` and comparing the
+result with the input: a reaction gets rows for all its input expansions when `slimer` fails on
+it (ambiguity or unbalanced chains) or expands it into other configurations than the input.
+For yeast-GEM 9.1.x that is 9 reactions and 400 rows: the cardiolipin synthase and
+phospholipase, the MLCL:PC acyltransferase, the PC and PE diacylglycerol acyltransferases,
+lysoPI and lysoPE acyltransferase, and the sterol acyltransferase pair `r_0127` and `r_0132`.
+The published model contains a hand-picked subset of the combinations of chains for these
+reactions, which no rule can derive.
 
 ### Measured data: `lipids/class_abundance.tsv` and `lipids/chain_abundance.tsv`
 

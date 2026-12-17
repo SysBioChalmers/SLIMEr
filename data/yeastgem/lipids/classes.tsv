@@ -15,7 +15,7 @@ class	positions	name_style	formula	split_comp	backbone_met	backbone_formula	tran
 CDP-diacylglycerol	2	positional	C14H19N3O15P2R2					
 acylglycerone phosphate	1	single	C4H6O7PR					
 cardiolipin	4	positional	C13H18O17P2R4					
-diglyceride	2	positional	C5H6O5R2					
+diglyceride	2	positional	C5H6O5R2			C3H4O		
 ergosterol ester	1	lookup	C29H43O2R	erm	s_3709	C28H42	r_3973	s_0672
 fatty acid	1	metabolite	CO2R	c	s_0694			s_0694
 monolysocardiolipin	4	positional	C12H19O16P2R3					

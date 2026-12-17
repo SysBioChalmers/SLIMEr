@@ -134,6 +134,152 @@ def test_config_round_trip(converted):
     assert again.classes == config.classes
     assert again.species == config.species
     assert again.reactions == config.reactions
+    assert again.exceptions == config.exceptions
+    assert again.unexpanded == config.unexpanded
     assert again.pools == config.pools
     assert again.class_abundance == config.class_abundance
     assert again.chain_abundance == config.chain_abundance
+
+
+# ---------------------------------------------------------------------------
+# slimer on a small model
+# ---------------------------------------------------------------------------
+def _toy(ambiguous: bool = False):
+    """A pooled model with two lyso classes, a diacyl class and one acylation reaction."""
+    import cobra
+
+    from slimer.config import LipidConfig, ReactionRow
+    from slimer.lipids import Chain, Species
+
+    model = cobra.Model("toy")
+    model.compartments = {"c": "cytoplasm"}
+
+    def met(met_id, name, formula="", charge=0):
+        return cobra.Metabolite(met_id, name=name, formula=formula, charge=charge, compartment="c")
+
+    mets = {row[0]: met(*row) for row in [
+        ("s_0001", "lyso A", "C3R"), ("s_0002", "lyso B", "C3R"), ("s_0003", "diacyl", "C4R2"),
+        ("s_0004", "acyl-CoA", "C2R"), ("s_0005", "coenzyme A"), ("s_0006", "acyl-CoA 16:0", "C2R"),
+        ("s_0007", "acyl-CoA 18:1", "C2R"), ("s_0008", "lipid"), ("s_0009", "H+", "H", 1)]}
+    model.add_metabolites(list(mets.values()))
+    pool = cobra.Reaction("r_0001", name="acyl-CoA pool", lower_bound=-1000, upper_bound=1000)
+    acylation = cobra.Reaction("r_0002", name="acylation", lower_bound=0, upper_bound=1000)
+    bio = cobra.Reaction("r_0003", name="lipid pseudoreaction", lower_bound=0, upper_bound=1000)
+    model.add_reactions([pool, acylation, bio])
+    pool.add_metabolites({mets["s_0006"]: -0.5, mets["s_0007"]: -0.5, mets["s_0004"]: 1})
+    if ambiguous:
+        acylation.add_metabolites({mets["s_0001"]: -1, mets["s_0002"]: -1, mets["s_0003"]: 1})
+    else:
+        acylation.add_metabolites({mets["s_0001"]: -1, mets["s_0004"]: -1, mets["s_0003"]: 1,
+                                   mets["s_0005"]: 1})
+    bio.add_metabolites({mets["s_0008"]: 1, mets["s_0003"]: -0.001})
+
+    chains = [Chain("16:0", "C16H32O2", chain_met="s_9001", acyl_coa=["s_0006"]),
+              Chain("18:1", "C18H34O2", chain_met="s_9002", acyl_coa=["s_0007"])]
+    classes = [LipidClass("lyso A", 1, "single", "C3R", biomass_met=""),
+               LipidClass("lyso B", 1, "single", "C3R"),
+               LipidClass("diacyl", 2, "positional", "C4R2")]
+    species = []
+    for label in ("16:0", "18:1"):
+        species.append(Species("lyso A", "c", (label,), "s_0001"))
+        species.append(Species("lyso B", "c", (label,), "s_0002"))
+    for chain_pair in (("16:0", "18:1"), ("18:1", "16:0"), ("16:0", "16:0"), ("18:1", "18:1")):
+        species.append(Species("diacyl", "c", chain_pair, "s_0003"))
+    config = LipidConfig(
+        pooled_biomass_rxn="r_0003", chains=chains, classes=classes, species=species,
+        slime_layer={"backbone_rxn": "r_9001", "chain_rxn": "r_9002", "merge_rxn": "r_0003",
+                     "backbone_exchange": "r_9003", "chain_exchange": "r_9004",
+                     "backbone_met": "s_9003", "chain_met": "s_9004", "lipid_met": "s_0008"},
+        pools={"acyl_coa": {"c": {"met": "s_0004", "rxn": "r_0001"}}},
+        class_abundance={}, chain_abundance={"16:0": {"REF": 0.5}, "18:1": {"REF": 0.5}})
+    config.reactions = [ReactionRow("r_0002", "16:0;18:1", "r_0002", "acylation (16:0;18:1)")]
+    return model, config
+
+
+def test_slimer_expands_by_chain_balance():
+    from slimer.slimer import slimer
+
+    model, config = _toy()
+    slimer(model, config, log=lambda *_: None)
+    assert "r_0001" not in model.reactions and "s_0004" not in model.metabolites
+    assert "s_0001" not in model.metabolites
+    # one expansion per configuration of the diacyl species, the lyso chain at position 1
+    expanded = [r for r in model.reactions if r.id.startswith("slr_") or r.id == "r_0002"]
+    assert len(expanded) == 4
+    kept = model.reactions.get_by_id("r_0002")
+    assert kept.name == "acylation (16:0;18:1)"
+    assert {m.id for m in kept.metabolites} == {"slm_0001_160", "s_0007", "slm_0003_160_181", "s_0005"}
+    assert model.metabolites.get_by_id("slm_0003_160_181").formula == \
+        F.to_specific("C4R2", ["16:0", "18:1"])
+    assert model.metabolites.get_by_id("slm_0001_181").name == "lyso A (18:1)"
+
+
+def test_slimer_refuses_existing_created_ids():
+    from slimer.slimer import SlimerError, slimer
+
+    model, config = _toy()
+    import cobra
+    model.add_metabolites([cobra.Metabolite("slm_0003_160_181", compartment="c")])
+    with pytest.raises(SlimerError, match="already contains"):
+        slimer(model, config, log=lambda *_: None)
+
+
+def test_slimer_ambiguity_is_strict_by_default():
+    from slimer.slimer import SlimerError, slimer
+
+    model, config = _toy(ambiguous=True)
+    with pytest.raises(SlimerError, match="r_0002"):
+        slimer(model, config, log=lambda *_: None)
+    model, config = _toy(ambiguous=True)
+    slimer(model, config, ambiguity="first", log=lambda *_: None)
+    assert len([r for r in model.reactions if r.id.startswith("slr_") or r.id == "r_0002"]) == 4
+
+
+# ---------------------------------------------------------------------------
+# slimer(unslimer(published)) against published
+# ---------------------------------------------------------------------------
+# Published split reactions of phosphatidylcholine whose backbone coefficient is 0.016 below
+# the mass of the species formula; slimer writes the mass of the formula.
+PUBLISHED_PC_COEFFICIENTS = {"r_3990", "r_3991", "r_3994", "r_3995"}
+
+
+def _listed(report, prefix):
+    import ast
+    for line in report.differences:
+        if line.startswith(prefix):
+            return ast.literal_eval(line[line.index("["):line.rindex("]") + 1])
+    return []
+
+
+@needs_model
+def test_slimer_reproduces_published_model(converted):
+    from raven_toolbox.comparison import diff_models
+    from slimer.slimer import slimer
+
+    published, growth, pooled, config, out = converted
+    rebuilt = slimer(pooled.copy(), read_config(out), log=lambda *_: None)
+    report = diff_models(rebuilt, published, max_per_category=100000)
+
+    # Reactions and metabolites of the SLIME layer of excluded classes, of classes that are
+    # not in biomass, and the transports of their backbones exist only in the published model.
+    assert not _listed(report, "reactions only in A")
+    assert not _listed(report, "metabolites only in A")
+    for rxn_id in _listed(report, "reactions only in B"):
+        rxn = published.reactions.get_by_id(rxn_id)
+        assert "SLIME rxn" in rxn.name or all(m.name.endswith(" backbone") for m in rxn.metabolites), rxn_id
+    for met_id in _listed(report, "metabolites only in B"):
+        name = published.metabolites.get_by_id(met_id).name
+        assert name.endswith(" backbone") or re.match(r"^C\d+:\d+ chain$", name), met_id
+
+    other = [d for d in report.differences if "only in" not in d]
+    unexpected = [d for d in other if d.split(":")[0] not in PUBLISHED_PC_COEFFICIENTS]
+    assert not unexpected, unexpected[:10]
+
+
+@needs_model
+def test_slimer_growth_matches_published_model(converted):
+    from slimer.slimer import slimer
+
+    published, growth, pooled, config, out = converted
+    rebuilt = slimer(pooled.copy(), read_config(out), log=lambda *_: None)
+    assert rebuilt.slim_optimize() == pytest.approx(growth, rel=1e-3)

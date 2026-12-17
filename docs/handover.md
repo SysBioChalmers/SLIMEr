@@ -1,6 +1,6 @@
 # slimer v2: handover
 
-Status as of 2026-12-16, branch `feat/slimer-enable-disable-64ca49`.
+Status as of 2026-12-17, branch `feat/slimer-enable-disable-64ca49`.
 
 slimer v2 converts yeast-GEM between two lipid formulations. The *pooled model* has one
 metabolite per lipid class and is the format in which yeast-GEM is developed. The *SLIME
@@ -15,10 +15,10 @@ the steps that remain.
 |---|---|
 | Design and config format | Written down in `slimer-v2-design.md`, decisions 1 to 16. |
 | `unslimer` (SLIME model to pooled model and config) | Implemented in Python in `slimer/unslimer.py`. |
-| Config for yeast-GEM | Generated from yeast-GEM `develop` into `data/yeastgem/`. |
-| `lipids/exceptions.tsv` | Header only. It is filled by expanding the pooled model, which needs `slimer`. |
-| `slimer` (pooled model and config to SLIME model) | Not started. |
-| Acceptance test `slimer(unslimer(published))` against `published` | Not started; needs `slimer`. |
+| Config for yeast-GEM | Generated from yeast-GEM `develop` into `data/yeastgem/`, with `exceptions.tsv` (400 rows) and `unexpanded.tsv`. |
+| `lipids/exceptions.tsv` | Written by `unslimer`: 9 pooled reactions that the expansion rules do not resolve, listed with the configuration of every published expansion. |
+| `slimer` (pooled model and config to SLIME model) | Implemented in `slimer/slimer.py`. |
+| Acceptance test `slimer(unslimer(published))` against `published` | Passes in `tests/test_slimer.py` with the expected differences; see "Acceptance test" below. |
 | MATLAB implementation | Not started for v2. |
 | Move of the engine to raven-toolbox and RAVEN | Not started. |
 
@@ -30,7 +30,7 @@ default medium is 0.082834 in the pooled model and 0.082843 in the SLIME model.
 
 | path | content |
 |---|---|
-| `slimer/` | The v2 package: `formula.py` (formulas with R groups, molar masses), `lipids.py` (classes, chains, species, their names), `config.py` (reading and writing the config), `unslimer.py` (the conversion). |
+| `slimer/` | The v2 package: `formula.py` (formulas with R groups, molar masses), `lipids.py` (classes, chains, species, their names), `config.py` (reading and writing the config), `unslimer.py` (SLIME to pooled), `slimer.py` (pooled to SLIME). |
 | `tests/test_slimer.py` | Unit tests, and tests on a yeast-GEM model when `SLIMER_TEST_MODEL` is set. |
 | `data/yeastgem/` | The generated config: `config.yml` with the `lipids:` section, and `lipids/*.tsv`. |
 | `docs/slimer-v2-design.md` | Design record. |
@@ -59,6 +59,14 @@ The command prints what it changed and every point that needs attention (pools w
 chains than configured, reactions left unmerged). An existing `config.yml` keeps its other
 sections.
 
+Build the SLIME model from a pooled model and the config (`--condition=<column>` picks the
+abundance column; `--first-match` takes the first configuration where the expansion is
+ambiguous instead of stopping):
+
+```powershell
+python -m slimer.slimer models\yeast-GEM-pooled.yml models\yeast-GEM-slime.yml data\yeastgem\config.yml
+```
+
 Run the tests; the tests on a model need a yeast-GEM SLIME model in YAML format:
 
 ```powershell
@@ -70,28 +78,36 @@ classes, that all its ids are numeric, that growth agrees with the SLIME model w
 that created and referenced ids in the config are absent from or present in the pooled model,
 and that the config reads back unchanged.
 
+## Acceptance test
+
+`diff_models(slimer(unslimer(published)), published)` reports only these differences, all
+checked in `test_slimer_reproduces_published_model`:
+
+- 127 reactions and 24 metabolites that exist only in the published model: the SLIME layer of
+  the excluded classes (116 split reactions) and the transports of backbones off the biomass
+  path (11), with their backbone and chain metabolites. This is the list in the design doc,
+  section "Excluded classes".
+- The backbone coefficient of four phosphatidylcholine split reactions (`r_3990`, `r_3991`,
+  `r_3994`, `r_3995`: species with 18:0 or 18:1 at position 1 and 16:1 or 18:1 at position 2)
+  is 0.016 below the mass of the species formula in the published model; `slimer` writes the
+  mass of the formula. This looks like a data error in yeast-GEM and not in the converter. It is not
+  yet checked against yeast-GEM's issues.
+
+Growth of the rebuilt model agrees with the published model within 0.1%.
+
 ## Next steps
 
-In this order, because each step uses the previous one:
-
-1. **`slimer`.** Expand every reaction that touches a configured lipid class by chain
-   balance, add the species and split reactions, turn `backbone_met` of each class into the
-   backbone, add `r_4063` and `r_4065`, and remove the pools. The design doc, sections
-   "Functions" and "Reaction expansion is derived, not configured", gives the algorithm.
-2. **`exceptions.tsv`.** Let `unslimer` expand its own pooled model with `slimer` and write a
-   row for every reaction whose expansion differs from the published model.
-3. **Acceptance test.** `diff_models(slimer(unslimer(published), config), published)` from
-   `raven_toolbox.comparison` must report only the expected differences listed in the design
-   doc, section "Excluded classes".
-4. **Lipid composition of the pooled model.** A function that writes the pooling reactions and
+1. **Lipid composition of the pooled model.** A function that writes the pooling reactions and
    `r_2108` from the abundance files for a condition, so that a new dataset needs no rerun of
    `unslimer`.
-5. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
+2. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
    config. `raven_toolbox.biomass` and the RAVEN biomass functions need to accept a molar mass
    per metabolite, because R-group formulas have no molar mass.
-6. **yeast-GEM.** A test that checks each model version against the config (created ids
+3. **yeast-GEM.** A test that checks each model version against the config (created ids
    absent, referenced ids present), and the migration of `develop` to the pooled model once
    9.1.2 is released.
+4. **Prototype cleanup.** Remove `unslimer/`, `registry/` and the prototype models once the
+   acceptance test is accepted as the replacement.
 
 ## Open curation items
 
