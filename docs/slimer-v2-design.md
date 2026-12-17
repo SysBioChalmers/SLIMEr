@@ -253,6 +253,12 @@ files under `data/yeastgem/lipids/` that the section references. Until the confi
 yeast-GEM, this repository uses the same folder layout. `python -m slimer.unslimer` writes all
 of it from a SLIME model.
 
+`unslimer` needs to know how the SLIME model names its parts: the ids of the pseudoreactions,
+the excluded classes, the chain and fatty acid names, the classes found by name lookup, and the
+reactions that merge. These are a profile, kept in a separate `lipid_conversion:` section of the
+same `config.yml` (`slimer/profile.py`). `write_config` keeps that section when it regenerates
+the `lipids:` section.
+
 Structure and measured data are in separate files: structure is curated once per organism;
 abundances change per strain, condition and dataset.
 
@@ -436,7 +442,7 @@ C(n-1)H(2n-1-2d) of each chain n:d by R gives the class formula, in every compar
 ## Functions
 
 ```
-unslimer(model)                                 -> pooled model, config
+unslimer(model, profile)                        -> pooled model, config
 slimer(model, config, condition)                -> SLIME model
 ```
 

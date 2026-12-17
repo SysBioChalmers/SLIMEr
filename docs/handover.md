@@ -118,7 +118,8 @@ upstream in RAVEN.
 
 - `unslimer` moves upstream together with `slimer`, composition and the config schema, into a
   `lipids` subpackage of raven-toolbox, with a MATLAB port in RAVEN. Its yeast-GEM defaults
-  (`YEAST_*` in `slimer/unslimer.py`) have to become arguments or config before it moves.
+  are now a profile (`slimer/profile.py`), stored in the `lipid_conversion:` section of
+  `data/yeastgem/config.yml` and passed to `unslimer`.
 - Modern atomic masses are used everywhere, in raven-toolbox and RAVEN alike. The lipid
   coefficients of yeast-GEM then shift by about 1e-4 relative, and the published SLIME model
   is regenerated in a version bump. The acceptance test compares to a SLIME model built with

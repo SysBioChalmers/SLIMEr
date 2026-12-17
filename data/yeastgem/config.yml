@@ -55,3 +55,43 @@ lipids:
       lp: {met: s_4424, rxn: r_4795}
       m: {met: s_4425, rxn: r_4796}
       mm: {met: s_4426, rxn: r_4797}
+lipid_conversion:
+  slime_layer:
+    backbone_rxn: r_4063
+    chain_rxn: r_4065
+    merge_rxn: r_2108
+    backbone_exchange: r_4062
+    chain_exchange: r_4064
+    backbone_met: s_3746
+    chain_met: s_3747
+    lipid_met: s_1096
+  excluded_classes:
+    - ceramide
+    - inositol-P-ceramide
+    - mannosylinositol phosphorylceramide
+    - inositol phosphomannosylinositol phosphoceramide
+    - long-chain base
+    - long-chain base phosphate
+    - episterol ester
+    - fecosterol ester
+    - lanosterol ester
+    - zymosterol ester
+  chain_names:
+    "16:0":
+      fatty_acid: palmitate
+      acyl_coa: [palmitoyl-CoA]
+    "16:1":
+      fatty_acid: palmitoleate
+      acyl_coa: [palmitoleoyl-CoA, palmitoleoyl-CoA(4-)]
+    "18:0":
+      fatty_acid: stearate
+      acyl_coa: [stearoyl-CoA]
+    "18:1":
+      fatty_acid: oleate
+      acyl_coa: [oleoyl-CoA]
+  lookup_classes:
+    ergosterol ester: ergosteryl {fatty_acid}
+  merge_names:
+    CL phospholipase, mitochondrial membrane:
+      - CL phospholipase (1-position), mitochondrial membrane
+      - CL phospholipase (3-position), mitochondrial membrane

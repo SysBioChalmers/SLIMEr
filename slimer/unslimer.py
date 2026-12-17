@@ -3,6 +3,9 @@
 The model is changed in place. Usage::
 
     python -m slimer.unslimer <SLIME model.yml> <pooled model.yml> <config.yml>
+
+The conventions of the SLIME model are read from the ``lipid_conversion:`` section of
+``<config.yml>``; the generated ``lipids:`` section and tables are written beside it.
 """
 from __future__ import annotations
 
@@ -16,39 +19,12 @@ import cobra
 
 from . import formula as F
 from .config import ExceptionRow, LipidConfig, ReactionRow, UnexpandedRow, write_config
+from .profile import UnslimerProfile, read_profile
 from .lipids import (Chain, LipidClass, Species, build_species_name, chains_from_text,
                      chains_to_text,
                      parse_species_name, strip_chain_annotation)
 
-# ---------------------------------------------------------------------------
-# yeast-GEM defaults
-# ---------------------------------------------------------------------------
-YEAST_SLIME_LAYER = {
-    "backbone_rxn": "r_4063", "chain_rxn": "r_4065", "merge_rxn": "r_2108",
-    "backbone_exchange": "r_4062", "chain_exchange": "r_4064",
-    "backbone_met": "s_3746", "chain_met": "s_3747", "lipid_met": "s_1096",
-}
-YEAST_EXCLUDED = ["ceramide", "inositol-P-ceramide", "mannosylinositol phosphorylceramide",
-                  "inositol phosphomannosylinositol phosphoceramide",
-                  "long-chain base", "long-chain base phosphate",
-                  "episterol ester", "fecosterol ester", "lanosterol ester", "zymosterol ester"]
-# chain label -> (free fatty acid name, acyl-CoA names)
-YEAST_CHAIN_NAMES = {
-    "16:0": ("palmitate", ("palmitoyl-CoA",)),
-    "16:1": ("palmitoleate", ("palmitoleoyl-CoA", "palmitoleoyl-CoA(4-)")),
-    "18:0": ("stearate", ("stearoyl-CoA",)),
-    "18:1": ("oleate", ("oleoyl-CoA",)),
-}
-# classes whose species names identify the chain through the fatty acid name
-YEAST_LOOKUP_CLASSES = {"ergosterol ester": "ergosteryl {fatty_acid}"}
 FATTY_ACID_CLASS = "fatty acid"
-# Groups of reactions that become identical in the pooled model although their
-# names differ in more than the chain annotation, with the name of the merged reaction.
-YEAST_MERGE_NAMES = {
-    "CL phospholipase, mitochondrial membrane": {
-        "CL phospholipase (1-position), mitochondrial membrane",
-        "CL phospholipase (3-position), mitochondrial membrane"},
-}
 
 _CHAIN_MET_RE = re.compile(r"^C(\d+:\d+) chain$")
 _NUMERIC_ID_RE = re.compile(r"^([sr])_(\d+)$")
@@ -247,15 +223,17 @@ def _merge_name(names: set[str], merge_names: dict[str, set[str]]) -> str | None
     return None
 
 
-def unslimer(model: cobra.Model, *, layer=None, excluded=None, chain_names=None,
-             lookup_classes=None, merge_names=None, condition="REF",
+def unslimer(model: cobra.Model, profile: UnslimerProfile, *, condition="REF",
              log=print) -> LipidConfig:
-    """Convert ``model`` in place into a pooled model and return the lipid config."""
-    layer = dict(layer or YEAST_SLIME_LAYER)
-    excluded = list(YEAST_EXCLUDED if excluded is None else excluded)
-    chain_names = chain_names or YEAST_CHAIN_NAMES
-    lookup_classes = YEAST_LOOKUP_CLASSES if lookup_classes is None else lookup_classes
-    merge_names = YEAST_MERGE_NAMES if merge_names is None else merge_names
+    """Convert ``model`` in place into a pooled model and return the lipid config.
+
+    ``profile`` holds the conventions of the SLIME model (see ``slimer.profile``).
+    """
+    layer = dict(profile.slime_layer)
+    excluded = list(profile.excluded_classes)
+    chain_names = profile.chain_names
+    lookup_classes = profile.lookup_classes
+    merge_names = profile.merge_names
     ids = _IdSource(model)
     comp_name = model.compartments
 
@@ -615,7 +593,7 @@ def main(argv: list[str]) -> None:
     from raven_toolbox.io import read_yaml_model, write_yaml_model
     model_in, model_out, config_yml = (Path(a) for a in argv[1:4])
     model = read_yaml_model(str(model_in))
-    config = unslimer(model)
+    config = unslimer(model, read_profile(config_yml))
     model_out.parent.mkdir(parents=True, exist_ok=True)
     write_yaml_model(model, str(model_out))
     write_config(config, config_yml)

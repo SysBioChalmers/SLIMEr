@@ -11,6 +11,7 @@ import pytest
 
 from slimer import formula as F
 from slimer.config import read_config, write_config
+from slimer.profile import read_profile, write_profile
 from slimer.lipids import (LipidClass, build_species_name, parse_species_name,
                            strip_chain_annotation)
 
@@ -66,6 +67,7 @@ def test_strip_chain_annotation():
 # ---------------------------------------------------------------------------
 # conversion of yeast-GEM
 # ---------------------------------------------------------------------------
+CONFIG_YML = Path(__file__).resolve().parent.parent / "data" / "yeastgem" / "config.yml"
 MODEL = os.environ.get("SLIMER_TEST_MODEL", "")
 needs_model = pytest.mark.skipif(not Path(MODEL).is_file(), reason="SLIMER_TEST_MODEL not set")
 
@@ -78,7 +80,7 @@ def converted(tmp_path_factory):
     slime = read_yaml_model(MODEL)
     growth = slime.slim_optimize()
     pooled = read_yaml_model(MODEL)
-    config = unslimer(pooled, log=lambda *_: None)
+    config = unslimer(pooled, read_profile(CONFIG_YML), log=lambda *_: None)
     out = tmp_path_factory.mktemp("config") / "config.yml"
     write_config(config, out)
     return slime, growth, pooled, config, out
@@ -331,3 +333,13 @@ def test_composition_rejects_missing_condition():
     config.pools = {"acyl_coa": {"c": {"met": "s_0004", "rxn": "r_0001"}}}
     with pytest.raises(CompositionError, match="NOPE"):
         set_lipid_composition(model, config, "NOPE")
+
+
+def test_profile_round_trip_keeps_other_sections(tmp_path):
+    copy = tmp_path / "config.yml"
+    copy.write_text(CONFIG_YML.read_text(encoding="utf-8"), encoding="utf-8")
+    profile = read_profile(copy)
+    write_profile(profile, copy)
+    assert copy.read_text(encoding="utf-8") == CONFIG_YML.read_text(encoding="utf-8")
+    assert profile.chain_names["16:0"] == ("palmitate", ("palmitoyl-CoA",))
+    assert "ceramide" in profile.excluded_classes
