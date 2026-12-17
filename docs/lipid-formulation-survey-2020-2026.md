@@ -8,6 +8,10 @@ the papers. That inspection turned up a systematic mis-triage of the B/C boundar
 taxonomy below is stated far more precisely than in the first draft, and several verdicts
 are corrected.*
 
+*Note (2026-12-17): the prototype files this survey names (`unslimer/`, `registry/`,
+`models/yeast-GEM-restrictive.yml`, `models/yeast-GEM-reslimed.yml`) were removed from the
+repository; commit `67c7f01` is the last one that has them.*
+
 ---
 
 ## 1. The five formulations, concretely

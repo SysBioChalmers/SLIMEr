@@ -1,8 +1,0 @@
-met_id	label	formula	mw_g_per_mmol	role
-s_3740	C16:0	C16H32O2	0.25642888	specific
-s_3741	C16:1	C16H30O2	0.254413	specific
-s_3742	C18:0	C18H36O2	0.28448264	specific
-s_3743	C18:1	C18H34O2	0.28246676	specific
-s_3744	C24:0	C24H48O2	0.36864392	specific
-s_3745	C26:0	C26H52O2	0.39669768	specific
-s_3747	lipid chain			aggregate

@@ -19,13 +19,12 @@ Required Software:
 -  The `COBRA toolbox for MATLAB <https://github.com/opencobra/cobratoolbox>`__.
 -  For performing the lipid validation: `optGpSampler <http://cs.ru.nl/~wmegchel/optGpSampler/>`__ downloaded and unzipped in `/simulations`. Make sure the path to your solver is in your system path variable.
 
-Required Software for ``unslimer/``:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Required Software for ``slimer/``:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
--  MATLAB scripts (``unslimer.m``, ``reslimer.m``): the `RAVEN Toolbox <https://github.com/CompMetEng/RAVEN>`__ (3.0.0b3), for ``readYAMLmodel`` and ``writeYAMLmodel``.
--  Python scripts (``unslimer.py``, ``reslimer.py``): `raven-toolbox <https://github.com/CompMetEng/raven-toolbox>`__ (3.0.0b3) and ``ruamel.yaml``.
+-  Python and the packages `raven-toolbox <https://github.com/CompMetEng/raven-toolbox>`__ (3.0.0b3), ``cobra``, ``ruamel.yaml`` and ``pytest``.
 
-Version 2 of the converters is the Python package ``slimer/``. Its design is in `docs/slimer-v2-design.md <docs/slimer-v2-design.md>`__, and its status, use and remaining steps are in `docs/handover.md <docs/handover.md>`__.
+Version 2 of the converters is the Python package ``slimer/``: ``python -m slimer.unslimer`` converts a SLIME model into a pooled model and the lipid config, ``python -m slimer.slimer`` builds a SLIME model from them, and ``python -m slimer.composition`` sets the lipid composition of a pooled model. Its design is in `docs/slimer-v2-design.md <docs/slimer-v2-design.md>`__, and its status, use and remaining steps are in `docs/handover.md <docs/handover.md>`__. The prototype converters of August 2026 (``unslimer/``, ``registry/``) were removed after ``slimer/`` passed the acceptance test; the last commit that has them is ``67c7f01``.
 
 Dependencies - Recommended Software:
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

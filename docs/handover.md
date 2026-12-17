@@ -31,13 +31,11 @@ default medium is 0.082834 in the pooled model and 0.082843 in the SLIME model.
 
 | path | content |
 |---|---|
-| `slimer/` | The v2 package: `formula.py` (formulas with R groups, molar masses), `lipids.py` (classes, chains, species, their names), `config.py` (reading and writing the config), `unslimer.py` (SLIME to pooled), `slimer.py` (pooled to SLIME). |
+| `slimer/` | The v2 package: `formula.py` (formulas with R groups, molar masses), `lipids.py` (classes, chains, species, their names), `config.py` (reading and writing the config), `unslimer.py` (SLIME to pooled), `slimer.py` (pooled to SLIME), `composition.py` (lipid composition of a pooled model). |
 | `tests/test_slimer.py` | Unit tests, and tests on a yeast-GEM model when `SLIMER_TEST_MODEL` is set. |
 | `data/yeastgem/` | The generated config: `config.yml` with the `lipids:` section, and `lipids/*.tsv`. |
 | `docs/slimer-v2-design.md` | Design record. |
 | `docs/lipid-formulation-survey-2020-2026.md` | Survey of lipid formulations in published models (categories A to E). |
-| `unslimer/`, `registry/` | The prototype converters of August 2026 and the files they write. `slimer/` replaces them; they are kept until `slimer` passes the acceptance test. |
-| `models/yeast-GEM-restrictive.yml`, `models/yeast-GEM-reslimed.yml` | Output of the prototype converters, not of `slimer/`. |
 | `models/*.m`, `data/*.csv`, `simulations/` | The original 2018 SLIMEr pipeline and data. These have not been run with RAVEN 3.0.0b3. |
 
 ## Running
@@ -108,6 +106,14 @@ checked in `test_slimer_reproduces_published_model`:
 
 Growth of the rebuilt model agrees with the published model within 0.1%.
 
+## Prototype converters
+
+The prototype converters of August 2026 (`unslimer/` with Python and MATLAB versions, the files in
+`registry/`, and `models/yeast-GEM-restrictive.yml` and `models/yeast-GEM-reslimed.yml`) were
+removed after the acceptance test passed. Commit `67c7f01` is the last that has them. The MATLAB
+versions were the only MATLAB converters; v2 has none yet, because the design puts that code
+upstream in RAVEN.
+
 ## Next steps
 
 1. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
@@ -116,8 +122,6 @@ Growth of the rebuilt model agrees with the published model within 0.1%.
 2. **yeast-GEM.** A test that checks each model version against the config (created ids
    absent, referenced ids present), and the migration of `develop` to the pooled model once
    9.1.2 is released.
-3. **Prototype cleanup.** Remove `unslimer/`, `registry/` and the prototype models once the
-   acceptance test is accepted as the replacement.
 
 ## Open curation items
 
