@@ -77,21 +77,23 @@ lipid_conversion:
     - lanosterol ester
     - zymosterol ester
   chain_names:
-    "16:0":
+    - label: "16:0"
       fatty_acid: palmitate
       acyl_coa: [palmitoyl-CoA]
-    "16:1":
+    - label: "16:1"
       fatty_acid: palmitoleate
       acyl_coa: [palmitoleoyl-CoA, palmitoleoyl-CoA(4-)]
-    "18:0":
+    - label: "18:0"
       fatty_acid: stearate
       acyl_coa: [stearoyl-CoA]
-    "18:1":
+    - label: "18:1"
       fatty_acid: oleate
       acyl_coa: [oleoyl-CoA]
   lookup_classes:
-    ergosterol ester: ergosteryl {fatty_acid}
+    - class: ergosterol ester
+      template: ergosteryl {fatty_acid}
   merge_names:
-    CL phospholipase, mitochondrial membrane:
-      - CL phospholipase (1-position), mitochondrial membrane
-      - CL phospholipase (3-position), mitochondrial membrane
+    - name: CL phospholipase, mitochondrial membrane
+      members:
+        - CL phospholipase (1-position), mitochondrial membrane
+        - CL phospholipase (3-position), mitochondrial membrane
