@@ -114,9 +114,26 @@ removed after the acceptance test passed. Commit `67c7f01` is the last that has 
 versions were the only MATLAB converters; v2 has none yet, because the design puts that code
 upstream in RAVEN.
 
+## Decisions on moving the engine upstream (2026-12-17)
+
+- `unslimer` moves upstream together with `slimer`, composition and the config schema, into a
+  `lipids` subpackage of raven-toolbox, with a MATLAB port in RAVEN. Its yeast-GEM defaults
+  (`YEAST_*` in `slimer/unslimer.py`) have to become arguments or config before it moves.
+- Modern atomic masses are used everywhere, in raven-toolbox and RAVEN alike. The lipid
+  coefficients of yeast-GEM then shift by about 1e-4 relative, and the published SLIME model
+  is regenerated in a version bump. The acceptance test compares to a SLIME model built with
+  the same masses, or with a looser tolerance; this is not decided. `slimer/formula.py` keeps
+  the legacy table until the move.
+- Molar masses of metabolites with R-group formulas reach the biomass functions through an
+  optional per-metabolite mapping (metabolite id to molar mass) in `BiomassConfig` and in the
+  RAVEN biomass config struct. `slimer` supplies the mean species masses.
+- Targets: raven-toolbox `main` and RAVEN `develop` (there is no `develop3` branch).
+- Not decided: where the raven-toolbox checkout lives. Work there goes in its own worktree per
+  branch; nothing is pushed and no pull request is opened without asking.
+
 ## Next steps
 
-1. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
+1. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop`; yeast-GEM keeps the
    config. `raven_toolbox.biomass` and the RAVEN biomass functions need to accept a molar mass
    per metabolite, because R-group formulas have no molar mass.
 2. **yeast-GEM.** A test that checks each model version against the config (created ids

@@ -51,7 +51,7 @@ them.** That decides several things this document had left open.
   `BiomassComponent`, `sum_biomass` and `rescale_pseudoreaction`. Whatever we build should be
   a lipid-aware configuration of that engine rather than a parallel one.
 - **A MATLAB counterpart is not a third implementation.** The established pattern is generic
-  code upstream in raven-toolbox (Python) and RAVEN `develop3` (MATLAB), with yeast-GEM
+  code upstream in raven-toolbox (Python) and RAVEN `develop` (MATLAB), with yeast-GEM
   depending on both. Earlier advice in review to "drop the MATLAB port" should be read as:
   do not maintain an independent implementation *in this repo*.
 
