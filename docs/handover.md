@@ -19,6 +19,7 @@ the steps that remain.
 | `lipids/exceptions.tsv` | Written by `unslimer`: 9 pooled reactions that the expansion rules do not resolve, listed with the configuration of every published expansion. |
 | `slimer` (pooled model and config to SLIME model) | Implemented in `slimer/slimer.py`. |
 | Acceptance test `slimer(unslimer(published))` against `published` | Passes in `tests/test_slimer.py` with the expected differences; see "Acceptance test" below. |
+| Lipid composition of the pooled model | `slimer/composition.py`: writes the pooling reactions and `r_2108` for a condition. |
 | MATLAB implementation | Not started for v2. |
 | Move of the engine to raven-toolbox and RAVEN | Not started. |
 
@@ -67,6 +68,18 @@ ambiguous instead of stopping):
 python -m slimer.slimer models\yeast-GEM-pooled.yml models\yeast-GEM-slime.yml data\yeastgem\config.yml
 ```
 
+Write the lipid composition of a condition (a column of `class_abundance.tsv` and
+`chain_abundance.tsv`) into a pooled model; the pooling reactions and `r_2108` are rewritten:
+
+```powershell
+python -m slimer.composition models\yeast-GEM-pooled.yml data\yeastgem\config.yml NEW models\yeast-GEM-pooled-new.yml
+```
+
+A SLIME model needs no such step: `slimer` takes the condition directly. The chain masses of a
+condition must stay consistent with the class abundances, because the SLIME model counts chain
+mass in both pseudoreactions; a profile with a different total chain mass gives zero growth in
+the SLIME model, while the pooled model still grows.
+
 Run the tests; the tests on a model need a yeast-GEM SLIME model in YAML format:
 
 ```powershell
@@ -97,16 +110,13 @@ Growth of the rebuilt model agrees with the published model within 0.1%.
 
 ## Next steps
 
-1. **Lipid composition of the pooled model.** A function that writes the pooling reactions and
-   `r_2108` from the abundance files for a condition, so that a new dataset needs no rerun of
-   `unslimer`.
-2. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
+1. **Upstream.** Move the engine to raven-toolbox and RAVEN `develop3`; yeast-GEM keeps the
    config. `raven_toolbox.biomass` and the RAVEN biomass functions need to accept a molar mass
    per metabolite, because R-group formulas have no molar mass.
-3. **yeast-GEM.** A test that checks each model version against the config (created ids
+2. **yeast-GEM.** A test that checks each model version against the config (created ids
    absent, referenced ids present), and the migration of `develop` to the pooled model once
    9.1.2 is released.
-4. **Prototype cleanup.** Remove `unslimer/`, `registry/` and the prototype models once the
+3. **Prototype cleanup.** Remove `unslimer/`, `registry/` and the prototype models once the
    acceptance test is accepted as the replacement.
 
 ## Open curation items

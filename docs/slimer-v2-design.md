@@ -462,6 +462,8 @@ slimer(model, config, condition)                -> SLIME model
 
 A new lipidomics dataset is a new column in the abundance files. It needs no change to the pooled
 model and no rerun of `unslimer`.
+`slimer/composition.py` writes such a column into a pooled model (the pooling reactions and
+`r_2108`) without a rerun of `unslimer`.
 
 ## Acceptance tests
 

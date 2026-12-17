@@ -283,3 +283,51 @@ def test_slimer_growth_matches_published_model(converted):
     published, growth, pooled, config, out = converted
     rebuilt = slimer(pooled.copy(), read_config(out), log=lambda *_: None)
     assert rebuilt.slim_optimize() == pytest.approx(growth, rel=1e-3)
+
+
+# ---------------------------------------------------------------------------
+# lipid composition of the pooled model
+# ---------------------------------------------------------------------------
+@needs_model
+def test_composition_of_default_condition_leaves_pooled_model_unchanged(converted):
+    from raven_toolbox.comparison import diff_models
+    from slimer.composition import set_lipid_composition
+
+    _, _, pooled, config, _ = converted
+    changed = set_lipid_composition(pooled.copy(), config)
+    assert diff_models(changed, pooled, stoichiometry_tol=1e-12)
+
+
+@needs_model
+def test_composition_of_a_new_condition(converted):
+    from slimer.composition import set_lipid_composition
+    from slimer.slimer import slimer
+
+    _, _, pooled, config, _ = converted
+    config = read_config(converted[4])
+    for table in (config.class_abundance, config.chain_abundance):
+        for values in table.values():
+            values["NEW"] = values["REF"] * 1.1
+    # A different chain profile with the same total chain mass, which the SLIME formulation
+    # needs to stay feasible: a tenth of the 16:0 mass becomes 16:1.
+    shift = 0.1 * config.chain_abundance["16:0"]["NEW"]
+    config.chain_abundance["16:0"]["NEW"] -= shift
+    config.chain_abundance["16:1"]["NEW"] += shift
+    model = set_lipid_composition(pooled.copy(), config, "NEW")
+    assert model.slim_optimize() > 0
+    pc = config.classes[[c.name for c in config.classes].index("phosphatidylcholine")]
+    old = {m.id: c for m, c in pooled.reactions.get_by_id(config.pooled_biomass_rxn).metabolites.items()}
+    new = {m.id: c for m, c in model.reactions.get_by_id(config.pooled_biomass_rxn).metabolites.items()}
+    assert new[pc.biomass_met] != pytest.approx(old[pc.biomass_met], rel=1e-6)
+    # the SLIME model of the new condition is built from the same abundances
+    rebuilt = slimer(model, config, "NEW", log=lambda *_: None)
+    assert rebuilt.slim_optimize() > 0
+
+
+def test_composition_rejects_missing_condition():
+    from slimer.composition import CompositionError, set_lipid_composition
+
+    model, config = _toy()
+    config.pools = {"acyl_coa": {"c": {"met": "s_0004", "rxn": "r_0001"}}}
+    with pytest.raises(CompositionError, match="NOPE"):
+        set_lipid_composition(model, config, "NOPE")
