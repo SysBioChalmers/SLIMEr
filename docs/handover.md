@@ -127,7 +127,7 @@ upstream in RAVEN.
 - Molar masses of metabolites with R-group formulas reach the biomass functions through an
   optional per-metabolite mapping (metabolite id to molar mass) in `BiomassConfig` and in the
   RAVEN biomass config struct. `slimer` supplies the mean species masses.
-- Targets: raven-toolbox `main` and RAVEN `develop` (there is no `develop3` branch).
+- Targets: `develop` in both raven-toolbox and RAVEN (there is no `develop3` branch).
 - Not decided: where the raven-toolbox checkout lives. Work there goes in its own worktree per
   branch; nothing is pushed and no pull request is opened without asking.
 
