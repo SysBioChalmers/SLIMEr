@@ -52,4 +52,5 @@ docs/_*
 # Other #
 #########
 simulations/optGpSampler_*
-simulations/*.mat
+simulations/*.mat__pycache__/
+.pytest_cache/
