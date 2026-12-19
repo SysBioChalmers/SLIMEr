@@ -72,6 +72,14 @@ MODEL = os.environ.get("SLIMER_TEST_MODEL", "")
 needs_model = pytest.mark.skipif(not Path(MODEL).is_file(), reason="SLIMER_TEST_MODEL not set")
 
 
+def config_dir_rows():
+    import csv
+
+    path = CONFIG_YML.parent / "lipids" / "reactions.tsv"
+    with open(path, newline="", encoding="utf-8") as fh:
+        return list(csv.DictReader(fh, delimiter="\t"))
+
+
 @pytest.fixture(scope="module")
 def converted(tmp_path_factory):
     from raven_toolbox.io import read_yaml_model
@@ -126,6 +134,19 @@ def test_config_ids_against_pooled_model(converted):
         for met_id in (c.backbone_met, c.biomass_met):
             assert not met_id or met_id in mets
         assert not c.transport_rxn or c.transport_rxn in rxns
+
+
+@needs_model
+def test_committed_reactions_match_the_published_ids(converted):
+    """The committed reactions.tsv gives every expansion the id and the participants that
+    unslimer derives from the published model."""
+    _, _, pooled, config, _ = converted
+    committed = config_dir_rows()
+    assert committed, "reactions.tsv is empty"
+    assert all(row.get("participants") for row in committed), "a row has no participants"
+    derived = {(r.parent_rxn, r.chains, r.rxn_id) for r in config.reactions}
+    listed = {(row["parent_rxn"], row["chains"], row["rxn_id"]) for row in committed}
+    assert listed == derived
 
 
 @needs_model
