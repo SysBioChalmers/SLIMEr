@@ -1,6 +1,6 @@
 parent_rxn	chains	rxn_id	name	gpr	note	participants
 r_0127	18:1	r_0127	acyl-CoA:sterol acyltransferase (oleoyl-CoA:ergosterol), ER membrane			s_3709=18:1,s_4419=18:1
-r_0132	16:1	r_0132	acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:ergosterol), ER membrane			s_3709=16:1,s_4419=16:1
+r_0127	16:1	r_0132	acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:ergosterol), ER membrane			s_3709=16:1,s_4419=16:1
 r_2308	16:0	r_2308	glycerol-3-phosphate acyltransferase (16:0), ER membrane			s_4339=16:0,s_4419=16:0
 r_2308	16:1	r_2309	glycerol-3-phosphate acyltransferase (16:1), ER membrane		model.S(1281,1001) curated (PR #222)	s_4339=16:1,s_4419=16:1
 r_2308	18:0	r_2310	glycerol-3-phosphate acyltransferase (18:0), ER membrane	YKR067W	model.S(1281,1002) curated (PR #222)	s_4339=18:0,s_4419=18:0

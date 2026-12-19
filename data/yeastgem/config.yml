@@ -97,3 +97,7 @@ lipid_conversion:
       members:
         - CL phospholipase (1-position), mitochondrial membrane
         - CL phospholipase (3-position), mitochondrial membrane
+    - name: acyl-CoA:sterol acyltransferase (acyl-CoA:ergosterol), ER membrane
+      members:
+        - acyl-CoA:sterol acyltransferase (oleoyl-CoA:ergosterol), ER membrane
+        - acyl-CoA:sterol acyltransferase (palmitoleoyl-CoA:ergosterol), ER membrane

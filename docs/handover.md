@@ -154,9 +154,10 @@ These concern yeast-GEM and are independent of the converter:
   measured mg/gDW of ergosterol directly to mmol/gDW. The published SLIME model keeps the scaled
   gram value as mmol; the SLIME layout builds ergosterol as a class without chains and without a
   backbone, and the pooled model is the main one. Reported in yeast-GEM issue #289.
-- **Sterol acyltransferases.** `r_0127` and `r_0132` differ only in bounds in the pooled model
-  and form a duplicate pair there. Resolving it is a curation of the reversibility of the
-  sterol acyltransferases.
+- **Sterol acyltransferases.** `r_0127` and `r_0132` are reversible in the curated model, so they
+  merge into one pooled reaction; the profile names the merged reaction in `merge_names`. The
+  config of this directory matches the curated model, in which `r_0127` and `r_0129` are
+  reversible, and fails the id test on the earlier release.
 - **Sphingolipids and long-chain bases.** Excluded from the config until their layer is
   curated. Reported in yeast-GEM issue #289.
 - **GPI anchor assembly.** `r_0520` and `r_0523` use phosphatidylethanolamine [er] (`s_1352`),
