@@ -146,8 +146,10 @@ upstream in RAVEN.
 These concern yeast-GEM and are independent of the converter:
 
 - **Ergosterol in `r_4063`.** The coefficient 0.026583 is a g/gDW value on a metabolite in
-  mmol. The fix is the value 0.026583 in the ergosterol row of `lipids/class_abundance.tsv`
-  (growth -3.0%). Reported in yeast-GEM issue #289.
+  mmol. `lipids/class_abundance.tsv` holds the measured value 0.026583 g/gDW, so the pooled
+  lipid reaction has 0.067 mmol/gDW ergosterol (growth -3.0 %). The published SLIME model keeps
+  the gram value as mmol; the SLIME layout builds ergosterol as a class without chains and
+  without a backbone, and the pooled model is the main one. Reported in yeast-GEM issue #289.
 - **Sterol acyltransferases.** `r_0127` and `r_0132` differ only in bounds in the pooled model
   and form a duplicate pair there. Resolving it is a curation of the reversibility of the
   sterol acyltransferases.

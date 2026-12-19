@@ -347,6 +347,24 @@ def test_composition_of_a_new_condition(converted):
     assert rebuilt.slim_optimize() > 0
 
 
+@needs_model
+def test_committed_ergosterol_abundance_is_in_grams(converted):
+    """The ergosterol abundance of the committed config is the measured g/gDW, which the pooled
+    lipid reaction turns into mmol. The published model carries the gram value as mmol, so the
+    pooled model of the committed config has more ergosterol and grows about 3 % slower."""
+    from slimer.composition import set_lipid_composition
+
+    published, growth, pooled, _, _ = converted
+    config = read_config(CONFIG_YML)
+    grams = config.class_abundance["ergosterol"]["REF"]
+    old = {m.id: c for m, c in pooled.reactions.get_by_id(config.pooled_biomass_rxn).metabolites.items()}
+    assert -old["s_0666"] == pytest.approx(grams, rel=1e-6)      # the published coefficient
+    corrected = set_lipid_composition(pooled.copy(), config)
+    new = {m.id: c for m, c in corrected.reactions.get_by_id(config.pooled_biomass_rxn).metabolites.items()}
+    assert -new["s_0666"] == pytest.approx(grams / 0.39665, rel=1e-3)
+    assert corrected.slim_optimize() == pytest.approx(growth * 0.9697, rel=2e-3)
+
+
 def test_composition_rejects_missing_condition():
     from slimer.composition import CompositionError, set_lipid_composition
 
